@@ -1,0 +1,33 @@
+{
+  "manifest_id": "a-share-2026-11-24-to-2026-11-30",
+  "review_status": "approved",
+  "reviewer": "codex:official-listing-reconciliation",
+  "reviewed_at": "2026-11-30T02:35:28.000Z",
+  "period_start": "2026-11-24",
+  "reconciled_through": "2026-11-30",
+  "markets": ["SH", "SZ", "BJ"],
+  "market_checks": [
+    {
+      "exchange": "SH",
+      "source_url": "https://www.sse.com.cn/disclosure/announcement/listing/ipo/s_list.shtml",
+      "checked_at": "2026-11-30T02:35:28.000Z",
+      "method": "核查上交所首发A股上市公告目录和IPO新股发行一览；本期间未发现实际上市日落在本期内的新增A股。傲拓科技新股发行公告尚未列出上市日，不计为已上市公司。",
+      "new_listings": 0
+    },
+    {
+      "exchange": "SZ",
+      "source_url": "https://www.szse.cn/disclosure/notice/company/",
+      "checked_at": "2026-11-30T02:35:28.000Z",
+      "method": "核查深交所上市公司公告目录；本期最新相关公告为岭南生态文旅股票及可转债终止上市公告，无新增A股公司上市。",
+      "new_listings": 0
+    },
+    {
+      "exchange": "BJ",
+      "source_url": "https://www.bse.cn/index.html",
+      "checked_at": "2026-11-30T02:35:28.000Z",
+      "method": "核查北交所官网近期上市目录及上市公司公告；最新A股上市仍为2026年11月17日菊乐股份，本期间无新增上市。",
+      "new_listings": 0
+    }
+  ],
+  "listings": []
+}
