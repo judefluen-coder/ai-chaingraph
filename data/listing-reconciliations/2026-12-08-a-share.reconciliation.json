@@ -1,0 +1,52 @@
+{
+  "manifest_id": "a-share-2026-12-01-to-2026-12-08",
+  "review_status": "approved",
+  "reviewer": "codex:official-listing-reconciliation",
+  "reviewed_at": "2026-12-08T02:21:47.000Z",
+  "period_start": "2026-12-01",
+  "reconciled_through": "2026-12-08",
+  "markets": ["SH", "SZ", "BJ"],
+  "market_checks": [
+    {
+      "exchange": "SH",
+      "source_url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20261201_10839592.shtml",
+      "checked_at": "2026-12-08T02:21:47.000Z",
+      "method": "核查上交所首发A股上市公告目录及IPO信息专区，确认傲拓科技股票于12月2日上市；本期上交所新增1家A股公司。",
+      "new_listings": 1
+    },
+    {
+      "exchange": "SZ",
+      "source_url": "https://www.szse.cn/disclosure/notice/company/",
+      "checked_at": "2026-12-08T02:21:47.000Z",
+      "method": "核查深交所上市公司公告目录和本所公告，确认苏州猎奇智能设备股份有限公司股票上市交易公告日期为12月7日、上市日为12月8日；本期新增1家A股公司。",
+      "new_listings": 1
+    },
+    {
+      "exchange": "BJ",
+      "source_url": "https://www.bse.cn/index.html",
+      "checked_at": "2026-12-08T02:21:47.000Z",
+      "method": "核查北交所官网近期上市信息和上市公司公告，本期未发现新增A股公司上市。",
+      "new_listings": 0
+    }
+  ],
+  "listings": [
+    {
+      "exchange": "SH",
+      "symbol": "688845",
+      "name": "傲拓科技",
+      "listing_date": "2026-12-02",
+      "source_url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20261201_10839592.shtml",
+      "decision": "excluded",
+      "decision_reason": "上交所公告确认其上市日期和证券代码；上交所公司介绍显示其核心产品为中大型PLC及工业控制系统。当前图谱没有可准确对应的PLC/工业控制具体节点，不能仅凭其工业自动化属性推断为AI产业链关系，故不纳入。"
+    },
+    {
+      "exchange": "SZ",
+      "symbol": "301661",
+      "name": "苏州猎奇智能设备股份有限公司",
+      "listing_date": "2026-12-08",
+      "source_url": "https://www.szse.cn/disclosure/notice/company/",
+      "decision": "excluded",
+      "decision_reason": "深交所上市公司公告目录确认该公司于本期上市。公司公开发行文件描述其光模块及半导体封装测试设备业务，但当前图谱没有光模块封装测试设备这一准确的产业要素；不能把制造设备错配为高速光模块或半导体封装产品，故暂不纳入。"
+    }
+  ]
+}
