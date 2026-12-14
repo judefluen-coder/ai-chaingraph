@@ -31,13 +31,13 @@ Run `npm ci`, `npm run agent:prepare`, then `npm run agent:demo -- NVIDIA`. See 
 <!-- snapshot-summary:start -->
 | Listed issuers | Chains / segments | Company mappings | Specific mappings | Public sources |
 | ---: | ---: | ---: | ---: | ---: |
-| **4,552** | **12 / 111** | **6,624** | **5,999 (93.3% of issuers)** | **4,645** |
+| **4,552** | **12 / 111** | **6,625** | **6,000 (93.3% of issuers)** | **4,646** |
 
 - Data version: **v1.2.0**
-- Last checked: **2026-12-08**
-- Data last changed: **2026-10-26**
-- Included sources run through: **2026-10-12**
-- New A-share listings reconciled through: **2026-12-08**
+- Last checked: **2026-12-14**
+- Data last changed: **2026-12-14**
+- Included sources run through: **2026-12-04**
+- New A-share listings reconciled through: **2026-12-14**
 - Markets: A-shares and US-listed securities
 <!-- snapshot-summary:end -->
 
