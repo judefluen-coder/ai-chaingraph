@@ -1,0 +1,33 @@
+{
+  "manifest_id": "a-share-2026-12-09-to-2026-12-14",
+  "review_status": "approved",
+  "reviewer": "codex:official-listing-reconciliation",
+  "reviewed_at": "2026-12-14T02:39:19.000Z",
+  "period_start": "2026-12-09",
+  "reconciled_through": "2026-12-14",
+  "markets": ["SH", "SZ", "BJ"],
+  "market_checks": [
+    {
+      "exchange": "SH",
+      "source_url": "https://www.sse.com.cn/disclosure/announcement/listing/ipo/s_list.shtml",
+      "checked_at": "2026-12-14T02:39:19.000Z",
+      "method": "核查上交所上市/退市公告目录及IPO信息专区；本期目录出现的基金、债券上市公告不属于A股公司首次上市，未发现实际上市日落在本期的新A股公司。",
+      "new_listings": 0
+    },
+    {
+      "exchange": "SZ",
+      "source_url": "https://www.szse.cn/disclosure/notice/company/index.html",
+      "checked_at": "2026-12-14T02:39:19.000Z",
+      "method": "核查深交所上市公司公告及创业板市场动态目录；猎奇智能12月7日上市公告对应12月8日上市，属于上一周期；本期未发现12月9日至14日新增公司上市公告。",
+      "new_listings": 0
+    },
+    {
+      "exchange": "BJ",
+      "source_url": "https://www.bse.cn/service/issue_report_meeting.html",
+      "checked_at": "2026-12-14T02:39:19.000Z",
+      "method": "核查北交所上市报道目录及近期上市信息；目录中最新公司上市报道仍为菊乐股份（2026年11月17日），本期无新增上市公司。",
+      "new_listings": 0
+    }
+  ],
+  "listings": []
+}

@@ -1,0 +1,39 @@
+{
+  "batch_id": "weekly-2026-12-14-dataport-ai-compute-service",
+  "review_status": "approved",
+  "reviewer": "codex:official-disclosure-review",
+  "reviewed_at": "2026-12-14T02:39:19.000Z",
+  "entities": [],
+  "source_documents": [
+    {
+      "id": "source:dataport-compute-service-plan-20261204",
+      "source_type": "company_filing",
+      "title": "上海数据港股份有限公司2026年度向特定对象发行A股股票预案",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-04/1225706856.PDF",
+      "publish_date": "2026-12-04",
+      "language": "zh",
+      "issuer_id": "issuer:cn-sh-603881"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim:dataport-develops-ai-compute-service-20261214",
+      "source_document_id": "source:dataport-compute-service-plan-20261204",
+      "excerpt": "发行预案披露，公司拟推进国产智算集群建设及运营项目，定位为面向互联网、大模型及行业客户的国产智算服务平台，计划为客户提供算力资源、模型部署、推理服务及应用适配；该项目仍处于规划和募资阶段。",
+      "excerpt_en": "The offering plan says the company plans a domestic intelligent-computing-cluster construction and operation project, positioned as a domestic compute-service platform for internet, model, and industry customers, with planned compute resources, model deployment, inference, and application adaptation. The project remains at the planning and fundraising stage.",
+      "language": "zh",
+      "reviewed_at": "2026-12-14T02:39:19.000Z"
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation:issuer-element:dataport-develops-ai-compute-service-20261214",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sh-603881",
+      "to_id": "service:ai_compute_cloud",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": ["claim:dataport-develops-ai-compute-service-20261214"]
+    }
+  ]
+}
