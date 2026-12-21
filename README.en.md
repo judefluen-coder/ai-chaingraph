@@ -34,10 +34,10 @@ Run `npm ci`, `npm run agent:prepare`, then `npm run agent:demo -- NVIDIA`. See 
 | **4,552** | **12 / 111** | **6,625** | **6,000 (93.3% of issuers)** | **4,646** |
 
 - Data version: **v1.2.0**
-- Last checked: **2026-12-14**
+- Last checked: **2026-12-21**
 - Data last changed: **2026-12-14**
 - Included sources run through: **2026-12-04**
-- New A-share listings reconciled through: **2026-12-14**
+- New A-share listings reconciled through: **2026-12-21**
 - Markets: A-shares and US-listed securities
 <!-- snapshot-summary:end -->
 

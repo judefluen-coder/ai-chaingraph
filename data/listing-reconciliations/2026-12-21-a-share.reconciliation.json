@@ -1,0 +1,33 @@
+{
+  "manifest_id": "a-share-2026-12-15-to-2026-12-21",
+  "review_status": "approved",
+  "reviewer": "codex:official-listing-reconciliation",
+  "reviewed_at": "2026-12-21T04:59:51Z",
+  "period_start": "2026-12-15",
+  "reconciled_through": "2026-12-21",
+  "markets": ["SH", "SZ", "BJ"],
+  "market_checks": [
+    {
+      "exchange": "SH",
+      "source_url": "https://www.sse.com.cn/disclosure/announcement/listing/ipo/s_list.shtml",
+      "checked_at": "2026-12-21T04:59:51Z",
+      "method": "核查上交所股票上市公告目录及IPO信息专区；羲禾科技（688815）仍处发行流程且未显示上市日，本期未发现实际上市日落在12月15日至21日的新A股公司。",
+      "new_listings": 0
+    },
+    {
+      "exchange": "SZ",
+      "source_url": "https://www.szse.cn/disclosure/notice/company/index.html",
+      "checked_at": "2026-12-21T04:59:51Z",
+      "method": "核查深交所上市公司公告目录及创业板市场动态；最近的首次上市公告为猎奇智能（12月8日上市，已列入上一周期）。本期ETF上市及已上市公司增发股份上市不属于新增上市公司，未发现新的A股发行人上市。",
+      "new_listings": 0
+    },
+    {
+      "exchange": "BJ",
+      "source_url": "https://www.bse.cn/service/issue_report_meeting.html",
+      "checked_at": "2026-12-21T04:59:51Z",
+      "method": "核查北交所上市报道目录和近期上市委公告；12月审议会议公告不等于公司已上市，本期目录未发现实际上市日落在12月15日至21日的新A股公司。",
+      "new_listings": 0
+    }
+  ],
+  "listings": []
+}
