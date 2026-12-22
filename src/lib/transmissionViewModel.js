@@ -222,8 +222,11 @@ export function searchTransmissionGraph(graph, query, options = {}) {
   }
 
   for (const { entity, fields, terms } of searchEntries.entities) {
-    const score = terms.includes(normalized) ? 120 : searchScore(normalized, fields);
-    if (score === 0) continue;
+    const exactChild = entity.attributes?.anchor_role === "sub_element" && fields.compact.includes(normalized);
+    const match = terms.includes(normalized) ? 120 : searchScore(normalized, fields);
+    if (!match) continue;
+    // Keep the chain entry reachable when several subnodes match a broad term.
+    const score = exactChild ? 122 : entity.entity_type === "chain" && match < 120 ? match + 5 : match;
     const chainId = getEntityChainId(graph, entity.id);
     const chain = chainId ? index.entitiesById.get(chainId) : null;
     results.push({
@@ -534,8 +537,13 @@ export function buildDetailModel(graph, entityId, options = {}) {
       mapping: findIssuerElementMapping(id, entity.id, index),
     }))
     .sort((left, right) => localize(left.issuer, "name", locale).localeCompare(localize(right.issuer, "name", locale), locale === "zh" ? "zh-CN" : "en"));
+  const segmentId = index.transmission.segmentIdsByElement.get(entity.id)?.[0];
+  const primaryId = index.transmission.primaryElementBySegment.get(segmentId);
   return {
     kind: "element",
+    parentElement: primaryId === entity.id ? null : index.entitiesById.get(primaryId) || null,
+    subElements: primaryId === entity.id ? index.transmission.elementIdsBySegment.get(segmentId)
+      .filter(id => id !== primaryId).map(id => index.entitiesById.get(id)) : [],
     entity,
     context: getEntityContext(graph, entity.id),
     incoming,
@@ -758,7 +766,7 @@ function findIssuerElementMapping(issuerId, elementId, index) {
 
 function getMappingElementId(relation, transmissionIndex) {
   if (relation.relation_type !== "issuer_participates_in_segment") return relation.to_id;
-  return relation.attributes?.candidate_element_id || transmissionIndex.elementIdsBySegment.get(relation.to_id)?.[0] || null;
+  return transmissionIndex.primaryElementBySegment.get(relation.to_id) || null;
 }
 
 function getElementChainId(elementId, transmissionIndex) {

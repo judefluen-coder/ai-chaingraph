@@ -31,7 +31,7 @@ test("full report keeps sparse discovery separate from observed membership", asy
 test("backfill imports a historical document once without renewing the weekly check", async t => {
   const root = await mkdtemp(join(tmpdir(), "chain-review-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  for (const path of ["scripts", "public/snapshots", "data/weekly-candidates", "data/listing-reconciliations", "README.md", "README.en.md"]) {
+  for (const path of ["scripts", "src/lib", "package.json", "public/snapshots", "data/weekly-candidates", "data/listing-reconciliations", "README.md", "README.en.md"]) {
     await cp(join(repositoryRoot, path), join(root, path), { recursive: true });
   }
   const run = (...flags) => execFileSync(process.execPath, ["scripts/update-weekly-snapshot.mjs", ...flags], { cwd: root, stdio: "pipe" });

@@ -3,6 +3,27 @@ import { expect, test } from "@playwright/test";
 const MAX_BROWSER_READY_AFTER_SNAPSHOT_MS = 2_500;
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test(`subnode navigation and evidence at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => {
+      localStorage.setItem("ai-chaingraph-disclaimer", "ack");
+      localStorage.setItem("ai-chaingraph-locale", "zh");
+    });
+    await page.goto("./?entity=component%3Arobotics_components");
+    const panel = page.locator(".txDetailPanel");
+    const links = panel.locator(".txSubElements");
+    await expect(links.locator("button")).toHaveCount(7);
+    expect(await links.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    await links.getByText("六维力传感器").click();
+    await expect(panel.locator(".txCompanyRows button")).toHaveCount(2);
+    await panel.locator(".txRelationMain").filter({ hasText: "灵巧手" }).click();
+    await expect(panel.locator(".txEvidenceSection")).toContainText("杭州柯林");
+    await panel.getByRole("button", { name: "灵巧手", exact: true }).click();
+    await expect(panel.locator(".txCompanyRows")).toContainText("宇树科技");
+    await links.getByText("机器人核心部件").click();
+    await expect(links.locator("button")).toHaveCount(7);
+  });
+
   test(`research brief, evidence and local review reminders at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.clock.setFixedTime(new Date("2026-12-23T04:00:00Z"));
@@ -35,6 +56,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     ["HBM", "高带宽存储HBM", "海光信息", "1225083088.PDF"],
     ["GPU", "GPU与AI加速器", "超威半导体", "amd-20251227.htm"],
     ["CPO", "CPO与硅光", "炬光科技", "1225227562.PDF"],
+    ["灵巧手", "灵巧手", "宇树科技", "002178_20260602_SU4G.pdf"],
   ]) {
     test(`research: ${query} to issuer evidence at ${viewport.width}px`, async ({ page }) => {
       await page.setViewportSize(viewport);

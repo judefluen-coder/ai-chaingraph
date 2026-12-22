@@ -1384,6 +1384,26 @@ button:disabled {
   line-height: 1.5;
 }
 
+.txSubElements {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.txSubElements button {
+  background: none;
+  border: 0;
+  padding: 5px 0;
+  color: #1659a5;
+  font: inherit;
+  cursor: pointer;
+}
+
+.txSubElements button:hover { text-decoration: underline; }
+
 .txContextSection > em {
   display: inline-block;
   margin-top: 8px;

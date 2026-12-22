@@ -136,7 +136,7 @@ export function GraphDetailPanel({
         </button>
       </div>
 
-      {detail.kind !== "issuer" && detail.context && <ContextSection context={detail.context} locale={locale} copy={copy} />}
+      {detail.kind !== "issuer" && detail.context && <ContextSection detail={detail} locale={locale} copy={copy} onSelect={onSelectEntity} />}
       {relationDetail && <RelationEvidence key={relationDetail.relation.id} headingRef={evidenceRef} detail={relationDetail} locale={locale} copy={copy} events={relationHistory} loading={historyLoading} unavailable={historyUnavailable} onRetry={onRetryHistory} onSelectRelation={onSelectRelation} />}
 
       {detail.kind === "issuer" ? (
@@ -199,7 +199,9 @@ export function GraphDetailPanel({
   );
 }
 
-function ContextSection({ context, locale, copy }) {
+function ContextSection({ detail, locale, copy, onSelect }) {
+  const { context, parentElement, subElements } = detail;
+  const links = parentElement ? [parentElement] : subElements;
   const parts = [context.domain, context.chain, context.segment].filter(Boolean);
   return (
     <section className="txDetailSection txContextSection">
@@ -210,6 +212,12 @@ function ContextSection({ context, locale, copy }) {
         ))}
       </div>
       {context.stage && <em>{getStageLabel(context.stage, locale)}</em>}
+      {links.length > 0 && <div className="txSubElements">
+        <strong>{parentElement ? (locale === "en" ? "Parent" : "所属节点") : (locale === "en" ? "Subnodes" : "细分节点")}</strong>
+        {links.map(item => <button key={item.id} type="button" onClick={() => onSelect(item.id)}>
+          {localize(item, "name", locale)}
+        </button>)}
+      </div>}
     </section>
   );
 }

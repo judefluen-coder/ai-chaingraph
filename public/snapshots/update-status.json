@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "data_version": "1.2.0",
   "checked_at": "2026-12-21T05:00:26.171Z",
-  "changed_at": "2026-12-22T09:06:28.623Z",
+  "changed_at": "2026-12-22T10:12:00.352Z",
   "next_scheduled_at": "2026-12-28T01:00:00.000Z",
   "source_cutoff_date": "2026-12-04",
   "cadence": "weekly",
@@ -30,13 +30,14 @@
   "changed": true,
   "imported": {
     "batches": 1,
-    "entities": 0,
+    "entities": 15,
     "issuers": 0,
     "securities": 0,
     "sources": 0,
-    "claims": 4,
-    "relations": 4,
-    "withdrawn_relations": 0
+    "claims": 28,
+    "relations": 74,
+    "withdrawn_relations": 0,
+    "enriched": 12
   },
   "promotions": {
     "promotedRelations": 0,
@@ -47,13 +48,14 @@
   "last_change_summary": {
     "imported": {
       "batches": 1,
-      "entities": 0,
+      "entities": 15,
       "issuers": 0,
       "securities": 0,
       "sources": 0,
-      "claims": 4,
-      "relations": 4,
-      "withdrawn_relations": 0
+      "claims": 28,
+      "relations": 74,
+      "withdrawn_relations": 0,
+      "enriched": 12
     },
     "promotions": {
       "promotedRelations": 0,
@@ -69,12 +71,12 @@
     "issuers_with_specific_relations": 4251,
     "issuers_generic_only": 301,
     "specific_issuer_rate": 0.9339,
-    "issuer_relations_total": 6625,
-    "specific_relations": 6005,
+    "issuer_relations_total": 6663,
+    "specific_relations": 6043,
     "generic_relations": 620,
-    "specific_relation_rate": 0.9064,
+    "specific_relation_rate": 0.9069,
     "evidence_levels": {
-      "L1": 6579,
+      "L1": 6617,
       "L2": 46
     },
     "segments_total": 111,
@@ -134,14 +136,14 @@
         "mapping_count": 296
       },
       {
+        "segment_id": "segment:robotics_components",
+        "name": "机器人核心部件",
+        "mapping_count": 289
+      },
+      {
         "segment_id": "segment:industrial_service_robots",
         "name": "工业与服务机器人",
         "mapping_count": 279
-      },
-      {
-        "segment_id": "segment:ai_sensors",
-        "name": "AI传感器与机器视觉",
-        "mapping_count": 274
       }
     ]
   }

@@ -31,6 +31,15 @@ The local Monday heartbeat is configured separately from GitHub Actions. Actions
 
 `npm run test:research` rebuilds recorded history and checks 20 repeatable questions. `npm run build:sites` includes these checks, the research audit, browser tests and packaging. Product version in `release-revision.json` follows package.json; data version, contract version, source cutoff and change time are independent. A successful local build does not establish deployment parity.
 
+## Industry structure (v1.7.0)
+
+The same audit includes `structure` and `weekly.review_backbone`. Every segment keeps one original anchor. A `sub_element` is a sibling in the stored membership list, displayed below that anchor. Membership is not a transmission edge. Broad positions and automated promotions resolve only to the original anchor.
+
+- Review nodes with fewer than two incident dependencies and subnodes with fewer than three distinct directly mapped issuers. These are leads, not quotas. Segment mapping counts count positions, not unique companies.
+- Inspect claims cited by at least five different dependencies. Each week, rotate up to eight links supported exclusively by such claims. Reuse alone does not invalidate evidence. Check both endpoints and direction against the source before adding a more specific citation.
+- Use [the structural batch](../data/weekly-candidates/2026-12-22-structure.batch.json) as a template. Add bilingual `industry_elements`, a single matching `segment_has_element` and sourced dependencies in `industry_relations`, and explicit issuer actions under `relations`. Only issuer actions enter company history. Append targeted claims to an existing dependency via `backbone_evidence`; retain the ID and earlier citations.
+- Broken parentage, duplicate dependencies, disconnected subnodes and missing dependency references fail the release check. Historical additions go through `npm run update:backfill` and do not renew listing or weekly freshness.
+
 ## Evidence policy
 
 L1 official filings and company disclosures are preferred. L2 industry sources are accepted only when the statement is attributable and the public URL is stable. Search snippets, unsourced summaries, and inferred customer or supplier relationships are not publishable evidence.

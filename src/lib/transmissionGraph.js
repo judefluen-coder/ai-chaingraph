@@ -60,6 +60,7 @@ export function createTransmissionIndex(graph) {
   const outgoing = new Map();
   const incoming = new Map();
   const elementIdsBySegment = new Map();
+  const primaryElementBySegment = new Map();
   const segmentIdsByElement = new Map();
   const segmentIdsByChain = new Map();
   const chainIdsByDomain = new Map();
@@ -75,6 +76,10 @@ export function createTransmissionIndex(graph) {
     }
     if (relation.relation_type === "segment_has_element" && isAccepted(relation)) {
       addToMapArray(elementIdsBySegment, relation.from_id, relation.to_id);
+      // A segment-level disclosure cannot establish a more specific position.
+      if (entitiesById.get(relation.to_id)?.attributes?.anchor_role !== "sub_element") {
+        primaryElementBySegment.set(relation.from_id, relation.to_id);
+      }
       addToMapArray(segmentIdsByElement, relation.to_id, relation.from_id);
     }
     if (relation.relation_type === "chain_has_segment" && isAccepted(relation)) {
@@ -101,6 +106,7 @@ export function createTransmissionIndex(graph) {
     outgoing,
     incoming,
     elementIdsBySegment,
+    primaryElementBySegment,
     segmentIdsByElement,
     segmentIdsByChain,
     chainIdsByDomain,
@@ -366,7 +372,8 @@ function addIssuerStarts(issuerId, resolved, index) {
   }
   for (const [segmentId, relations] of index.fallbackIssuerRelationsBySegment) {
     if (!relations.some((relation) => relation.from_id === issuerId)) continue;
-    for (const elementId of index.elementIdsBySegment.get(segmentId) || []) resolved.add(elementId);
+    const primary = index.primaryElementBySegment.get(segmentId);
+    if (primary) resolved.add(primary);
   }
 }
 
@@ -393,6 +400,7 @@ function issuerMappingsForElement(elementId, index, includeFallback) {
   }));
   if (!includeFallback) return mappings;
   for (const segmentId of index.segmentIdsByElement.get(elementId) || []) {
+    if (index.primaryElementBySegment.get(segmentId) !== elementId) continue;
     for (const relation of index.fallbackIssuerRelationsBySegment.get(segmentId) || []) {
       mappings.push({
         issuer_id: relation.from_id,
