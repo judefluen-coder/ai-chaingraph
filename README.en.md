@@ -8,7 +8,7 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 [GitHub Pages](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites mirror](https://ai-chaingraph.judefluen.chatgpt.site/) · [简体中文](README.md)
 
-[![Product](https://img.shields.io/badge/product-v1.5.0-1659a5)](package.json)
+[![Product](https://img.shields.io/badge/product-v1.6.0-1659a5)](package.json)
 [![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
@@ -17,7 +17,11 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 </div>
 
-## v1.5.0: Research with citations
+## v1.6.0: Company briefs and review reminders
+
+Open Unitree's company details and expand **Research brief** below its positions. Each finding links to a dated source and its graph evidence. The existing watchlist now flags due reviews and counts graph revisions recorded over the past seven days, not company news. Notes and watchlists stay in the current browser and do not sync across sites.
+
+### Research with citations
 
 Ten read-only MCP tools now include **industry membership** by market and review status, **company briefs** with evidence and limits, and **watchlist changes** for up to 20 issuers by review date. This is recorded graph history, not a news feed.
 
@@ -25,7 +29,7 @@ Run `npm ci`, `npm run agent:prepare`, then `npm run agent:demo -- --industry HB
 
 ### What has a company actually demonstrated?
 
-The first **20 research profiles** distinguish actors, products and milestones, with at least two cited documents per issuer, limits and follow-up questions. Try `npm run research:profiles -- CXMT` or [browse the pilot and filters (Chinese)](docs/RESEARCH_PROFILES.md). These are local research features; the website layout is unchanged.
+The **30 research profiles** shared by the website and Agent distinguish actors, products and milestones, with at least two cited documents per issuer, limits and follow-up questions. Try `npm run research:profiles -- CXMT` or [browse the profiles and filters (Chinese)](docs/RESEARCH_PROFILES.md).
 
 ### A search hit is not a verified relationship
 
@@ -42,7 +46,7 @@ The existing layout now uses improved acronym, legal-name and ticker matching. W
 <!-- snapshot-summary:start -->
 | Listed issuers | Chains / segments | Company mappings | Specific mappings | Public sources |
 | ---: | ---: | ---: | ---: | ---: |
-| **4,552** | **12 / 111** | **6,625** | **6,003 (93.3% of issuers)** | **4,653** |
+| **4,552** | **12 / 111** | **6,625** | **6,005 (93.4% of issuers)** | **4,653** |
 
 - Data version: **v1.2.0**
 - Last checked: **2026-12-21**

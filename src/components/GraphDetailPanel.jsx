@@ -40,6 +40,7 @@ export function GraphDetailPanel({
   relationDetail,
   relationHistory,
   companyHistory,
+  profile,
   historyLoading,
   historyUnavailable,
   onRetryHistory,
@@ -164,6 +165,10 @@ export function GraphDetailPanel({
             copy={copy}
           />
         </>
+      )}
+
+      {detail.kind === "issuer" && profile && (
+        <CompanyBrief key={profile.issuer_id} profile={profile} locale={locale} onSelectRelation={onSelectRelation} />
       )}
 
       {detail.kind === "issuer" && watchRecord && (
@@ -357,6 +362,29 @@ function EvidenceBadge({ relation, copy }) {
     className = "isOntology";
   }
   return <em className={`txEvidenceBadge ${className}`}>{label}</em>;
+}
+
+const stageNames = {
+  plan: "规划", investment: "参股", research: "研发", sample: "送样或试产",
+  product: "产品披露", orders: "获单", volume: "量产", deployed: "已应用",
+};
+
+function CompanyBrief({ profile, locale, onSelectRelation }) {
+  const en = locale === "en";
+  return <details className="txDetailSection txCompanyBrief">
+    <summary>{en ? "Research brief (Chinese)" : "研究档案"} · {profile.document_count} {en ? "sources" : "份资料"}</summary>
+    <h3 lang="zh">{profile.question}</h3>
+    {profile.findings.map((finding, index) => (
+      <article key={index}>
+        <time dateTime={finding.source.publish_date}>{finding.source.publish_date} · {en ? finding.stage : stageNames[finding.stage]}</time>
+        <p lang="zh">{finding.statement}</p>
+        <a href={finding.source.url} target="_blank" rel="noreferrer" lang="zh">{finding.source.title} <ExternalLink size={12} /></a>
+        <button type="button" onClick={() => onSelectRelation(finding.relation_id)}>{historyCopy(locale).relation}</button>
+      </article>
+    ))}
+    <p lang="zh"><strong>不能据此推断：</strong>{profile.boundary}</p>
+    <p lang="zh"><strong>后续核对：</strong>{profile.follow_up}</p>
+  </details>;
 }
 
 function ResearchNote({ record, copy, onUpdate, events, locale, loading, unavailable, onRetry, onSelectRelation }) {

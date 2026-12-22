@@ -3,6 +3,34 @@ import { expect, test } from "@playwright/test";
 const MAX_BROWSER_READY_AFTER_SNAPSHOT_MS = 2_500;
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test(`research brief, evidence and local review reminders at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.clock.setFixedTime(new Date("2026-12-23T04:00:00Z"));
+    await page.addInitScript(() => {
+      localStorage.setItem("ai-chaingraph-disclaimer", "ack");
+      localStorage.setItem("ai-chaingraph-locale", "zh");
+    });
+    await page.goto("./?entity=issuer%3Acn-sh-688836");
+    const brief = page.locator(".txCompanyBrief");
+    await brief.locator("summary").click();
+    await expect(brief).toContainText("关节模组");
+    await expect(brief.getByRole("link").last()).toHaveAttribute("href", /002178_20260602_SU4G.pdf$/);
+    expect(await brief.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    await brief.getByRole("button", { name: "查看关系" }).last().click();
+    await expect(page.locator(".txEvidenceSection")).toContainText("关节模组");
+    await page.getByRole("button", { name: "加入观察", exact: true }).click();
+    await page.getByLabel("下次复核").fill("2026-12-22");
+    await page.reload();
+    if (viewport.width < 760) await page.getByRole("button", { name: "打开研究工作区" }).click();
+    const watched = page.locator(".txWatchlistItems button").filter({ hasText: "宇树" });
+    await expect(watched).toContainText("待复查");
+    await expect(watched).toContainText("近 7 天修订");
+    await watched.click();
+    await page.getByLabel("下次复核").fill("2027-01-01");
+    await expect(watched).not.toContainText("待复查");
+    await expect(page).not.toHaveURL(/2027-01-01/);
+  });
+
   for (const [query, node, company, source] of [
     ["HBM", "高带宽存储HBM", "海光信息", "1225083088.PDF"],
     ["GPU", "GPU与AI加速器", "超威半导体", "amd-20251227.htm"],

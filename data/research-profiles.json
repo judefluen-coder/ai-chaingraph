@@ -510,5 +510,245 @@
         "statement": "封装 PI 和临时键合胶处于开发验证和市场推广阶段。"
       }
     ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-600176",
+    "question": "电子布和服务器主板之间隔了几道工序？",
+    "boundary": "面向服务器的基材不等于生产服务器主板，也不证明终端品牌采购。",
+    "follow_up": "核对超薄布规格、下游认证以及实际出货。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:fd8a3fd52dd167af5445a76c",
+        "claim_id": "claim:6a60fdc8dc95a1df87fc2ada",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "电子级细纱可制成电子布，后者与树脂、铜箔等制成覆铜板，再用于 PCB。"
+      },
+      {
+        "relation_id": "relation:issuer_element:fd8a3fd52dd167af5445a76c",
+        "claim_id": "claim:c1845180f17a3c15742418f6",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "deployed",
+        "statement": "淮安电子级玻纤和电子布产线已投产，产品面向高性能 PCB 基材需求。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688262",
+    "question": "端侧芯片量产是否代表新 IP 已经授权？",
+    "boundary": "内部测试与对外授权是不同阶段，不能把量产芯片的进度套到新 IP。",
+    "follow_up": "核实 DPNPU 是否取得外部授权或进入客户产品。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:dabcfe7db3dbb58dce3d0dfe",
+        "claim_id": "claim:ede25396a7ec29269219a623",
+        "subject": "issuer",
+        "role": "integrate",
+        "stage": "volume",
+        "statement": "CCR4001S 集成 NPU，已进入量产供货。"
+      },
+      {
+        "relation_id": "relation:issuer_element:37599dbf9bc9751a4cdc60ea",
+        "claim_id": "claim:2701d76c4255b64a295aa200",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "research",
+        "statement": "自研 DPNPU 神经网络处理器 IP 完成内部测试。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688343",
+    "question": "公司提供加速卡，还是提供算力？",
+    "boundary": "算力服务验收不等于加速卡销量，也不能推出客户使用了哪款芯片。",
+    "follow_up": "区分硬件交付和算力服务的验收与回款口径。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:86e4fa7ec4440e14e909ec72",
+        "claim_id": "claim:a45fe23e0116584a325019e6",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "product",
+        "statement": "公司以自研推理加速卡参与智算集群建设。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:679d31802be2aa75842288e4",
+        "claim_id": "claim:93c3d2329c3780b4f26c1cd0",
+        "subject": "subsidiary",
+        "role": "provide",
+        "stage": "deployed",
+        "statement": "全资子公司的训练和推理算力服务项目已交付验收。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688720",
+    "question": "晶圆制造材料和 HBM 封装材料有何不同？",
+    "boundary": "提供封装材料不等于生产 HBM，单项材料已供货也不代表全系列放量。",
+    "follow_up": "按电镀材料品种核对验证和供货阶段。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:831f63cb0e1070a95b55187f",
+        "claim_id": "claim:08858e2d049db569a149ca46",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "晶圆制造材料包括电镀液、光刻胶及其配套试剂。"
+      },
+      {
+        "relation_id": "relation:issuer_element:f4721e436547e2f8e54e68c0",
+        "claim_id": "claim:1f35fc93276c71344fb16766",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "先进封装材料涉及 TSV、RDL 和凸块工艺，目标应用包括 HBM 封装。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-002552",
+    "question": "铜箔项目和覆铜板研发分别由谁推进？",
+    "boundary": "项目设计产能不等于实际产量，M9 的研发进度也不能和 M7 的批产进度混用。",
+    "follow_up": "跟踪金宝电子铜箔项目达产和 M9 后续验证。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:d0a228c24e8af68052b363df",
+        "claim_id": "claim:f0fad916101c55d142f96318",
+        "subject": "subsidiary",
+        "role": "invest",
+        "stage": "plan",
+        "statement": "募集资金用于子公司金宝电子的 HVLP 铜箔项目。"
+      },
+      {
+        "relation_id": "relation:issuer_element:1043867d7d058b93a06b39d4",
+        "claim_id": "claim:cfac630411e376b7a91df8f8",
+        "subject": "subsidiary",
+        "role": "develop",
+        "stage": "research",
+        "statement": "金宝电子完成 M9 系列高速覆铜板研发，另推进 M7 批量生产。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-002583",
+    "question": "专网通信与 AI 的结合点在哪里？",
+    "boundary": "具体指挥调度应用不能推及所有专网设备，也不能据此拆算 AI 收入。",
+    "follow_up": "核实后续项目中的 AI 模块与合同范围。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:11931fb3c2e58f7e17168da8",
+        "claim_id": "claim:9449fcc29ad9333770cdf970",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "公司提供专网通信、公专融合及智能指挥调度方案。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:0bcff45c437c87c6f86ff0d6",
+        "claim_id": "claim:79016e59fba454d3fa54ac21",
+        "subject": "issuer",
+        "role": "integrate",
+        "stage": "product",
+        "statement": "指挥调度产品结合 AI 技术，用于辅助警情预判。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-002609",
+    "question": "面向车主与面向停车场的产品有何区别？",
+    "boundary": "接入外部模型并不等于自行训练基础模型，产品功能不等于付费转化。",
+    "follow_up": "分别追踪车主服务使用量及场端云托管续约。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:e90a5a5ba73ef4cb480dc035",
+        "claim_id": "claim:8a5ac11727754c204e8663ec",
+        "subject": "issuer",
+        "role": "integrate",
+        "stage": "deployed",
+        "statement": "捷停车小程序接入 DeepSeek，用于车位推荐和预测等服务。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:f42eebd44a1885960f9935ee",
+        "claim_id": "claim:84a17c5928ae02024e0ee7a6",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "product",
+        "statement": "公司自研面向停车运营的经营平台和云托管软件。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-002815",
+    "question": "已投产的 PCB 与计划建设的载板是同一项目吗？",
+    "boundary": "珠海 PCB 项目不能作为封装载板基地已投产的证据。",
+    "follow_up": "跟踪载板基地建设进度与客户认证。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:87f69ae324c33e29b3b873ac",
+        "claim_id": "claim:4743c2d2b40d044ccdaeee2c",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "deployed",
+        "statement": "珠海二期服务器和通信高多层 PCB 新增产能已投产。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:f583d776624811e8f8eca2b6",
+        "claim_id": "claim:18ea683e5634f8a62e3c9fb3",
+        "subject": "subsidiary",
+        "role": "invest",
+        "stage": "plan",
+        "statement": "控股子公司拟投资建设集成电路封装载板生产基地。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300571",
+    "question": "液冷服务器量产与算力服务协议有何关联？",
+    "boundary": "框架协议不能证明实际采购量，也不证明指定服务器已用于该项目。",
+    "follow_up": "核对具体订单、交付型号和算力结算记录。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:3f53ffa5b35b66f2553de0eb",
+        "claim_id": "claim:c88ab1267f55241bc80b75e5",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "volume",
+        "statement": "披露 406G4 冷板液冷服务器已量产。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:bed90fe48d51184b07aa8798",
+        "claim_id": "claim:a866c71691a37e325868e25c",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "plan",
+        "statement": "算力技术服务框架协议涉及算力、存储及网络等资源。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-301629",
+    "question": "探针台进入客户产线意味着什么？",
+    "boundary": "测试设备进入产线不等于承接芯片代测，也不足以确认特定存储型号。",
+    "follow_up": "跟踪不同尺寸设备的导入、验收和批量交付。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:02e99644e2e5bf2392ea0864",
+        "claim_id": "claim:b7ab277c6401ff8a4923c78f",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "deployed",
+        "statement": "披露推进 12 英寸探针台进入先进封测、存储芯片及晶圆制造客户产线。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:ca614b070fa2b2397b0a5092",
+        "claim_id": "claim:bf20c2d6c44c2e730adc29f1",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "提供探针台、分选机和配套自动测试设备。"
+      }
+    ]
   }
 ]

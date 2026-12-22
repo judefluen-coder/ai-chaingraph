@@ -9,7 +9,7 @@
 
 [GitHub Pages 在线体验](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites 备用入口](https://ai-chaingraph.judefluen.chatgpt.site/) · [English](README.en.md)
 
-[![Product](https://img.shields.io/badge/product-v1.5.0-1659a5)](package.json)
+[![Product](https://img.shields.io/badge/product-v1.6.0-1659a5)](package.json)
 [![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
@@ -22,7 +22,13 @@
 
 > AI-ChainGraph 不是“AI 概念股名单”，也不回答“应该买什么”。它回答的是：**一家公司在 AI 产业链中具体做什么、处在哪一环、上下游如何连接，以及这个判断来自哪里。**
 
-## v1.5.0：让 Agent 带着出处回答
+## v1.6.0：看懂一家公司，记住下次查什么
+
+搜索 **宇树科技**，在公司详情的产业位置下方展开 **研究档案**。每条判断旁都有披露日期和原始材料，还能点「查看关系」核对证据。
+
+加入观察后，在研究备注里设置「下次复核」。左侧观察列表会提示到期复查和近 7 天的图谱修订。修订按审核记录统计，不是公司新闻。名单和备注只保存在当前浏览器、当前站点，两个网址不会自动同步。
+
+### 让 Agent 带着出处回答
 
 | 想问什么 | 现在能查到什么 |
 | --- | --- |
@@ -34,9 +40,9 @@
 
 ### 一家公司，能确认到哪一步？
 
-长鑫披露的 DRAM 产品能不能算 HBM？宇树做整机，也做哪些部件？首批 **20 家深度档案** 把业务主体、产品、阶段和证据放在一起，每家引用至少两份公开材料，列出不能推断的结论和下一步核对项。
+长鑫披露的 DRAM 产品能不能算 HBM？宇树做整机，也做哪些部件？本版 **30 家深度档案** 把业务主体、产品、阶段和证据放在一起，每家引用至少两份公开材料，列出不能推断的结论和下一步核对项。
 
-在仓库运行 `npm run research:profiles -- 长鑫`，或[先看样例和筛选方法](docs/RESEARCH_PROFILES.md)。深度档案是本地研究功能，网站沿用原有布局。
+在仓库运行 `npm run research:profiles -- 长鑫`，或[先看样例和筛选方法](docs/RESEARCH_PROFILES.md)。网页和 Agent 复用同一批档案，未建档公司仍可查看基础关系。
 
 ### 搜到公司，不等于证实业务
 
@@ -49,7 +55,7 @@
 <!-- snapshot-summary:start -->
 | 上市发行人 | 产业链 / 环节 | 公司产业映射 | 具体动作关系 | 公开证据来源 |
 | ---: | ---: | ---: | ---: | ---: |
-| **4,552** | **12 / 111** | **6,625** | **6,003（93.3% 公司）** | **4,653** |
+| **4,552** | **12 / 111** | **6,625** | **6,005（93.4% 公司）** | **4,653** |
 
 - 数据版本：**v1.2.0**
 - 最近核验：**2026-12-21**
