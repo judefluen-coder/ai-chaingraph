@@ -1,6 +1,6 @@
 {
-  "specific_issuer_rate": 0.9332,
-  "specific_relation_rate": 0.9056,
-  "issuers_generic_only": 304,
+  "specific_issuer_rate": 0.9334,
+  "specific_relation_rate": 0.906,
+  "issuers_generic_only": 303,
   "sparse_segments": 7
 }

@@ -8,13 +8,20 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 [GitHub Pages](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites mirror](https://ai-chaingraph.judefluen.chatgpt.site/) · [简体中文](README.md)
 
-[![Version](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
+[![Product](https://img.shields.io/badge/product-v1.3.0-1659a5)](package.json)
+[![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
 [![Code License: MIT](https://img.shields.io/badge/code-MIT-2ea44f.svg)](LICENSE)
 [![Data License: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-2ea44f.svg)](DATA_LICENSE.md)
 
 </div>
+
+## v1.3.0: A search hit is not a verified relationship
+
+Search for **HBM** and open the industry node to inspect issuer actions and sources. Integrating HBM into an accelerator is not manufacturing memory. A keyword in an industry description is not a graph edge.
+
+The existing layout now uses improved acronym, legal-name and ticker matching. Weekly review includes historical leads, with corrections preserved in recorded history. [Research audit and evidence sample (Chinese)](docs/weekly-reviews/2026-12-22.md) · [Review workflow](docs/WEEKLY_UPDATES.md)
 
 ## Agent Access
 

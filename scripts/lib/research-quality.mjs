@@ -1,0 +1,103 @@
+import { buildDetailModel, createGraphViewIndex, searchTransmissionGraph } from "../../src/lib/transmissionViewModel.js";
+import { isSemanticReviewPending } from "../../src/lib/semanticReview.js";
+import { INVESTMENT_CONTEXT, SPECIFIC_RELATION_TYPES } from "./relationship-quality.mjs";
+import { nextWeeklyCheckAt } from "./weekly-schedule.mjs";
+
+const focus = [
+  ["HBM", "component:hbm"], ["GPU", "product:ai_accelerators"],
+  ["CPO", "component:cpo_silicon_photonics"], ["先进制程", "product:advanced_foundry"],
+  ["液冷", "product:liquid_cooling_systems"], ["机器人", "product:industrial_service_robots"],
+];
+
+// A stable window within each Shanghai review week. Never treat a queue entry as evidence.
+export function rotate(items, period, count) {
+  const sorted = [...items].sort((a, b) => a.id.localeCompare(b.id, "en"));
+  if (!sorted.length) return [];
+  const start = (period * count) % sorted.length;
+  return Array.from({ length: Math.min(count, sorted.length) }, (_, n) => sorted[(start + n) % sorted.length]);
+}
+
+export function researchQuality(graph, now) {
+  const index = createGraphViewIndex(graph);
+  const week = Math.floor(Date.parse(nextWeeklyCheckAt(now)) / 604800000);
+  const local = new Date(now.getTime() + 8 * 3600000);
+  const month = local.getUTCFullYear() * 12 + local.getUTCMonth();
+  const broad = [], pending = [], thin = [], subjectChecks = [];
+  let singleMapping = 0, singleSource = 0, nonPending = 0;
+  const missing = [];
+  for (const issuer of index.issuers) {
+    const mappings = index.issuerMappingsByIssuer.get(issuer.id) || [];
+    const sources = new Set();
+    let hasSpecific = false;
+    for (const r of mappings) {
+      const documents = (r.claim_ids || []).map(id => index.sourcesById.get(index.claimsById.get(id)?.source_document_id));
+      if (!documents.length || documents.some(doc => !doc?.url)) missing.push(r.id);
+      if (r.relation_type === "issuer_produces" && r.claim_ids?.some(id =>
+        INVESTMENT_CONTEXT.test(index.claimsById.get(id)?.excerpt))) {
+        subjectChecks.push(r);
+      }
+      for (const doc of documents) if (doc) sources.add(doc.id);
+      if (isSemanticReviewPending(r)) pending.push(r);
+      else if (SPECIFIC_RELATION_TYPES.has(r.relation_type)) hasSpecific = true;
+      else broad.push(r);
+    }
+    if (hasSpecific) nonPending++;
+    if (sources.size === 1) singleSource++;
+    if (mappings.length === 1) singleMapping++;
+    if (hasSpecific && mappings.length === 1 && sources.size === 1) thin.push(mappings[0]);
+  }
+
+  const topics = focus.map(([query, id]) => {
+    const hits = searchTransmissionGraph(graph, query, { limit: graph.entities.length });
+    const names = new Set(hits.filter(hit => hit.kind === "issuer").map(hit => hit.id));
+    const members = buildDetailModel(graph, id).relatedIssuers;
+    return {
+      query, id, rank: hits.findIndex(hit => hit.id === id) + 1, keyword_issuers: names.size,
+      mapped_issuers: members.length, overlap: members.filter(m => names.has(m.issuer.id)).length,
+      pending: members.filter(m => isSemanticReviewPending(m.mapping)).length,
+      broad: members.filter(m => m.mapping.relation_type === "issuer_participates_in_segment").length,
+    };
+  });
+
+  const task = r => ({
+    id: r.id, issuer: index.entitiesById.get(r.from_id).name, target: index.entitiesById.get(r.to_id).name,
+    sources: [...new Set((r.claim_ids || []).map(id => index.sourcesById.get(index.claimsById.get(id)?.source_document_id)?.url))],
+  });
+  const sparse = graph.meta.quality.sparse_segments.map(segment => {
+    const element = index.elements.find(item => index.segmentRelationByElement.get(item.id)?.from_id === segment.segment_id);
+    const members = index.issuerIdsByElement.get(element?.id);
+    const terms = [...new Set([segment.name, ...(element?.aliases || []),
+      ...focus.filter(([, id]) => id === element?.id).map(([query]) => query)])];
+    const hits = terms.flatMap(query =>
+      searchTransmissionGraph(graph, query, { limit: graph.entities.length }));
+    const leads = new Map(hits.filter(hit => hit.kind === "issuer" && !members?.has(hit.id))
+      .map(hit => [hit.id, { id: hit.id, name: hit.primary, match: hit.match }]));
+    for (const claim of graph.claims) {
+      const source = index.sourcesById.get(claim.source_document_id);
+      const issuer = index.entitiesById.get(source?.issuer_id);
+      if (!issuer || members?.has(issuer.id)) continue;
+      if (terms.some(term => claim.excerpt?.includes(term) || claim.excerpt_en?.includes(term))) {
+        leads.set(issuer.id, { id: issuer.id, name: issuer.name, match: "claim_text", url: source.url });
+      }
+    }
+    return { ...segment, terms, search_leads_only: rotate(leads.values(), week, 3) };
+  });
+  return {
+    data_changed_at: graph.meta.updated_at, checked_at: graph.meta.refresh.last_checked_at,
+    source_cutoff: graph.meta.refresh.source_cutoff_date,
+    issuers: index.issuers.length, single_mapping: singleMapping, single_document: singleSource,
+    issuers_with_nonpending_specific: nonPending, pending_relations: pending.length,
+    missing_evidence: missing, topics,
+    weekly: {
+      next_check: nextWeeklyCheckAt(now), sparse,
+      verify_investee_attribution: subjectChecks.map(task),
+      verify_action: rotate(pending, week, 8).map(task),
+      review_broad: rotate(broad, week, 6).map(task),
+      seek_second_source: rotate(thin, week, 6).map(task),
+    },
+    monthly: {
+      period: local.toISOString().slice(0, 7),
+      check_source_access: rotate(graph.source_documents, month, 20).map(({ id, url }) => ({ id, url })),
+    },
+  };
+}

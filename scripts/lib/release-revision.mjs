@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import pkg from "../../package.json" with { type: "json" };
 
 export function sha256(content) {
   return createHash("sha256").update(content).digest("hex");
@@ -10,6 +11,7 @@ export function createReleaseRevision({ commit, dirty, snapshot, status }) {
   }
   return {
     schema_version: "1.0.0",
+    product_version: pkg.version,
     commit,
     dirty,
     snapshot_sha256: sha256(snapshot),

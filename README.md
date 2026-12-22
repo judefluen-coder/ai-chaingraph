@@ -9,7 +9,8 @@
 
 [GitHub Pages 在线体验](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites 备用入口](https://ai-chaingraph.judefluen.chatgpt.site/) · [English](README.en.md)
 
-[![Version](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
+[![Product](https://img.shields.io/badge/product-v1.3.0-1659a5)](package.json)
+[![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
 [![Code License: MIT](https://img.shields.io/badge/code-MIT-2ea44f.svg)](LICENSE)
@@ -20,6 +21,12 @@
 [![AI-ChainGraph AI 产业传导全景](docs/assets/ai-chaingraph-v1.1-overview.png)](https://judefluen-coder.github.io/ai-chaingraph/)
 
 > AI-ChainGraph 不是“AI 概念股名单”，也不回答“应该买什么”。它回答的是：**一家公司在 AI 产业链中具体做什么、处在哪一环、上下游如何连接，以及这个判断来自哪里。**
+
+## v1.3.0：搜到公司，不等于证实业务
+
+试着搜索 **HBM**。先打开产业节点看公司和动作，再回到对应披露。产品里集成 HBM，不等于自己生产 HBM；只在行业描述里提到，更不能直接算作图谱关系。
+
+本版保留现有布局，改进了产业缩写、发行人全称和证券代码检索。周检新增历史补查清单，修订保留原记录。[查看本版体检和证据抽样](docs/weekly-reviews/2026-12-22.md) · [更新流程](docs/WEEKLY_UPDATES.md)
 
 ## Agent 版本
 

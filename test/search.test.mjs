@@ -24,3 +24,13 @@ test("cached search preserves symbol, alias, bilingual, and market results", () 
   assert.equal(searchTransmissionGraph(graph, "热管理材料", { market: "us" })[0].id, "material:thermal");
   assert.equal(searchTransmissionGraph(graph, "301716", { market: "a_share" })[0].id, "issuer:cn");
 });
+
+test("exact company identity beats nodes, nodes beat industry text, and codes normalize", () => {
+  const results = searchTransmissionGraph(graph, "热管理材料");
+  assert.deepEqual(results.map(item => item.match), ["industry_node", "industry_text"]);
+  assert.equal(searchTransmissionGraph(graph, "ＳＺ：３０１７１６")[0].match, "code");
+  assert.equal(searchTransmissionGraph(graph, "NASDAQ:NVDA")[0].id, "issuer:us");
+  assert.deepEqual(searchTransmissionGraph(graph, "　（）."), []);
+  const sample = { ...graph, entities: [...graph.entities, { id: "issuer:power", entity_type: "issuer", name: "Electric Power" }] };
+  assert.deepEqual(searchTransmissionGraph(sample, "CPO"), []);
+});

@@ -1,6 +1,6 @@
 {
   "name": "ai-chaingraph",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -19,14 +19,20 @@
     "check:sites-release-ready": "node scripts/verify-release-parity.mjs --preflight",
     "verify:sites-deployed": "node scripts/verify-release-parity.mjs --deployed",
     "preview": "vite preview --host 127.0.0.1",
+    "pretest": "node scripts/build-release-history.mjs",
     "test": "node --test",
+    "test:research": "node scripts/build-release-history.mjs && node --test test/research-baseline.test.mjs",
+    "audit:research": "node scripts/review-research.mjs",
     "test:e2e": "playwright test",
     "benchmark:graph": "node scripts/benchmark-graph.mjs",
     "check:performance": "node scripts/benchmark-graph.mjs --check",
     "validate:snapshot": "node scripts/validate-public-snapshot.mjs",
+    "postvalidate:snapshot": "npm run audit:research",
     "audit:relationships": "node scripts/audit-relationship-depth.mjs",
     "audit:semantic-precision": "node scripts/audit-semantic-precision.mjs",
-    "update:weekly": "node scripts/update-weekly-snapshot.mjs"
+    "preupdate:weekly": "npm run audit:research",
+    "update:weekly": "node scripts/update-weekly-snapshot.mjs",
+    "update:backfill": "node scripts/update-weekly-snapshot.mjs --backfill"
   },
   "dependencies": {
     "@dagrejs/dagre": "^3.0.0",

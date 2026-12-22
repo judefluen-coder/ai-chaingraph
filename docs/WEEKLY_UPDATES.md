@@ -8,7 +8,7 @@ AI-ChainGraph uses a reviewed weekly publication cycle rather than overwriting f
 - Record every new listing as `included` or `excluded` with an official exchange URL and a decision reason. A listing must never disappear merely because it is outside the current ontology.
 - Approve a current-period reconciliation only after recording all three exchange check times; future-dated checks or approval before those checks fail validation.
 - Add every included A-share as an issuer, security, L1 issuance relation, and at least one evidence-backed typed industry relationship.
-- Inspect official disclosures published since the previous source cutoff.
+- Inspect official disclosures published since the previous source cutoff. Also run the historical review below; an old filing is eligible if it supplies missing evidence.
 - Prioritize companies that still have only broad segment mappings and segments with fewer than five issuer mappings.
 - Add approved source documents, concise claims, and typed issuer relationships as a `*.batch.json` file under `data/weekly-candidates/`.
 - Run `npm run update:weekly` and `npm run build:sites`; the release build includes tests, snapshot and relationship audits, semantic and search-performance checks, browser regression tests, and Sites package validation.
@@ -20,6 +20,16 @@ AI-ChainGraph uses a reviewed weekly publication cycle rather than overwriting f
 - Monday 10:30 Asia/Shanghai: GitHub Actions checks that the weekly refresh is no more than eight days old and that at least 90% of issuers have a specific relationship.
 
 The local Monday heartbeat is configured separately from GitHub Actions. Actions validates freshness; it does not independently collect evidence or publish Sites. The heartbeat requires an available executor and working credentials. On a temporary network error, retry at most twice, retaining the failed stage and commit SHA. On a quality failure, stop publication and report it; never change review dates merely to make a gate pass. Resume from the actual PR/deployment state to avoid duplicate batches or releases.
+
+## Historical review (v1.3.0)
+
+1. Run `npm run audit:research` before collecting evidence. It reads the current snapshot and writes `output/research-quality.json` (not committed). The full release check regenerates this file and the Monday Actions job retains it for 35 days. This is a diagnostic queue, not a claim of automatic verification.
+2. Each Monday at 09:00 Shanghai time the rotating sample changes: up to eight pending actions, six broad mappings and six single-document, single-mapping cases. Inspect issuer, action and target separately. Review the investment flags for control, consolidation and attribution. Counts exclude historical relations. A nonpending record is not necessarily human-verified.
+3. For every segment below five mappings, search formal filings using the supplied terms even when no local leads exist. Search hits and existing claim fragments are leads only. Once per calendar month, check the rotating 20 public URLs and record access failures separately from unsupported claims. Do not infer validity from HTTP success.
+4. Record reviewed IDs, links, page/section, date, conclusion and unresolved items in `docs/weekly-reviews/`. Use the [first audit](weekly-reviews/2026-12-22.md) as an example. Use approved batches only; never turn the queue into a direct import. Ordinary weekly review uses `npm run update:weekly` (includes a pre-import diagnostic). Run `npm run validate:snapshot` afterwards to refresh the report.
+5. Between full reviews, `npm run update:backfill` handles only approved corrections and sources no newer than the current cutoff. It preserves listing reconciliation, last weekly check and schedule, skips unrelated rule promotions and records actual data changes separately. Do not use this command for new listings, fresh disclosures or to clear an overdue check. Replaying applied batches does not duplicate records.
+
+`npm run test:research` rebuilds recorded history and checks 20 repeatable questions. `npm run build:sites` includes these checks, the research audit, browser tests and packaging. Product version in `release-revision.json` follows package.json; data version, contract version, source cutoff and change time are independent. A successful local build does not establish deployment parity.
 
 ## Evidence policy
 
