@@ -1,0 +1,162 @@
+{
+  "batch_id": "weekly-2026-12-22-subject-correction",
+  "review_status": "approved",
+  "reviewer": "codex:official-evidence-audit",
+  "reviewed_at": "2026-12-22T07:22:05.789Z",
+  "entities": [],
+  "source_documents": [],
+  "claims": [
+    {
+      "id": "claim:abl-compute-20261222",
+      "source_document_id": "source:ee5579acbc984321313a1c66",
+      "excerpt": "2025 年报第 20 页单列算力租赁业务成本，结合主营服务披露，记录提供算力租赁，不等同于生产算力芯片。",
+      "excerpt_en": "2025 annual report, p. 20: compute leasing is a separate service with reported costs. This is not chip production.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:22:05.789Z"
+    },
+    {
+      "id": "claim:choho-robotics-20261222",
+      "source_document_id": "source:c26ac8d4c0e477b26ef1defa",
+      "excerpt": "2025 年报第 20 页研发项目进展：征和工业完成灵巧手原型机研制，推出 CHOHO Hand 系列。记录研发，不推断已量产。",
+      "excerpt_en": "2025 annual report, p. 20: CHOHO completed a dexterous hand prototype. This supports development, not volume production.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:22:05.789Z"
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation:issuer_element:abl-compute-20261222",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sz-301259",
+      "to_id": "service:ai_compute_cloud",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:abl-compute-20261222"
+      ],
+      "replaces_relation_id": "relation:issuer_segment_fallback:649afd63fb37f9f55f747cbd",
+      "attributes": {
+        "legacy_chain_id": "cloud_data_centers",
+        "legacy_segment_id": "ai_compute_cloud"
+      }
+    },
+    {
+      "id": "relation:issuer_element:choho-robotics-20261222",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sz-003033",
+      "to_id": "component:robotics_components",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:choho-robotics-20261222"
+      ],
+      "replaces_relation_id": "relation:issuer_segment_fallback:0c0707e4bde273905ca7f82e",
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    }
+  ],
+  "replaced_relations": [
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:649afd63fb37f9f55f747cbd",
+        "relation_type": "issuer_participates_in_segment",
+        "from_id": "issuer:cn-sz-301259",
+        "to_id": "segment:ai_compute_cloud",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:73b8505b21a30835d06077b7"
+        ],
+        "attributes": {
+          "mapping_precision": "segment_fallback",
+          "legacy_chain_id": "cloud_data_centers",
+          "legacy_segment_id": "ai_compute_cloud",
+          "candidate_element_id": "service:ai_compute_cloud",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "segment_fallback"
+        }
+      },
+      "source_document_id": "source:ee5579acbc984321313a1c66",
+      "reason": "2025 年报第 20 页单列算力租赁业务成本，结合主营服务披露，记录提供算力租赁，不等同于生产算力芯片。",
+      "reason_en": "2025 annual report, p. 20: compute leasing is a separate service with reported costs. This is not chip production."
+    },
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:0c0707e4bde273905ca7f82e",
+        "relation_type": "issuer_participates_in_segment",
+        "from_id": "issuer:cn-sz-003033",
+        "to_id": "segment:robotics_components",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:e215d6cd0e20414132d33fde"
+        ],
+        "attributes": {
+          "mapping_precision": "segment_fallback",
+          "legacy_chain_id": "ai_devices_robotics",
+          "legacy_segment_id": "robotics_components",
+          "candidate_element_id": "component:robotics_components",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "segment_fallback"
+        }
+      },
+      "source_document_id": "source:c26ac8d4c0e477b26ef1defa",
+      "reason": "2025 年报第 20 页研发项目进展：征和工业完成灵巧手原型机研制，推出 CHOHO Hand 系列。记录研发，不推断已量产。",
+      "reason_en": "2025 annual report, p. 20: CHOHO completed a dexterous hand prototype. This supports development, not volume production."
+    }
+  ],
+  "withdrawn_relations": [
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:77024deeed4f1f25f02f6e92",
+        "relation_type": "issuer_produces",
+        "from_id": "issuer:cn-sz-301259",
+        "to_id": "product:ai_accelerators",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:47bd56dea91173b615e7b4a9"
+        ],
+        "attributes": {
+          "mapping_precision": "evidence_typed_anchor",
+          "legacy_chain_id": "ai_chips_ip",
+          "legacy_segment_id": "ai_accelerators",
+          "candidate_element_id": "product:ai_accelerators",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "evidence_action_resolved",
+          "promoted_from_relation_type": "issuer_participates_in_segment",
+          "promoted_from_target_id": "segment:ai_accelerators",
+          "promotion_rule": "production-action-v1",
+          "promotion_version": "2"
+        }
+      },
+      "source_document_id": "source:ee5579acbc984321313a1c66",
+      "reason": "2025 年报第 39 页明确中昊芯英是未并表的参股公司。被投资企业量产不证明艾布鲁生产加速器。",
+      "reason_en": "Page 39 identifies a non-consolidated investee. Its chip production cannot be attributed to the investor."
+    },
+    {
+      "relation": {
+        "id": "relation:issuer_element:853b126e7620c238d75f217a",
+        "relation_type": "issuer_produces",
+        "from_id": "issuer:cn-sh-688110",
+        "to_id": "product:ai_accelerators",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:cd9bc348e2e1f88a7ce48f8a"
+        ],
+        "attributes": {
+          "mapping_precision": "typed_segment_anchor",
+          "legacy_chain_id": "ai_chips_ip",
+          "legacy_segment_id": "ai_accelerators",
+          "migration_resolution": "typed_element_resolved"
+        }
+      },
+      "source_document_id": "source:dc48044fc8392bb74503f9a9",
+      "reason": "2025 年报第 37 页披露对砺算科技的股权投资。原证据中的 GPU 开发和交付主体不是东芯股份。",
+      "reason_en": "Page 37 describes an investment in Lisuan. The cited GPU activity is the investee’s, not the issuer’s."
+    }
+  ]
+}

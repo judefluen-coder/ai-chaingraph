@@ -1,0 +1,238 @@
+{
+  "batch_id": "weekly-2026-12-22-research-backfill",
+  "review_status": "approved",
+  "reviewer": "codex:official-evidence-audit",
+  "reviewed_at": "2026-12-22T07:15:41.097Z",
+  "entities": [],
+  "source_documents": [
+    {
+      "id": "source:nvidia-h200-20231113",
+      "source_type": "official_site",
+      "title": "英伟达 H200 产品发布公告",
+      "title_en": "NVIDIA Supercharges Hopper, the World’s Leading AI Computing Platform",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform",
+      "publish_date": "2023-11-13",
+      "language": "en",
+      "issuer_id": "issuer:sec-cik-0001045810"
+    },
+    {
+      "id": "source:amd-instinct-20231206",
+      "source_type": "official_site",
+      "title": "AMD Instinct MI300 系列产品发布公告",
+      "title_en": "AMD Delivers Leadership Portfolio of Data Center AI Solutions with AMD Instinct MI300 Series",
+      "url": "https://www.amd.com/en/newsroom/press-releases/2023-12-6-amd-delivers-leadership-portfolio-of-data-center-a.html",
+      "publish_date": "2023-12-06",
+      "language": "en",
+      "issuer_id": "issuer:sec-cik-0000002488"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim:nvidia-hbm-20261222",
+      "source_document_id": "source:nvidia-h200-20231113",
+      "excerpt": "产品公告第 2 段：H200 GPU 集成 141 GB HBM3e。此处记录产品集成，不表示英伟达生产存储芯片。",
+      "excerpt_en": "Announcement, paragraph 2: the H200 GPU incorporates 141 GB of HBM3e, not a claim that NVIDIA manufactures the memory.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:15:41.097Z"
+    },
+    {
+      "id": "claim:amd-hbm-20261222",
+      "source_document_id": "source:amd-instinct-20231206",
+      "excerpt": "公告 AMD Instinct MI300X 小节：MI300X 加速器集成 192 GB HBM3，不能由此认定 AMD 生产 HBM。",
+      "excerpt_en": "AMD Instinct MI300X section: the accelerator incorporates 192 GB of HBM3. This does not establish memory manufacturing.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:15:41.097Z"
+    },
+    {
+      "id": "claim:hygon-hbm-20261222",
+      "source_document_id": "source:30f13023e1ac397904629ef8",
+      "excerpt": "2025 年报第 6、18、25 页：海光 DCU 集成高带宽内存，内存控制器支持 HBM。未据此推断具体代际、供应商或自产。",
+      "excerpt_en": "2025 annual report, pp. 6, 18 and 25: Hygon describes DCU integration of high bandwidth memory and controller support for HBM. No generation or supplier is inferred.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:15:41.097Z"
+    },
+    {
+      "id": "claim:focuslight-cpo-20261222",
+      "source_document_id": "source:3c349afc199cd0e0c555e0dd",
+      "excerpt": "2025 年报第 31 页：炬光科技已启动与 CPO 等技术相关的研发项目。记录研发，不代表已批量交付 CPO 整机。",
+      "excerpt_en": "2025 annual report, p. 31: Focuslight started R&D projects related to CPO. The record does not imply volume shipments of complete systems.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:15:41.097Z"
+    },
+    {
+      "id": "claim:gujie-cooling-20261222",
+      "source_document_id": "source:a0f7cd2fc946a5af962fce2c",
+      "excerpt": "2025 年报第 11 页：黄山谷捷生产功率半导体模块散热基板，产品还包括水冷盒。此处只确认温控部件生产，不推断数据中心客户。",
+      "excerpt_en": "2025 annual report, p. 11: the company manufactures thermal substrates for power semiconductor modules and lists water cooling boxes. No data center customers are inferred.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:15:41.097Z"
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation:issuer_element:nvidia-hbm-20261222",
+      "relation_type": "issuer_integrates",
+      "from_id": "issuer:sec-cik-0001045810",
+      "to_id": "component:hbm",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:nvidia-hbm-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "hbm"
+      }
+    },
+    {
+      "id": "relation:issuer_element:amd-hbm-20261222",
+      "relation_type": "issuer_integrates",
+      "from_id": "issuer:sec-cik-0000002488",
+      "to_id": "component:hbm",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:amd-hbm-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "hbm"
+      }
+    },
+    {
+      "id": "relation:issuer_element:hygon-hbm-20261222",
+      "relation_type": "issuer_integrates",
+      "from_id": "issuer:cn-sh-688041",
+      "to_id": "component:hbm",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:hygon-hbm-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "hbm"
+      }
+    },
+    {
+      "id": "relation:issuer_element:focuslight-cpo-20261222",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sh-688167",
+      "to_id": "component:cpo_silicon_photonics",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:focuslight-cpo-20261222"
+      ],
+      "replaces_relation_id": "relation:issuer_segment_fallback:07fd6acfa4923b36f5f59128",
+      "attributes": {
+        "legacy_chain_id": "network_optical_interconnect",
+        "legacy_segment_id": "cpo_silicon_photonics"
+      }
+    },
+    {
+      "id": "relation:issuer_element:gujie-cooling-20261222",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sz-301581",
+      "to_id": "component:cooling_components",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:gujie-cooling-20261222"
+      ],
+      "replaces_relation_id": "relation:issuer_segment_fallback:134ce828b356d26614778a51",
+      "attributes": {
+        "legacy_chain_id": "data_center_power_cooling",
+        "legacy_segment_id": "cooling_components"
+      }
+    }
+  ],
+  "replaced_relations": [
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:07fd6acfa4923b36f5f59128",
+        "relation_type": "issuer_integrates",
+        "from_id": "issuer:cn-sh-688167",
+        "to_id": "component:cpo_silicon_photonics",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:71b83e19ae67b86b1e6d72ce"
+        ],
+        "attributes": {
+          "mapping_precision": "evidence_typed_anchor",
+          "legacy_chain_id": "network_optical_interconnect",
+          "legacy_segment_id": "cpo_silicon_photonics",
+          "candidate_element_id": "component:cpo_silicon_photonics",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "evidence_action_resolved",
+          "promoted_from_relation_type": "issuer_participates_in_segment",
+          "promoted_from_target_id": "segment:cpo_silicon_photonics",
+          "promotion_rule": "integration-action-v1",
+          "promotion_version": "2"
+        }
+      },
+      "source_document_id": "source:3c349afc199cd0e0c555e0dd",
+      "reason": "光学元件的下游用途不能证明公司集成 CPO；年报第 31 页支持相关研发。",
+      "reason_en": "Downstream use does not establish integration. Page 31 documents CPO-related R&D."
+    },
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:134ce828b356d26614778a51",
+        "relation_type": "issuer_integrates",
+        "from_id": "issuer:cn-sz-301581",
+        "to_id": "component:cooling_components",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:a6cb37f91136876db9ba8235"
+        ],
+        "attributes": {
+          "mapping_precision": "evidence_typed_anchor",
+          "legacy_chain_id": "data_center_power_cooling",
+          "legacy_segment_id": "cooling_components",
+          "candidate_element_id": "component:cooling_components",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "evidence_action_resolved",
+          "promoted_from_relation_type": "issuer_participates_in_segment",
+          "promoted_from_target_id": "segment:cooling_components",
+          "promotion_rule": "integration-action-v1",
+          "promotion_version": "2"
+        }
+      },
+      "source_document_id": "source:a0f7cd2fc946a5af962fce2c",
+      "reason": "年报第 11 页支持散热部件生产，不能由产品应用方向推出系统集成。",
+      "reason_en": "Page 11 documents production of thermal components, not system integration."
+    }
+  ],
+  "withdrawn_relations": [
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:0a1650d139c3554e668ee438",
+        "relation_type": "issuer_produces",
+        "from_id": "issuer:cn-sz-300750",
+        "to_id": "equipment:backup_power",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:5758aaa2da9d56e5dd8db88b"
+        ],
+        "attributes": {
+          "mapping_precision": "evidence_typed_anchor",
+          "legacy_chain_id": "data_center_power_cooling",
+          "legacy_segment_id": "backup_power",
+          "candidate_element_id": "equipment:backup_power",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "evidence_action_resolved",
+          "promoted_from_relation_type": "issuer_participates_in_segment",
+          "promoted_from_target_id": "segment:backup_power",
+          "promotion_rule": "product-ownership-v1",
+          "promotion_version": "2"
+        }
+      },
+      "source_document_id": "source:02bd73e4023a2a41ea525e89",
+      "reason": "2025 年报第 15 页披露数据中心储能场景。原证据不足以证实生产 UPS 或备用电源设备，撤回该映射，不推断公司没有此业务。",
+      "reason_en": "Page 15 of the 2025 annual report describes data center storage applications, insufficient to establish UPS or backup equipment manufacturing. Withdrawal is not evidence of absence."
+    }
+  ]
+}
