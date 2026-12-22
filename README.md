@@ -9,7 +9,7 @@
 
 [GitHub Pages 在线体验](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites 备用入口](https://ai-chaingraph.judefluen.chatgpt.site/) · [English](README.en.md)
 
-[![Product](https://img.shields.io/badge/product-v1.3.0-1659a5)](package.json)
+[![Product](https://img.shields.io/badge/product-v1.4.0-1659a5)](package.json)
 [![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
@@ -22,7 +22,13 @@
 
 > AI-ChainGraph 不是“AI 概念股名单”，也不回答“应该买什么”。它回答的是：**一家公司在 AI 产业链中具体做什么、处在哪一环、上下游如何连接，以及这个判断来自哪里。**
 
-## v1.3.0：搜到公司，不等于证实业务
+## v1.4.0：一家公司，能确认到哪一步？
+
+长鑫披露的 DRAM 产品能不能算 HBM？宇树做整机，也做哪些部件？首批 **20 家深度档案** 把业务主体、产品、阶段和证据放在一起，每家引用至少两份公开材料，列出不能推断的结论和下一步核对项。
+
+在仓库运行 `npm run research:profiles -- 长鑫`，或[先看样例和筛选方法](docs/RESEARCH_PROFILES.md)。深度档案是本地研究功能，网站沿用原有布局。
+
+### 搜到公司，不等于证实业务
 
 试着搜索 **HBM**。先打开产业节点看公司和动作，再回到对应披露。产品里集成 HBM，不等于自己生产 HBM；只在行业描述里提到，更不能直接算作图谱关系。
 
@@ -39,7 +45,7 @@
 <!-- snapshot-summary:start -->
 | 上市发行人 | 产业链 / 环节 | 公司产业映射 | 具体动作关系 | 公开证据来源 |
 | ---: | ---: | ---: | ---: | ---: |
-| **4,552** | **12 / 111** | **6,625** | **6,002（93.3% 公司）** | **4,648** |
+| **4,552** | **12 / 111** | **6,625** | **6,003（93.3% 公司）** | **4,653** |
 
 - 数据版本：**v1.2.0**
 - 最近核验：**2026-12-21**

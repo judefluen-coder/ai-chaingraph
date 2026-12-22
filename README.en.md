@@ -8,7 +8,7 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 [GitHub Pages](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites mirror](https://ai-chaingraph.judefluen.chatgpt.site/) · [简体中文](README.md)
 
-[![Product](https://img.shields.io/badge/product-v1.3.0-1659a5)](package.json)
+[![Product](https://img.shields.io/badge/product-v1.4.0-1659a5)](package.json)
 [![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
@@ -17,7 +17,11 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 </div>
 
-## v1.3.0: A search hit is not a verified relationship
+## v1.4.0: What has a company actually demonstrated?
+
+The first **20 research profiles** distinguish actors, products and milestones, with at least two cited documents per issuer, limits and follow-up questions. Try `npm run research:profiles -- CXMT` or [browse the pilot and filters (Chinese)](docs/RESEARCH_PROFILES.md). These are local research features; the website layout is unchanged.
+
+### A search hit is not a verified relationship
 
 Search for **HBM** and open the industry node to inspect issuer actions and sources. Integrating HBM into an accelerator is not manufacturing memory. A keyword in an industry description is not a graph edge.
 
@@ -38,7 +42,7 @@ Run `npm ci`, `npm run agent:prepare`, then `npm run agent:demo -- NVIDIA`. See 
 <!-- snapshot-summary:start -->
 | Listed issuers | Chains / segments | Company mappings | Specific mappings | Public sources |
 | ---: | ---: | ---: | ---: | ---: |
-| **4,552** | **12 / 111** | **6,625** | **6,002 (93.3% of issuers)** | **4,648** |
+| **4,552** | **12 / 111** | **6,625** | **6,003 (93.3% of issuers)** | **4,653** |
 
 - Data version: **v1.2.0**
 - Last checked: **2026-12-21**

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "data_version": "1.2.0",
   "checked_at": "2026-12-21T05:00:26.171Z",
-  "changed_at": "2026-12-22T07:22:13.320Z",
+  "changed_at": "2026-12-22T07:41:50.907Z",
   "next_scheduled_at": "2026-12-28T01:00:00.000Z",
   "source_cutoff_date": "2026-12-04",
   "cadence": "weekly",
@@ -33,10 +33,10 @@
     "entities": 0,
     "issuers": 0,
     "securities": 0,
-    "sources": 0,
-    "claims": 2,
-    "relations": 2,
-    "withdrawn_relations": 2
+    "sources": 5,
+    "claims": 8,
+    "relations": 8,
+    "withdrawn_relations": 0
   },
   "promotions": {
     "promotedRelations": 0,
@@ -50,10 +50,10 @@
       "entities": 0,
       "issuers": 0,
       "securities": 0,
-      "sources": 0,
-      "claims": 2,
-      "relations": 2,
-      "withdrawn_relations": 2
+      "sources": 5,
+      "claims": 8,
+      "relations": 8,
+      "withdrawn_relations": 0
     },
     "promotions": {
       "promotedRelations": 0,
@@ -70,12 +70,12 @@
     "issuers_generic_only": 303,
     "specific_issuer_rate": 0.9334,
     "issuer_relations_total": 6625,
-    "specific_relations": 6002,
-    "generic_relations": 623,
-    "specific_relation_rate": 0.906,
+    "specific_relations": 6003,
+    "generic_relations": 622,
+    "specific_relation_rate": 0.9061,
     "evidence_levels": {
-      "L1": 6581,
-      "L2": 44
+      "L1": 6579,
+      "L2": 46
     },
     "segments_total": 111,
     "segments_covered": 111,

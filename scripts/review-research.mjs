@@ -4,12 +4,14 @@ import { researchQuality } from "./lib/research-quality.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const graph = JSON.parse(await readFile(resolve(root, "public/snapshots/transmission-v1.1.json"), "utf8"));
-const report = researchQuality(graph, new Date());
+const profiles = JSON.parse(await readFile(resolve(root, "data/research-profiles.json"), "utf8"));
+const report = researchQuality(graph, new Date(), profiles);
 const output = resolve(root, "output");
 await mkdir(output, { recursive: true });
 await writeFile(resolve(output, "research-quality.json"), JSON.stringify(report, null, 2) + "\n");
 const { weekly, monthly, topics, ...metrics } = report;
 console.log(metrics);
+if (weekly.stale_profiles.length) console.warn("Profiles withheld pending review:", weekly.stale_profiles);
 console.table(topics);
 console.log("Review leads only; check official documents before importing. Full queue: output/research-quality.json");
 console.table(weekly.sparse.map(({ name, mapping_count, search_leads_only }) =>

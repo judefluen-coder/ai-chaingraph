@@ -2,6 +2,7 @@ import { buildDetailModel, createGraphViewIndex, searchTransmissionGraph } from 
 import { isSemanticReviewPending } from "../../src/lib/semanticReview.js";
 import { INVESTMENT_CONTEXT, SPECIFIC_RELATION_TYPES } from "./relationship-quality.mjs";
 import { nextWeeklyCheckAt } from "./weekly-schedule.mjs";
+import { resolveProfiles } from "../../agent/profiles.mjs";
 
 const focus = [
   ["HBM", "component:hbm"], ["GPU", "product:ai_accelerators"],
@@ -17,8 +18,11 @@ export function rotate(items, period, count) {
   return Array.from({ length: Math.min(count, sorted.length) }, (_, n) => sorted[(start + n) % sorted.length]);
 }
 
-export function researchQuality(graph, now) {
+export function researchQuality(graph, now, profiles = []) {
   const index = createGraphViewIndex(graph);
+  const { available, stale } = resolveProfiles(graph, profiles);
+  const covered = new Set(profiles.map(p => p.issuer_id));
+  const candidates = [];
   const week = Math.floor(Date.parse(nextWeeklyCheckAt(now)) / 604800000);
   const local = new Date(now.getTime() + 8 * 3600000);
   const month = local.getUTCFullYear() * 12 + local.getUTCMonth();
@@ -43,6 +47,9 @@ export function researchQuality(graph, now) {
     }
     if (hasSpecific) nonPending++;
     if (sources.size === 1) singleSource++;
+    if (!covered.has(issuer.id) && sources.size >= 2 && hasSpecific) {
+      candidates.push({ id: issuer.id, name: issuer.name, documents: sources.size });
+    }
     if (mappings.length === 1) singleMapping++;
     if (hasSpecific && mappings.length === 1 && sources.size === 1) thin.push(mappings[0]);
   }
@@ -88,7 +95,14 @@ export function researchQuality(graph, now) {
     issuers: index.issuers.length, single_mapping: singleMapping, single_document: singleSource,
     issuers_with_nonpending_specific: nonPending, pending_relations: pending.length,
     missing_evidence: missing, topics,
+    profile_count: available.size, multi_document_leads: candidates.length,
     weekly: {
+      stale_profiles: stale,
+      review_profiles: rotate([...available.values()].map(p => ({
+        id: p.issuer_id, name: p.name, follow_up: p.follow_up,
+        sources: [...new Set(p.findings.map(f => f.source.url))],
+      })), week, 5),
+      profile_candidates: rotate(candidates, week, 5),
       next_check: nextWeeklyCheckAt(now), sparse,
       verify_investee_attribution: subjectChecks.map(task),
       verify_action: rotate(pending, week, 8).map(task),

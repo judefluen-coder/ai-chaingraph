@@ -1,0 +1,464 @@
+{
+  "batch_id": "weekly-2026-12-22-depth",
+  "review_status": "approved",
+  "reviewer": "codex:official-evidence-audit",
+  "reviewed_at": "2026-12-22T07:41:47.469Z",
+  "entities": [],
+  "source_documents": [
+    {
+      "id": "source:cxmt-dram-products-20260520",
+      "source_type": "exchange_filing",
+      "title": "长鑫科技招股说明书（5 月 20 日）",
+      "title_en": "CXMT prospectus, May 20",
+      "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202605/002170_20260520_C5DZ.pdf",
+      "publish_date": "2026-05-20",
+      "language": "zh",
+      "issuer_id": "issuer:cn-sh-688825"
+    },
+    {
+      "id": "source:unitree-joints-20260602",
+      "source_type": "exchange_filing",
+      "title": "宇树科技招股说明书（6 月 2 日）",
+      "title_en": "Unitree prospectus, June 2",
+      "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202606/002178_20260602_SU4G.pdf",
+      "publish_date": "2026-06-02",
+      "language": "zh",
+      "issuer_id": "issuer:cn-sh-688836"
+    },
+    {
+      "id": "source:micron-hbm3e-20240226",
+      "source_type": "official_site",
+      "title": "美光 HBM3E 量产公告",
+      "title_en": "Micron HBM3E volume production announcement",
+      "url": "https://investors.micron.com/news/press-release/2024/Micron-Commences-Volume-Production-of-Industry-Leading-HBM3E-Solution-to-Accelerate-the-Growth-of-AI-02-26-2024/default.aspx",
+      "publish_date": "2024-02-26",
+      "language": "en",
+      "issuer_id": "issuer:sec-cik-0000723125"
+    },
+    {
+      "id": "source:tsmc-n2-20250423",
+      "source_type": "official_site",
+      "title": "台积电北美技术论坛公告",
+      "title_en": "TSMC North America Technology Symposium",
+      "url": "https://pr.tsmc.com/english/news/3228",
+      "publish_date": "2025-04-23",
+      "language": "en",
+      "issuer_id": "issuer:sec-cik-0001046179"
+    },
+    {
+      "id": "source:hygon-dcu-20250301",
+      "source_type": "exchange_filing",
+      "title": "海光信息 2024 年度报告摘要",
+      "title_en": "Hygon 2024 annual report summary",
+      "url": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-03-01/688041_20250301_608W.pdf",
+      "publish_date": "2025-03-01",
+      "language": "zh",
+      "issuer_id": "issuer:cn-sh-688041"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim:cxmt-dram-products-20261222",
+      "source_document_id": "source:cxmt-dram-products-20260520",
+      "excerpt": "招股书第 121 页：自研生产 LPDDR5/5X 芯片，以原厂 DRAM 芯片制造 DDR4、DDR5 系列模组。",
+      "excerpt_en": "Prospectus p. 121: CXMT makes LPDDR5/5X chips and DDR4/DDR5 modules using its own DRAM.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:41:47.469Z"
+    },
+    {
+      "id": "claim:unitree-joints-20261222",
+      "source_document_id": "source:unitree-joints-20260602",
+      "excerpt": "招股书第 34、150 页：核心部组件包括关节模组、运动控制系统和灵巧手，披露了电机自研能力。",
+      "excerpt_en": "Prospectus pp. 34, 150: components include joint modules, motion control systems and dexterous hands; the issuer describes in-house motor development.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:41:47.469Z"
+    },
+    {
+      "id": "claim:micron-hbm3e-20261222",
+      "source_document_id": "source:micron-hbm3e-20240226",
+      "excerpt": "产品公告首段：美光已开始量产 HBM3E，并称 24GB 8H 版本将用于 H200。后者是当时单方披露的产品计划。",
+      "excerpt_en": "Opening paragraph: Micron began HBM3E volume production and announced intended use of its 24GB 8H version in H200. This is a dated, unilateral statement.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:41:47.469Z"
+    },
+    {
+      "id": "claim:tsmc-n2-20261222",
+      "source_document_id": "source:tsmc-n2-20250423",
+      "excerpt": "技术论坛公告：2025 年 4 月公司预计 N2 于年内量产，并披露 A14 的研发路线。计划不能代替投产证明。",
+      "excerpt_en": "Technology symposium: in April 2025 TSMC expected N2 production later that year and outlined A14. A roadmap is not evidence of actual output.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:41:47.469Z"
+    },
+    {
+      "id": "claim:hygon-dcu-20261222",
+      "source_document_id": "source:hygon-dcu-20250301",
+      "excerpt": "2024 年报摘要主营业务部分：公司研发设计高端处理器，DCU 基于 GPGPU 架构，面向人工智能计算。",
+      "excerpt_en": "2024 annual report summary, principal activities: Hygon designs processors including GPGPU-based DCUs for AI computing.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:41:47.469Z"
+    },
+    {
+      "id": "claim:liancheng-robot-parts-20261222",
+      "source_document_id": "source:c58585a2e328428cce68dee9",
+      "excerpt": "年报第 9、10、15 页：公司制造精密机械零部件，产品表列出工业机器人底座、大臂、转座和连接体。",
+      "excerpt_en": "Annual report pp. 9, 10, 15: precision parts manufacturing includes bases, arms, swivel mounts and connectors for industrial robots.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:41:47.469Z"
+    },
+    {
+      "id": "claim:jingce-burn-in-20261222",
+      "source_document_id": "source:923e8dd3663e17d23a48c47e",
+      "excerpt": "年报第 13 页产品表列出面向 HBM 封装老化测试的 JH5520 系统。",
+      "excerpt_en": "Annual report p. 13: the product table lists the JH5520 burn-in tester for HBM packaging.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:41:47.469Z"
+    },
+    {
+      "id": "claim:nvidia-hyperion-20261222",
+      "source_document_id": "source:f516b383fa89468111636765",
+      "excerpt": "10-K 业务部分：公司以 DRIVE Hyperion 平台向自动驾驶市场提供完整方案，包括计算硬件及软件平台。",
+      "excerpt_en": "10-K, Business: NVIDIA offers DRIVE Hyperion as an autonomous vehicle solution including computing hardware and software.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T07:41:47.469Z"
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation:issuer_element:cxmt-dram-products-20261222",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sh-688825",
+      "to_id": "component:dram_nand",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:cxmt-dram-business-20260527",
+        "claim:cxmt-dram-products-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "dram_nand"
+      },
+      "replaces_relation_id": "relation:issuer_element:cxmt-dram"
+    },
+    {
+      "id": "relation:issuer_element:unitree-joints-20261222",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sh-688836",
+      "to_id": "component:robotics_components",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:unitree-robotics-business-20260320",
+        "claim:unitree-joints-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      },
+      "replaces_relation_id": "relation:issuer_element:unitree-components"
+    },
+    {
+      "id": "relation:issuer_element:micron-hbm3e-20261222",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:sec-cik-0000723125",
+      "to_id": "component:hbm",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:7a3f9c4a944d0b8854a0a77f",
+        "claim:micron-hbm3e-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "hbm"
+      },
+      "replaces_relation_id": "relation:issuer_element:8d3a13b4b49627812ae13ace"
+    },
+    {
+      "id": "relation:issuer_element:tsmc-n2-20261222",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:sec-cik-0001046179",
+      "to_id": "product:advanced_foundry",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:3a5bfedbd48a19d1651ef524",
+        "claim:tsmc-n2-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "semiconductor_manufacturing",
+        "legacy_segment_id": "advanced_foundry"
+      },
+      "replaces_relation_id": "relation:issuer_segment_fallback:7bec8fee126a13e620a24bb9"
+    },
+    {
+      "id": "relation:issuer_element:hygon-dcu-20261222",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sh-688041",
+      "to_id": "product:ai_accelerators",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:86d0c327f682c7dd6bc20a1a",
+        "claim:hygon-dcu-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_chips_ip",
+        "legacy_segment_id": "ai_accelerators"
+      },
+      "replaces_relation_id": "relation:issuer_segment_fallback:141cc753a0f16c8940895f70"
+    },
+    {
+      "id": "relation:issuer_element:liancheng-robot-parts-20261222",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sz-002921",
+      "to_id": "component:robotics_components",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:liancheng-robot-parts-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      },
+      "replaces_relation_id": "relation:issuer_segment_fallback:51d3611625ee23f3cebfc394"
+    },
+    {
+      "id": "relation:issuer_element:jingce-burn-in-20261222",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sz-300567",
+      "to_id": "equipment:packaging_equipment",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:jingce-burn-in-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "packaging_equipment"
+      },
+      "replaces_relation_id": "relation:issuer_segment_fallback:1a25ca64bc22b48412762621"
+    },
+    {
+      "id": "relation:issuer_element:nvidia-hyperion-20261222",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:sec-cik-0001045810",
+      "to_id": "product:autonomous_driving",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:nvidia-hyperion-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "autonomous_driving"
+      },
+      "replaces_relation_id": "relation:issuer_segment_fallback:b97e861d96c97aa11fcd15af"
+    }
+  ],
+  "replaced_relations": [
+    {
+      "relation": {
+        "id": "relation:issuer_element:cxmt-dram",
+        "relation_type": "issuer_produces",
+        "from_id": "issuer:cn-sh-688825",
+        "to_id": "component:dram_nand",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:cxmt-dram-business-20260527"
+        ],
+        "attributes": {
+          "legacy_chain_id": "advanced_packaging_memory",
+          "legacy_segment_id": "dram_nand",
+          "update_batch_id": "weekly-2026-09-07-new-listings",
+          "mapping_precision": "reviewed_typed_anchor"
+        }
+      },
+      "source_document_id": "source:sse-cxmt-legal-opinion-20260527",
+      "reason": "用招股书补足具体 DRAM 产品，不延伸至 HBM。",
+      "reason_en": "Add product details without inferring HBM production."
+    },
+    {
+      "relation": {
+        "id": "relation:issuer_element:unitree-components",
+        "relation_type": "issuer_produces",
+        "from_id": "issuer:cn-sh-688836",
+        "to_id": "component:robotics_components",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:unitree-robotics-business-20260320"
+        ],
+        "attributes": {
+          "legacy_chain_id": "ai_devices_robotics",
+          "legacy_segment_id": "robotics_components",
+          "update_batch_id": "weekly-2026-09-07-new-listings",
+          "mapping_precision": "reviewed_typed_anchor"
+        }
+      },
+      "source_document_id": "source:sse-unitree-prospectus-20260320",
+      "reason": "原整机和部件共用一条概述，补入关节模组等独立定位。",
+      "reason_en": "Add component-specific evidence to the general business description."
+    },
+    {
+      "relation": {
+        "id": "relation:issuer_element:8d3a13b4b49627812ae13ace",
+        "relation_type": "issuer_produces",
+        "from_id": "issuer:sec-cik-0000723125",
+        "to_id": "component:hbm",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:7a3f9c4a944d0b8854a0a77f"
+        ],
+        "attributes": {
+          "mapping_precision": "typed_segment_anchor",
+          "legacy_chain_id": "advanced_packaging_memory",
+          "legacy_segment_id": "hbm",
+          "migration_resolution": "typed_element_resolved"
+        }
+      },
+      "source_document_id": "source:7d1e7056aefc48a38de696e9",
+      "reason": "补入量产起点，不认定当前客户合同或供应份额。",
+      "reason_en": "Document the production milestone without implying current contracts or share."
+    },
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:7bec8fee126a13e620a24bb9",
+        "relation_type": "issuer_provides",
+        "from_id": "issuer:sec-cik-0001046179",
+        "to_id": "product:advanced_foundry",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:3a5bfedbd48a19d1651ef524"
+        ],
+        "attributes": {
+          "mapping_precision": "evidence_typed_anchor",
+          "legacy_chain_id": "semiconductor_manufacturing",
+          "legacy_segment_id": "advanced_foundry",
+          "candidate_element_id": "product:advanced_foundry",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "evidence_action_resolved",
+          "promoted_from_relation_type": "issuer_participates_in_segment",
+          "promoted_from_target_id": "segment:advanced_foundry",
+          "promotion_rule": "provision-action-v1",
+          "promotion_version": "2"
+        }
+      },
+      "source_document_id": "source:2e22450d8b642b75abe193af",
+      "reason": "补充工艺路线披露，区分当时规划和后续披露。",
+      "reason_en": "Distinguish the earlier process roadmap from subsequent reporting."
+    },
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:141cc753a0f16c8940895f70",
+        "relation_type": "issuer_participates_in_segment",
+        "from_id": "issuer:cn-sh-688041",
+        "to_id": "segment:ai_accelerators",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:86d0c327f682c7dd6bc20a1a"
+        ],
+        "attributes": {
+          "mapping_precision": "segment_fallback",
+          "legacy_chain_id": "ai_chips_ip",
+          "legacy_segment_id": "ai_accelerators",
+          "candidate_element_id": "product:ai_accelerators",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "pending_typed_element"
+        }
+      },
+      "source_document_id": "source:30f13023e1ac397904629ef8",
+      "reason": "年报摘要明确设计研发主体，细化原来的宽泛参与。",
+      "reason_en": "The report identifies the designer, refining broad participation to development."
+    },
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:51d3611625ee23f3cebfc394",
+        "relation_type": "issuer_integrates",
+        "from_id": "issuer:cn-sz-002921",
+        "to_id": "component:robotics_components",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:1448a260627289b0f77780af"
+        ],
+        "attributes": {
+          "mapping_precision": "evidence_typed_anchor",
+          "legacy_chain_id": "ai_devices_robotics",
+          "legacy_segment_id": "robotics_components",
+          "candidate_element_id": "component:robotics_components",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "evidence_action_resolved",
+          "promoted_from_relation_type": "issuer_participates_in_segment",
+          "promoted_from_target_id": "segment:robotics_components",
+          "promotion_rule": "integration-action-v1",
+          "promotion_version": "2"
+        }
+      },
+      "source_document_id": "source:c58585a2e328428cce68dee9",
+      "reason": "部件制造不是整机集成。",
+      "reason_en": "Parts manufacturing is not robot integration."
+    },
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:1a25ca64bc22b48412762621",
+        "relation_type": "issuer_integrates",
+        "from_id": "issuer:cn-sz-300567",
+        "to_id": "equipment:packaging_equipment",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:f8576e6d27f7b9fa8d94119f"
+        ],
+        "attributes": {
+          "mapping_precision": "evidence_typed_anchor",
+          "legacy_chain_id": "advanced_packaging_memory",
+          "legacy_segment_id": "packaging_equipment",
+          "candidate_element_id": "equipment:packaging_equipment",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "evidence_action_resolved",
+          "promoted_from_relation_type": "issuer_participates_in_segment",
+          "promoted_from_target_id": "segment:packaging_equipment",
+          "promotion_rule": "integration-action-v1",
+          "promotion_version": "2"
+        }
+      },
+      "source_document_id": "source:923e8dd3663e17d23a48c47e",
+      "reason": "提供封装老化测试设备，不能据此认定集成封装设备。",
+      "reason_en": "A listed burn-in tester supports equipment provision, not integration."
+    },
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:b97e861d96c97aa11fcd15af",
+        "relation_type": "issuer_integrates",
+        "from_id": "issuer:sec-cik-0001045810",
+        "to_id": "product:autonomous_driving",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:a67080ff11730433f1ae7924"
+        ],
+        "attributes": {
+          "mapping_precision": "evidence_typed_anchor",
+          "legacy_chain_id": "ai_devices_robotics",
+          "legacy_segment_id": "autonomous_driving",
+          "candidate_element_id": "product:autonomous_driving",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "evidence_action_resolved",
+          "promoted_from_relation_type": "issuer_participates_in_segment",
+          "promoted_from_target_id": "segment:autonomous_driving",
+          "promotion_rule": "integration-action-v1",
+          "promotion_version": "2"
+        }
+      },
+      "source_document_id": "source:f516b383fa89468111636765",
+      "reason": "依据方案提供者身份修正集成标签，不推出整车制造。",
+      "reason_en": "Record solution provision rather than inferred integration or vehicle manufacturing."
+    }
+  ]
+}
