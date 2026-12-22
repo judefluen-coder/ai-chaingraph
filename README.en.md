@@ -8,7 +8,7 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 [GitHub Pages](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites mirror](https://ai-chaingraph.judefluen.chatgpt.site/) · [简体中文](README.md)
 
-[![Product](https://img.shields.io/badge/product-v1.4.0-1659a5)](package.json)
+[![Product](https://img.shields.io/badge/product-v1.5.0-1659a5)](package.json)
 [![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
@@ -17,7 +17,13 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 </div>
 
-## v1.4.0: What has a company actually demonstrated?
+## v1.5.0: Research with citations
+
+Ten read-only MCP tools now include **industry membership** by market and review status, **company briefs** with evidence and limits, and **watchlist changes** for up to 20 issuers by review date. This is recorded graph history, not a news feed.
+
+Run `npm ci`, `npm run agent:prepare`, then `npm run agent:demo -- --industry HBM` or `npm run agent:demo -- NVDA`. Generate local settings with `npm run --silent agent:config -- codex` (POSIX shell) or `npm run --silent agent:config -- workbuddy` (JSON). Neither command edits host settings. See the [connection guide](docs/AGENT_GUIDE.md) and [research Skill](skills/ai-chaingraph-research/SKILL.md). Restart MCP after syncing the snapshot; desktop-host acceptance is not yet verified.
+
+### What has a company actually demonstrated?
 
 The first **20 research profiles** distinguish actors, products and milestones, with at least two cited documents per issuer, limits and follow-up questions. Try `npm run research:profiles -- CXMT` or [browse the pilot and filters (Chinese)](docs/RESEARCH_PROFILES.md). These are local research features; the website layout is unchanged.
 
@@ -26,12 +32,6 @@ The first **20 research profiles** distinguish actors, products and milestones, 
 Search for **HBM** and open the industry node to inspect issuer actions and sources. Integrating HBM into an accelerator is not manufacturing memory. A keyword in an industry description is not a graph edge.
 
 The existing layout now uses improved acronym, legal-name and ticker matching. Weekly review includes historical leads, with corrections preserved in recorded history. [Research audit and evidence sample (Chinese)](docs/weekly-reviews/2026-12-22.md) · [Review workflow](docs/WEEKLY_UPDATES.md)
-
-## Agent Access
-
-A local, read-only MCP server and research Skill share the website's graph and evidence. Search companies, compare industry positions, inspect sources, and query recorded changes from Codex or WorkBuddy. No trading, write, or deployment tools are exposed.
-
-Run `npm ci`, `npm run agent:prepare`, then `npm run agent:demo -- NVIDIA`. See the [connection guide](docs/AGENT_GUIDE.md) and [research Skill](skills/ai-chaingraph-research/SKILL.md). Local clients need a snapshot sync and MCP restart after data updates; desktop-host acceptance is not yet verified.
 
 [![AI-ChainGraph industry transmission overview](docs/assets/ai-chaingraph-v1.1-overview.png)](https://judefluen-coder.github.io/ai-chaingraph/)
 

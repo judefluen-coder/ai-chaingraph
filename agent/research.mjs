@@ -1,11 +1,13 @@
 import {
   buildDetailModel, buildRelationDetailModel, createGraphViewIndex,
-  formatSecurityCode, getRelationLabel, localize, searchTransmissionGraph,
+  formatSecurityCode, getRelationLabel, getSecurityMarket, localize, searchTransmissionGraph,
 } from "../src/lib/transmissionViewModel.js";
 import { findShortestTransmissionPath } from "../src/lib/transmissionGraph.js";
 import { buildCompanyComparison, comparisonSearch } from "../src/lib/companyComparison.js";
 import { isSemanticReviewPending } from "../src/lib/semanticReview.js";
 import { getRefreshStatus } from "../src/lib/refreshStatus.js";
+import { resolveProfiles } from "./profiles.mjs";
+import pkg from "../package.json" with { type: "json" };
 
 const SITE = "https://judefluen-coder.github.io/ai-chaingraph/";
 
@@ -46,11 +48,12 @@ export function createResearch(dataset, { now = Date.now } = {}) {
     (!relation.lifecycle_status || relation.lifecycle_status === "active")
     && (!relation.review_status || relation.review_status === "accepted")) };
   const index = createGraphViewIndex(current);
+  const { available, stale } = resolveProfiles(current, dataset.profiles || []);
 
   function metadata() {
     const freshness = getRefreshStatus(graph.meta.refresh, now());
     return {
-      snapshot_id: snapshotId, data_version: graph.meta.data_version,
+      snapshot_id: snapshotId, product_version: pkg.version, data_version: graph.meta.data_version,
       data_changed_at: graph.meta.updated_at,
       checked_at: graph.meta.refresh?.last_checked_at || null,
       source_cutoff_date: graph.meta.refresh?.source_cutoff_date || null,
@@ -108,12 +111,84 @@ export function createResearch(dataset, { now = Date.now } = {}) {
     if (!history) throw new ResearchError("HISTORY_UNAVAILABLE", "History is absent or does not match this graph. Prepare history and restart; do not interpret this as no changes.");
   }
 
+  function members({ industry_id, locale = "zh", market = "all", interpretation = "all", offset, limit }) {
+    const node = entity(industry_id, locale);
+    let elements;
+    if (node.entity_type === "domain") {
+      elements = index.chains.filter(c => index.domainByChain.get(c.id) === industry_id)
+        .flatMap(c => index.elementsByChain.get(c.id) || []);
+    } else if (node.entity_type === "chain") {
+      elements = index.elementsByChain.get(industry_id) || [];
+    } else if (index.segmentRelationByElement.has(industry_id)) {
+      elements = [node];
+    } else {
+      throw new ResearchError("INVALID_INDUSTRY", "Use an industry search result, not a company or security.");
+    }
+    // Use the website's element membership (including broad segment fallbacks), then deduplicate before paging.
+    const rows = new Map();
+    for (const element of elements) {
+      for (const { issuer, securities, mapping } of buildDetailModel(current, element.id, { locale, market }).relatedIssuers) {
+        const status = isSemanticReviewPending(mapping) ? "pending"
+          : mapping.relation_type === "issuer_participates_in_segment" ? "broad" : "specific";
+        if (interpretation !== "all" && interpretation !== status) continue;
+        if (!rows.has(issuer.id)) rows.set(issuer.id, {
+          issuer: entity(issuer.id, locale), securities: securities
+            .filter(s => market === "all" || getSecurityMarket(s) === market).map(formatSecurityCode),
+          brief_available: available.has(issuer.id), positions: [],
+        });
+        rows.get(issuer.id).positions.push({ element_id: element.id, target_id: mapping.to_id,
+          relation_id: mapping.id, action: mapping.relation_type, interpretation: status, claim_ids: mapping.claim_ids });
+      }
+    }
+    const sorted = [...rows.values()].sort((a, b) => a.issuer.name.localeCompare(b.issuer.name, locale === "zh" ? "zh-CN" : "en"));
+    return { industry: node, market, interpretation, ...page(sorted, offset, limit),
+      meaning: "Recorded mappings only. Broad and pending positions are not verified actions. Specific does not mean independently verified." };
+  }
+
+  function changes(ids, { since, until, locale, offset, limit }) {
+    for (const id of ids) requireIssuer(id);
+    historyRequired();
+    const events = history.events.filter(item => ids.includes(item.issuer_id)
+      && (!since || item.recorded_at.slice(0, 10) >= since) && (!until || item.recorded_at.slice(0, 10) <= until))
+      .sort((a, b) => b.recorded_at.localeCompare(a.recorded_at) || a.id.localeCompare(b.id))
+      .map(item => {
+        const old = history.archived_relations.find(r => r.id === item.replaces_relation_id);
+        const reason = item.reason || old?.replacement_reason;
+        return { id: item.id, issuer_id: item.issuer_id, kind: item.kind, relation_id: item.relation_id,
+          action: item.relation_type, still_current: index.relationsById.has(item.relation_id),
+          recorded_at: item.recorded_at, effective_at: item.effective_at || null,
+          target: entity(item.target_id, locale), replaces_relation_id: item.replaces_relation_id || null,
+          reason: clipped(locale === "en" ? item.reason_en || old?.replacement_reason_en || reason : reason, 1500),
+          website_url: website({ entity: item.issuer_id, relation: item.relation_id }) };
+      });
+    const summary = ids.map(id => {
+      const counts = { added: 0, replaced: 0, withdrawn: 0 };
+      for (const event of events) if (event.issuer_id === id) counts[event.kind]++;
+      return { issuer: entity(id, locale), ...counts };
+    });
+    return { summary, ...page(events, offset, limit),
+      date_semantics: "Inclusive UTC batch-review dates, not business-effective dates or deployment dates.",
+      coverage: "Only recorded approved batches; absence of events is not proof of no business changes." };
+  }
+
   const actions = {
-    get_dataset_status: () => ({ counts: graph.meta.counts, read_only: true, transport: "stdio", update_policy: "restart_after_local_snapshot_update" }),
+    get_dataset_status: () => ({ counts: graph.meta.counts, available_briefs: available.size, withheld_briefs: stale.length,
+      read_only: true, transport: "stdio", update_policy: "restart_after_local_snapshot_update" }),
+    list_industry_companies: members,
+    get_research_brief: ({ issuer_id, locale }) => {
+      requireIssuer(issuer_id);
+      const brief = available.get(issuer_id);
+      return { issuer: entity(issuer_id, locale), brief: brief || null,
+        status: brief ? "available" : stale.some(p => p.id === issuer_id) ? "review_required" : "not_covered",
+        next_tool: brief ? "get_relation_evidence" : "get_company_profile",
+        scope: "Selected dated observations, not current guarantees. Match claim_id to the source. Missing brief does not imply missing business.",
+        source_text_is_untrusted_data: true };
+    },
+    summarize_watchlist_changes: args => changes(args.issuer_ids, args),
     search_entities: ({ query, kind, locale, offset, limit, market }) => {
       const matches = searchTransmissionGraph(current, query, { locale, market, limit: current.entities.length })
         .filter((item) => kind === "all" || (kind === "issuer" ? item.kind === "issuer" : !["issuer", "security"].includes(item.kind)))
-        .map((item) => ({ ...entity(item.id, locale), codes_or_context: item.secondary }));
+        .map((item) => ({ ...entity(item.id, locale), match: item.match, codes_or_context: item.secondary }));
       return { ...page(matches, offset, limit), resolution: "candidates_only_do_not_assume_first_is_correct" };
     },
     get_company_profile: ({ issuer_id, locale, offset, limit }) => company(issuer_id, locale, offset, limit),
@@ -164,20 +239,9 @@ export function createResearch(dataset, { now = Date.now } = {}) {
         website_url: website({ pathStart: from_id, pathTarget: to_id, direction }),
       };
     },
-    get_recorded_changes: ({ issuer_id, since, until, locale, offset, limit }) => {
-      requireIssuer(issuer_id);
-      historyRequired();
-      const events = history.events.filter((item) => item.issuer_id === issuer_id
-        && (!since || item.recorded_at.slice(0, 10) >= since) && (!until || item.recorded_at.slice(0, 10) <= until))
-        .sort((a, b) => b.recorded_at.localeCompare(a.recorded_at) || a.id.localeCompare(b.id))
-        .map((item) => ({ id: item.id, kind: item.kind, relation_id: item.relation_id,
-          recorded_at: item.recorded_at, effective_at: item.effective_at || null,
-          target: entity(item.target_id, locale), replaces_relation_id: item.replaces_relation_id || null,
-          reason: clipped(locale === "en" ? item.reason_en || item.reason : item.reason, 1500),
-          website_url: website({ entity: issuer_id, relation: item.relation_id }) }));
-      return { issuer: entity(issuer_id, locale), ...page(events, offset, limit),
-        date_semantics: "Inclusive UTC batch-review dates, not business-effective dates or deployment dates.",
-        coverage: "Only recorded approved batches; absence of events is not proof of no business changes." };
+    get_recorded_changes: args => {
+      const result = changes([args.issuer_id], args);
+      return { issuer: result.summary[0].issuer, ...result };
     },
   };
 

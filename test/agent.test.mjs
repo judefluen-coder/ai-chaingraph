@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
+import { execFileSync } from "node:child_process";
+import { buildDetailModel, createGraphViewIndex } from "../src/lib/transmissionViewModel.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { loadDataset, parseDataset } from "../agent/dataset.mjs";
@@ -17,7 +19,53 @@ test("dataset identity and unavailable history are explicit", async () => {
   assert.throws(() => parseDataset("{}"), /Invalid/);
   const research = createResearch(missing);
   assert.throws(() => research.run("get_recorded_changes", { issuer_id: "issuer:cn-sz-300750" }), { code: "HISTORY_UNAVAILABLE" });
+  assert.throws(() => research.run("summarize_watchlist_changes", { issuer_ids: ["issuer:cn-sz-300750"] }), { code: "HISTORY_UNAVAILABLE" });
   assert.throws(() => research.run("get_dataset_status", { snapshot_id: "wrong" }), { code: "SNAPSHOT_MISMATCH" });
+});
+
+test("every industry element matches website membership and relation IDs in each market", async () => {
+  const dataset = await loadDataset();
+  const { graph } = dataset;
+  const index = createGraphViewIndex(graph);
+  const research = createResearch(dataset);
+  const list = args => research.run("list_industry_companies", { snapshot_id: dataset.snapshotId, ...args }).result;
+  for (const { id } of index.elements) {
+    for (const market of ["all", "us", "a_share"]) {
+      const expected = buildDetailModel(graph, id, { market }).relatedIssuers;
+      let offset = 0;
+      const seen = [];
+      do {
+        const page = list({ industry_id: id, market, offset, limit: 50 });
+        assert.equal(page.total, expected.length, id + " " + market);
+        seen.push(...page.items.map(row => [row.issuer.id, row.positions[0].relation_id]));
+        offset = page.next_offset;
+      } while (offset !== null);
+      assert.deepEqual(seen, expected.map(row => [row.issuer.id, row.mapping.id]));
+    }
+  }
+  for (const chain of index.chains) {
+    assert.equal(list({ industry_id: chain.id }).total, index.issuerIdsByChain.get(chain.id)?.size || 0);
+  }
+  const industry_id = "domain:chips_manufacturing";
+  const broad = list({ industry_id, interpretation: "broad" });
+  assert.ok(broad.total && broad.items.every(row => row.positions.every(p => p.action === "issuer_participates_in_segment")));
+});
+
+test("profile loss returns an explicit fallback, never stale text", async () => {
+  const dataset = await loadDataset();
+  const p = dataset.profiles[0];
+  const id = p.findings[0].relation_id;
+  dataset.graph.relations = dataset.graph.relations.filter(r => r.id !== id);
+  const reply = createResearch(dataset).run("get_research_brief", { issuer_id: p.issuer_id });
+  assert.equal(reply.result.status, "review_required");
+  assert.equal(reply.result.brief, null);
+});
+
+test("configuration generator only prints local host settings", () => {
+  const config = host => execFileSync(process.execPath, ["agent/config.mjs", host], { encoding: "utf8" });
+  const server = resolve("agent/server.mjs");
+  assert.deepEqual(JSON.parse(config("workbuddy")).mcpServers["ai-chaingraph"], { command: process.execPath, args: [server] });
+  assert.match(config("codex"), /^codex mcp add ai-chaingraph -- '/);
 });
 
 test("real stdio handshake and research workflow", { timeout: 30000 }, async () => {
@@ -25,7 +73,7 @@ test("real stdio handshake and research workflow", { timeout: 30000 }, async () 
   try {
     await client.connect(new StdioClientTransport({ command: process.execPath, args: [resolve("agent/server.mjs")] }));
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 7);
+    assert.equal(tools.length, 10);
     assert.ok(tools.every(tool => tool.annotations.readOnlyHint && !tool.annotations.destructiveHint));
     async function call(name, args = {}) {
       const response = await client.callTool({ name, arguments: args });
@@ -35,6 +83,21 @@ test("real stdio handshake and research workflow", { timeout: 30000 }, async () 
     const status = await call("get_dataset_status");
     assert.equal(status.result.read_only, true);
     const pin = { snapshot_id: status.dataset.snapshot_id };
+    assert.equal(client.getServerVersion().version, status.dataset.product_version);
+    const industry = await call("search_entities", { ...pin, query: "HBM", kind: "industry" });
+    const industry_id = industry.result.items[0].id;
+    assert.equal(industry_id, "component:hbm");
+    const first = (await call("list_industry_companies", { ...pin, industry_id, limit: 1 })).result;
+    const rest = (await call("list_industry_companies", { ...pin, industry_id, offset: first.next_offset })).result;
+    const rows = [...first.items, ...rest.items];
+    assert.equal(first.total, new Set(rows.map(row => row.issuer.id)).size);
+    const micron = rows.find(row => row.issuer.id === "issuer:sec-cik-0000723125");
+    assert.equal(micron.positions[0].action, "issuer_produces");
+    const brief = (await call("get_research_brief", { ...pin, issuer_id: micron.issuer.id })).result.brief;
+    for (const point of brief.findings) {
+      const source = await call("get_relation_evidence", { ...pin, relation_id: point.relation_id });
+      assert.ok(source.result.evidence.items.some(e => e.claim_id === point.claim_id && e.source.url === point.source.url));
+    }
     const search = await call("search_entities", { ...pin, query: "宁德时代", kind: "issuer" });
     const issuer = search.result.items[0].id;
     assert.equal(issuer, "issuer:cn-sz-300750");
@@ -47,10 +110,21 @@ test("real stdio handshake and research workflow", { timeout: 30000 }, async () 
     assert.ok(evidence.result.evidence.items.length);
     assert.ok(evidence.result.evidence.items[0].source.url.startsWith("https://"));
     const second = (await call("search_entities", { query: "比亚迪", kind: "issuer" })).result.items[0].id;
+    const fallback = (await call("get_research_brief", { ...pin, issuer_id: second })).result;
+    if (!fallback.brief) assert.equal(fallback.next_tool, "get_company_profile");
     assert.equal((await call("compare_companies", { issuer_ids: [issuer, second] })).result.companies.length, 2);
     const path = await call("trace_industry_path", { from_id: relation.to.id, to_id: relation.to.id });
     assert.equal(path.result.found, true);
     if (status.dataset.history_status === "available") {
+      const args = { ...pin, issuer_ids: [issuer, micron.issuer.id, second], since: "2026-12-22", until: "2026-12-22", limit: 1 };
+      const digest = (await call("summarize_watchlist_changes", args)).result;
+      assert.equal(digest.summary.length, 3);
+      assert.ok(digest.summary[0].withdrawn >= 1 && digest.summary[1].replaced >= 1);
+      assert.equal(digest.items.length, 1);
+      const next = (await call("summarize_watchlist_changes", { ...args, offset: digest.next_offset })).result;
+      assert.deepEqual(next.summary, digest.summary);
+      assert.notEqual(next.items[0].id, digest.items[0].id);
+      assert.ok([digest, next].some(d => d.items[0].reason.text.length > 0));
       const changes = await call("get_recorded_changes", { issuer_id: issuer });
       assert.ok(Array.isArray(changes.result.items));
     } else {
@@ -58,6 +132,12 @@ test("real stdio handshake and research workflow", { timeout: 30000 }, async () 
       assert.equal(changes.structuredContent.error.code, "HISTORY_UNAVAILABLE");
     }
     for (const [name, args] of [
+      ["get_research_brief", { issuer_id: issuer }],
+      ["list_industry_companies", { ...pin, industry_id: issuer }],
+      ["list_industry_companies", { ...pin, industry_id, market: "invalid" }],
+      ["list_industry_companies", { snapshot_id: "0".repeat(64), industry_id, offset: 1 }],
+      ["summarize_watchlist_changes", { ...pin, issuer_ids: [issuer, issuer], since: "2026-12-22" }],
+      ["summarize_watchlist_changes", { ...pin, issuer_ids: [issuer, "unknown"], since: "2026-12-22" }],
       ["search_entities", { query: "" }],
       ["search_entities", { query: "test", limit: 100000 }],
       ["search_entities", { query: "test", unexpected: true }],

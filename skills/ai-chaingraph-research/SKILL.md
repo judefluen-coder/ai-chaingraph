@@ -13,6 +13,14 @@ description: 使用 AI-ChainGraph MCP 查询上市公司的产业位置、比较
 4. 对回答中重要的具体关系调用 `get_relation_evidence`。引用实际返回的来源、发布日期和关系 ID，不编造链接或摘录。
 5. 检查分页 `next_offset`。没有读完时，只能说“本次已查看的记录”，不能说“全部”。公司比较的每家公司分别分页。
 
+## 三种研究任务
+
+- 问某环节有哪些公司：用 `search_entities(kind="industry")` 消歧，传 industry_id 给 `list_industry_companies`，按 market（all/a_share/us）筛选。用 positions 的 relation_id 取证；pending 待审，broad 仅表示参与，specific 仍须核对。不能用关键词命中的公司代替节点成员。
+- 问产品、阶段或主体：用 `get_research_brief`，按每条 finding 的 relation_id 核对 evidence 中相同 claim_id 的文档。区分母公司、子公司、参股和自用，规划、送样与批产分开写。保留 boundary 与 follow_up。not_covered 或 review_required 时退回基础档案，不使用旧简报。
+- 问一组公司的变化：用 `summarize_watchlist_changes`，传 1–20 个不同 issuer_ids、since 和可选 until（UTC，包含首尾日）。summary 是全量，逐页读 items 但不重复累加汇总。对照 replaces_relation_id 和 relation_id；still_current 为 false 时只解释历史，区分资料补录与实际业务变更。
+
+三个工具都必须传 snapshot_id。缺证据时明确缺什么，不假设自动订阅或后台抓取。
+
 ## 回答格式
 
 先用普通话解释“这家公司做什么 / 两家公司有什么异同”，然后列出关键依据，最后说明限制。避免堆术语。
