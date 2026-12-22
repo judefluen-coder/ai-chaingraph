@@ -15,7 +15,7 @@ import {
   readApprovedCandidateBatches,
 } from "./lib/weekly-batches.mjs";
 import { syncReadmeSnapshotSummary } from "./lib/readme-snapshot-summary.mjs";
-import { assertNoFutureReleaseDates } from "./lib/release-dates.mjs";
+import { assertNoFutureReleaseDates, assertNotFutureTimestamp } from "./lib/release-dates.mjs";
 import { nextWeeklyCheckAt } from "./lib/weekly-schedule.mjs";
 
 const projectRoot = resolve(import.meta.dirname, "..");
@@ -23,6 +23,7 @@ const snapshotPath = resolve(projectRoot, "public/snapshots/transmission-v1.1.js
 const statusPath = resolve(projectRoot, "public/snapshots/update-status.json");
 const nowArgument = process.argv.find((argument) => argument.startsWith("--at="));
 const now = nowArgument ? new Date(nowArgument.slice(5)) : new Date();
+const backfill = process.argv.includes("--backfill");
 
 if (Number.isNaN(now.getTime())) throw new Error("--at must contain a valid ISO date.");
 
@@ -51,6 +52,14 @@ const previousRefresh = graph.meta.refresh || {};
 const appliedBatchIds = new Set(graph.meta.refresh?.applied_batch_ids || []);
 const approvedBatches = await readApprovedCandidateBatches(projectRoot);
 const batches = approvedBatches.filter((batch) => !appliedBatchIds.has(batch.batch_id));
+for (const batch of batches) {
+  assertNotFutureTimestamp(batch.reviewed_at, batch.batch_id, now);
+}
+if (backfill && batches.some(batch => batch.entities?.length
+  || batch.relations?.some(relation => relation.relation_type === "security_issued_by")
+  || batch.source_documents?.some(source => source.publish_date > previousRefresh.source_cutoff_date))) {
+  throw new Error("New listings and recent disclosures require a full weekly review.");
+}
 const imported = { batches: 0, entities: 0, issuers: 0, securities: 0, sources: 0, claims: 0, relations: 0, withdrawn_relations: 0 };
 
 for (const batch of batches) {
@@ -79,10 +88,16 @@ const listingReconciliation = validateAshareReconciliations(
   await readAshareReconciliations(projectRoot),
   graph,
 );
+if (backfill && JSON.stringify(listingReconciliation) !== JSON.stringify(previousRefresh.a_share_listing_reconciliation)) {
+  throw new Error("Listing reconciliation changes require a full weekly review.");
+}
 
-const promotions = promoteEvidenceBackedFallbacks(graph);
+// Historical corrections must not reclassify unrelated issuers or renew weekly freshness.
+const promotions = backfill
+  ? { promotedRelations: 0, reclassifiedRelations: 0, revertedRelations: 0, promotionsByType: {} }
+  : promoteEvidenceBackedFallbacks(graph);
 const quality = buildRelationshipQuality(graph);
-const checkedAt = now.toISOString();
+const checkedAt = backfill ? previousRefresh.last_checked_at : now.toISOString();
 const changed = imported.entities
   + imported.sources
   + imported.claims
@@ -96,17 +111,19 @@ const reported = replayedCheck
   ? { changed: previousStatus.changed, imported: previousStatus.imported, promotions: previousStatus.promotions }
   : { changed, imported, promotions };
 const currentChangeSummary = { imported, promotions };
-const nextScheduledAt = nextWeeklyCheckAt(now);
+const nextScheduledAt = nextWeeklyCheckAt(new Date(checkedAt));
 
 if (changed) {
-  graph.meta.updated_at = checkedAt;
+  assertNotFutureTimestamp(now.toISOString(), "Batch import");
+  if (now.getTime() < Date.parse(graph.meta.updated_at)) throw new Error("Cannot backdate data changes.");
+  graph.meta.updated_at = now.toISOString();
   if (graph.meta.data_version === "1.1.0") graph.meta.data_version = "1.2.0";
 }
 
 graph.meta.refresh = {
   cadence: "weekly",
   last_checked_at: checkedAt,
-  last_changed_at: changed ? checkedAt : previousRefresh.last_changed_at || graph.meta.updated_at,
+  last_changed_at: changed ? graph.meta.updated_at : previousRefresh.last_changed_at || graph.meta.updated_at,
   next_scheduled_at: nextScheduledAt,
   source_cutoff_date: maxSourceDate(graph),
   mechanism: "reviewed_incremental_batches",

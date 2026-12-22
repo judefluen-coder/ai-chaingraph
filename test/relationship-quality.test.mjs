@@ -86,6 +86,7 @@ test("does not auto-promote downstream use of a physical product", () => {
     "公司材料用于传感器。",
     "公司生产用于传感器的胶黏剂。",
     "The company's adhesives are used in sensors.",
+    "公司持有芯片企业股权，该企业已量产传感器。",
   ]) {
     const graph = {
       entities: [

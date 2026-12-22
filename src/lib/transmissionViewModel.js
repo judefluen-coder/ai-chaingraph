@@ -202,23 +202,27 @@ export function searchTransmissionGraph(graph, query, options = {}) {
   const limit = options.limit || 10;
   const results = [];
 
-  for (const { issuer, securities, fields, exactValues } of searchEntries.issuers) {
+  for (const { issuer, securities, fields, codes, descriptions } of searchEntries.issuers) {
     if (!issuerMatchesMarket(issuer.id, market, index)) continue;
-    const score = searchScore(normalized, fields, exactValues);
+    // An industry description is a discovery hint, never a membership assertion.
+    const identity = searchScore(normalized, fields);
+    const code = codes.includes(normalized);
+    const score = code ? 150 : identity ? identity + 5 : searchScore(normalized, descriptions) / 3;
     if (score === 0) continue;
     results.push({
       id: issuer.id,
       entity: issuer,
       kind: "issuer",
-      score: score + 5,
+      score,
+      match: code ? "code" : identity ? "name_or_alias" : "industry_text",
       primary: localize(issuer, "name", locale),
       secondary: securities.map(formatSecurityCode).filter(Boolean).join(" · ") || getEntityTypeLabel("issuer", locale),
       chain_id: getEntityChainId(graph, issuer.id),
     });
   }
 
-  for (const { entity, fields } of searchEntries.entities) {
-    const score = searchScore(normalized, fields);
+  for (const { entity, fields, terms } of searchEntries.entities) {
+    const score = terms.includes(normalized) ? 120 : searchScore(normalized, fields);
     if (score === 0) continue;
     const chainId = getEntityChainId(graph, entity.id);
     const chain = chainId ? index.entitiesById.get(chainId) : null;
@@ -226,6 +230,7 @@ export function searchTransmissionGraph(graph, query, options = {}) {
       id: entity.id,
       entity,
       kind: entity.entity_type,
+      match: "industry_node",
       score,
       primary: localize(entity, "name", locale),
       secondary: [getEntityTypeLabel(entity.entity_type, locale), localize(chain, "name", locale)].filter(Boolean).join(" · "),
@@ -245,13 +250,19 @@ function buildSearchEntries(index) {
       return {
         issuer,
         securities,
-        fields: normalizeSearchValues([issuer.name, issuer.name_en, issuer.industry, issuer.industry_en, ...(issuer.aliases || []), ...securities.flatMap((security) => [security.stock_code, security.symbol, security.name, security.name_en, ...(security.aliases || [])])]),
-        exactValues: normalizeSearchValues(securities.flatMap((security) => [security.stock_code, security.symbol])),
+        fields: searchFields([issuer.name, issuer.name_en, issuer.legal_name, ...(issuer.aliases || []),
+          ...securities.flatMap((security) => [security.stock_code, security.symbol, security.name, security.name_en, ...(security.aliases || [])])]),
+        codes: normalizeSearchValues(securities.flatMap((security) => [
+          security.stock_code, security.symbol, formatSecurityCode(security),
+          security.symbol && security.exchange ? security.exchange + security.symbol : null,
+        ])),
+        descriptions: searchFields([issuer.industry, issuer.industry_en]),
       };
     }),
     entities: [...index.domains, ...index.chains, ...index.elements].map((entity) => ({
       entity,
-      fields: normalizeSearchValues([entity.name, entity.name_en, ...(entity.aliases || [])]),
+      terms: normalizeSearchValues(entity.name?.match(/[A-Z][A-Z0-9]+/g) || []),
+      fields: searchFields([entity.name, entity.name_en, ...(entity.aliases || [])]),
     })),
   };
 }
@@ -795,12 +806,13 @@ function relationOrder(relation) {
   return Number(relation?.order ?? 9999);
 }
 
-function searchScore(query, values, exactValues = []) {
-  if (exactValues.includes(query)) return 140;
+function searchScore(query, { compact, words }) {
+  // Short acronyms must not span words (e.g. the last C and first PO in Electric Power).
+  if (compact.includes(query)) return 120;
+  const values = /^[a-z]{2,5}$/.test(query) ? words : compact;
   let best = 0;
   for (const value of values) {
-    if (value === query) best = Math.max(best, 120);
-    else if (value.startsWith(query)) best = Math.max(best, 90 - Math.min(20, value.length - query.length));
+    if (value.startsWith(query)) best = Math.max(best, 90 - Math.min(20, value.length - query.length));
     else if (value.includes(query)) best = Math.max(best, 65 - Math.min(20, value.length - query.length));
   }
   return best;
@@ -810,8 +822,15 @@ function normalizeSearchValues(values) {
   return values.map(normalizeSearchText).filter(Boolean);
 }
 
+function searchFields(values) {
+  return {
+    compact: normalizeSearchValues(values),
+    words: values.flatMap(value => String(value || "").normalize("NFKC").toLowerCase().match(/[a-z0-9]+/g) || []),
+  };
+}
+
 function normalizeSearchText(value) {
-  return String(value || "").toLocaleLowerCase().replace(/[\s._\-:/()（）·]+/g, "");
+  return String(value || "").normalize("NFKC").toLowerCase().replace(/[\s._\-:/()·]+/g, "");
 }
 
 function isElement(entity) {

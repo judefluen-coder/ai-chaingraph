@@ -4,6 +4,7 @@ dist/
 /output/
 !/data/
 /data/*
+!/data/research-profiles.json
 !/data/weekly-candidates/
 !/data/weekly-candidates/README.md
 !/data/weekly-candidates/weekly-update.example.json

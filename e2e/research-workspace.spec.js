@@ -2,6 +2,33 @@ import { expect, test } from "@playwright/test";
 
 const MAX_BROWSER_READY_AFTER_SNAPSHOT_MS = 2_500;
 
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  for (const [query, node, company, source] of [
+    ["HBM", "高带宽存储HBM", "海光信息", "1225083088.PDF"],
+    ["GPU", "GPU与AI加速器", "超威半导体", "amd-20251227.htm"],
+    ["CPO", "CPO与硅光", "炬光科技", "1225227562.PDF"],
+  ]) {
+    test(`research: ${query} to issuer evidence at ${viewport.width}px`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.addInitScript(() => {
+        localStorage.setItem("ai-chaingraph-disclaimer", "ack");
+        localStorage.setItem("ai-chaingraph-locale", "zh");
+      });
+      await page.goto("./");
+      await page.getByRole("combobox", { name: "搜索图谱" }).fill(query);
+      const result = page.getByRole("option").first();
+      await expect(result).toContainText(node);
+      await result.click();
+      const panel = page.locator(".txDetailPanel");
+      await expect(panel.getByRole("heading", { name: node, exact: true })).toBeVisible();
+      if (query === "CPO") await panel.locator(".txShowMore").click();
+      await panel.locator(".txCompanyRows button").filter({ hasText: company }).click();
+      await panel.locator(".txRelationMain").filter({ hasText: node }).click();
+      await expect(panel.getByRole("link", { name: /打开原始来源/ }).first()).toHaveAttribute("href", new RegExp(source.replace(".", "\\.") + "$"));
+    });
+  }
+}
+
 test("desktop and mobile directories become usable promptly after the snapshot arrives", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("ai-chaingraph-disclaimer", "ack");

@@ -9,7 +9,8 @@
 
 [GitHub Pages 在线体验](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites 备用入口](https://ai-chaingraph.judefluen.chatgpt.site/) · [English](README.en.md)
 
-[![Version](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
+[![Product](https://img.shields.io/badge/product-v1.5.0-1659a5)](package.json)
+[![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
 [![Code License: MIT](https://img.shields.io/badge/code-MIT-2ea44f.svg)](LICENSE)
@@ -21,22 +22,38 @@
 
 > AI-ChainGraph 不是“AI 概念股名单”，也不回答“应该买什么”。它回答的是：**一家公司在 AI 产业链中具体做什么、处在哪一环、上下游如何连接，以及这个判断来自哪里。**
 
-## Agent 版本
+## v1.5.0：让 Agent 带着出处回答
 
-除了网站，现在还提供 **本地只读 MCP + 研究 Skill**：让 Codex / WorkBuddy 查询公司、比较产业位置、追溯原始证据和已记录的变化。与网站共用数据，不开放交易、写库或发布权限。
+| 想问什么 | 现在能查到什么 |
+| --- | --- |
+| HBM 里谁生产，谁只是集成？ | 按产业节点和市场列出公司、动作和待审状态，不拿搜索结果当名单。 |
+| 宇树的哪些部件有自研证据？ | 回到产品、业务主体、阶段和原始披露。未建档公司仍可查询基础关系。 |
+| 本周我关注的公司有什么修订？ | 一次汇总最多 20 家的新增、替代、撤回。按图谱审核日统计，不是新闻订阅。 |
 
-运行 `npm ci`、`npm run agent:prepare`，再用 `npm run agent:demo -- 宁德时代` 体验真实 MCP 查询。[连接教程与能力边界](docs/AGENT_GUIDE.md) · [研究 Skill](skills/ai-chaingraph-research/SKILL.md)
+本地体验：运行 `npm ci`、`npm run agent:prepare`，再试 `npm run agent:demo -- --industry HBM` 或 `npm run agent:demo -- 宇树`。无需模型密钥。**10 个只读 MCP 工具**，不开放交易、写库或发布权限。[接入 Codex / WorkBuddy](docs/AGENT_GUIDE.md) · [研究 Skill](skills/ai-chaingraph-research/SKILL.md)
+
+### 一家公司，能确认到哪一步？
+
+长鑫披露的 DRAM 产品能不能算 HBM？宇树做整机，也做哪些部件？首批 **20 家深度档案** 把业务主体、产品、阶段和证据放在一起，每家引用至少两份公开材料，列出不能推断的结论和下一步核对项。
+
+在仓库运行 `npm run research:profiles -- 长鑫`，或[先看样例和筛选方法](docs/RESEARCH_PROFILES.md)。深度档案是本地研究功能，网站沿用原有布局。
+
+### 搜到公司，不等于证实业务
+
+试着搜索 **HBM**。先打开产业节点看公司和动作，再回到对应披露。产品里集成 HBM，不等于自己生产 HBM；只在行业描述里提到，更不能直接算作图谱关系。
+
+本版保留现有布局，改进了产业缩写、发行人全称和证券代码检索。周检新增历史补查清单，修订保留原记录。[查看本版体检和证据抽样](docs/weekly-reviews/2026-12-22.md) · [更新流程](docs/WEEKLY_UPDATES.md)
 
 ## 当前快照
 
 <!-- snapshot-summary:start -->
 | 上市发行人 | 产业链 / 环节 | 公司产业映射 | 具体动作关系 | 公开证据来源 |
 | ---: | ---: | ---: | ---: | ---: |
-| **4,552** | **12 / 111** | **6,625** | **6,000（93.3% 公司）** | **4,646** |
+| **4,552** | **12 / 111** | **6,625** | **6,003（93.3% 公司）** | **4,653** |
 
 - 数据版本：**v1.2.0**
 - 最近核验：**2026-12-21**
-- 数据最近变化：**2026-12-14**
+- 数据最近变化：**2026-12-22**
 - 已收录来源截止：**2026-12-04**
 - A 股新增上市核对截止：**2026-12-21**
 - 覆盖市场：A 股与美股

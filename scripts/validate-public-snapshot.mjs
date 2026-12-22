@@ -131,6 +131,9 @@ for (const batch of approvedBatches) {
   assertCandidateBatchApplied(graph, batch, archivedRelationIds);
 }
 invariant(JSON.stringify(graph.meta.quality) === JSON.stringify(relationshipQuality), "meta.quality does not match the snapshot.");
+invariant(JSON.stringify(status.quality) === JSON.stringify(relationshipQuality), "update-status.quality does not match the snapshot.");
+invariant(status.data_version === graph.meta.data_version && status.changed_at === graph.meta.updated_at,
+  "Status and graph data revisions differ.");
 for (const [filename, locale] of [["README.md", "zh"], ["README.en.md", "en"]]) {
   assertReadmeSnapshotSummary(await readFile(resolve(projectRoot, filename), "utf8"), graph, locale);
 }

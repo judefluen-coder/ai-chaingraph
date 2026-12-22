@@ -20,10 +20,20 @@
 npm ci
 npm run agent:prepare
 npm run test:agent
-npm run agent:demo -- 宁德时代
+npm run agent:demo -- --industry HBM
+npm run agent:demo -- 宇树
 ```
 
-`agent:prepare` 生成与当前图谱对应的历史文件；MCP 服务本身不会写文件。Demo 使用真正的 MCP 客户端启动服务、完成握手并查询公司，但不调用大模型。
+`agent:prepare` 生成与当前图谱对应的历史文件；MCP 服务本身不会写文件。Demo 使用真实 MCP 客户端，不调用大模型。唯一候选时演示节点名单首屏或公司档案及证据；多个候选时停在搜索结果。没有档案时展示基础关系及首条关系的证据。
+
+**生成本机接入配置**（只输出，不安装、不覆盖文件）：
+
+```sh
+npm run --silent agent:config -- codex
+npm run --silent agent:config -- workbuddy
+```
+
+第一条输出可检查后执行的 macOS/Linux 命令，第二条输出可合并的 JSON。包含本机绝对路径，不要提交到公共仓库。已接入旧版的用户准备历史后重启服务即可。
 
 ## 连接 Codex
 
@@ -52,7 +62,7 @@ codex mcp add ai-chaingraph -- /absolute/path/to/node /absolute/path/to/ai-chain
 }
 ```
 
-也可通过 WorkBuddy 的 MCP 设置添加相同命令。刷新连接后检查是否出现下面的 7 个工具。
+也可通过 WorkBuddy 的 MCP 设置添加相同命令。刷新连接后检查是否出现下面的 10 个工具。
 
 配置依据：[Codex MCP 文档](https://developers.openai.com/codex/mcp)、[WorkBuddy MCP 文档](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/MCP-Guide)。客户端界面可能随版本调整。
 
@@ -75,8 +85,19 @@ Skill 文件存在于仓库不代表每个客户端都会自动发现它。先�
 | `get_relation_evidence` | 当前及历史关系证据 | 检查待复核、撤回、替代标记 |
 | `trace_industry_path` | 有界产业路径 | 不是公司之间的供货证据 |
 | `get_recorded_changes` | 已审核的变更记录 | 不是全部经营动态 |
+| `list_industry_companies` | 从节点、产业链、领域查公司 | 用 industry_id，按市场和解释状态筛选 |
+| `get_research_brief` | 一家公司的多文档中文档案 | 每条判断有 claim_id；未覆盖或待复查时返回空档案 |
+| `summarize_watchlist_changes` | 1 至 20 家公司的变更汇总 | since 必填；不保存名单，不主动推送 |
 
 后续查询传第一次返回的 `snapshot_id`。如果不匹配，重新开始核验，不能把两个版本混在一起。长摘录会带 `truncated` 标记；分页没读完时也不能声称已查全。
+
+## 三个可直接交给 Agent 的任务
+
+1. **“按 HBM 产业节点列出 A 股和美股，分开生产与集成。”** 先查 `search_entities(query="HBM", kind="industry")`，再用节点 ID 查 `list_industry_companies`。market 取 all、a_share 或 us；interpretation 可选 all、specific、pending、broad。按公司去重后分页；看 positions 中的 relation_id。产业链和领域聚合下属节点，宽泛记录的 target_id 可能是环节而非 element_id。
+2. **“宇树分别有哪些整机与部件证据？”** 找到发行人后查 `get_research_brief`，再按 relation_id 与 claim_id 核对原文。解读只针对选取的产品与阶段，正文为中文；not_covered 或 review_required 时改查基础档案，不补写缺失结论。[档案口径](RESEARCH_PROFILES.md)
+3. **“查 2026-12-22 宁德时代和美光的记录修订，解释撤回与替代。”** 传 issuer_ids 并将 since、until 都设为该日。summary 覆盖所有页，不要重复相加；items 按审核时间倒序。still_current 表示今天这份快照中该记录是否仍有效。用 replaces_relation_id 调阅旧证据，审核日不等于业务生效日。
+
+这三个新增工具都要求显式传入 snapshot_id。旧七个工具的调用参数向后兼容。
 
 ## 更新与安全
 
@@ -88,4 +109,4 @@ Skill 文件存在于仓库不代表每个客户端都会自动发现它。先�
 
 ## 验证范围
 
-自动化测试覆盖实际 STDIO 握手、七个工具、参数校验、版本锁定、历史不可用和旧关系状态。没有宣称已完成 Codex / WorkBuddy 两个桌面客户端的人工验收，也没有自动修改你的全局客户端配置。首次接入请确认能显示工具并返回有来源的公司回答。
+自动化测试覆盖实际 STDIO 握手、十个工具、参数校验、版本锁定、历史不可用和旧关系状态。另按全部、A 股、美股三个范围比对各产业节点的工具结果与网页数据模型。未在 Codex / WorkBuddy 两个桌面客户端内进行人工对话验收，也没有自动修改全局配置。

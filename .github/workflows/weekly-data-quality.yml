@@ -32,3 +32,12 @@ jobs:
 
       - name: Verify weekly graph and both release targets
         run: npm run build:sites
+
+      - name: Retain research diagnostics and review queue
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-quality
+          path: output/research-quality.json
+          if-no-files-found: warn
+          retention-days: 35

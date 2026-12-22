@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 
 export const repositoryRoot = resolve(import.meta.dirname, "..");
 
-export function parseDataset(graphText, historyText = null, reviewText = "") {
+export function parseDataset(graphText, historyText = null, reviewText = "", profileText = "[]") {
   const graph = JSON.parse(graphText);
   if (graph.meta?.contract_version !== "1.1.0" || !graph.meta.updated_at
     || ![graph.entities, graph.relations, graph.claims, graph.source_documents].every(Array.isArray)) {
@@ -24,9 +24,8 @@ export function parseDataset(graphText, historyText = null, reviewText = "") {
       historyStatus = "invalid";
     }
   }
-  // Bind queries to exact graph, history and semantic-review bytes for this process.
-  const snapshotId = createHash("sha256").update(JSON.stringify([graphText, historyText, reviewText])).digest("hex");
-  return { graph, history, historyStatus, snapshotId };
+  const snapshotId = createHash("sha256").update(JSON.stringify([graphText, historyText, reviewText, profileText])).digest("hex");
+  return { graph, history, historyStatus, snapshotId, profiles: JSON.parse(profileText) };
 }
 
 export async function loadDataset() {
@@ -38,5 +37,6 @@ export async function loadDataset() {
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
-  return parseDataset(graphText, historyText, reviewText);
+  const profileText = await readFile(resolve(repositoryRoot, "data/research-profiles.json"), "utf8");
+  return parseDataset(graphText, historyText, reviewText, profileText);
 }

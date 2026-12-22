@@ -1,0 +1,514 @@
+[
+  {
+    "issuer_id": "issuer:sec-cik-0001045810",
+    "question": "H200 的内存规格能说明什么？",
+    "boundary": "加速器集成内存不等于生产内存，机架交付也不说明每个部件都由自己制造。",
+    "follow_up": "下一代产品公告是否指明内存代际和来源？",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:nvidia-hbm-20261222",
+        "claim_id": "claim:nvidia-hbm-20261222",
+        "subject": "issuer",
+        "role": "integrate",
+        "stage": "product",
+        "statement": "H200 采用 141 GB HBM3e。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:8e23e28ddaf05ee8bcd4d7e9",
+        "claim_id": "claim:b0569270cd97c1e7e850ed12",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "数据中心计算和网络基础设施可按机架、子系统或模组交付。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0000002488",
+    "question": "云端和 PC 端的集成对象有何不同？",
+    "boundary": "MI300X 的内存规格不能套到 Ryzen，也不证明 AMD 自产 HBM。",
+    "follow_up": "查各型号规格书，分开记录内存和片上加速单元。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:amd-hbm-20261222",
+        "claim_id": "claim:amd-hbm-20261222",
+        "subject": "issuer",
+        "role": "integrate",
+        "stage": "product",
+        "statement": "Instinct MI300X 集成 192 GB HBM3。"
+      },
+      {
+        "relation_id": "relation:issuer_element:cbef188f9fc366919aa991bc",
+        "claim_id": "claim:8102c17c481c0d4799bd2849",
+        "subject": "issuer",
+        "role": "integrate",
+        "stage": "product",
+        "statement": "Ryzen AI 在 PC 处理器内集成专用 NPU。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0000723125",
+    "question": "哪一代 HBM 已经量产？",
+    "boundary": "美光单方披露的产品用途不等于双方确认的当前订单，也不能推算份额。",
+    "follow_up": "核对后续财报是否明确 HBM4 从送样转向出货。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:micron-hbm3e-20261222",
+        "claim_id": "claim:micron-hbm3e-20261222",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "volume",
+        "statement": "2024 年公告宣布启动 HBM3E 量产。"
+      },
+      {
+        "relation_id": "relation:issuer_element:micron-hbm3e-20261222",
+        "claim_id": "claim:7a3f9c4a944d0b8854a0a77f",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "volume",
+        "statement": "2025 财年报告记录 HBM3E 量产出货。"
+      },
+      {
+        "relation_id": "relation:issuer_element:micron-hbm3e-20261222",
+        "claim_id": "claim:7a3f9c4a944d0b8854a0a77f",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "sample",
+        "statement": "同一财年报告中 HBM4 处于送样阶段。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688041",
+    "question": "研发 DCU 和集成 HBM 是同一件事吗？",
+    "boundary": "内存控制器支持 HBM，不足以识别代际、厂商或采购合同。",
+    "follow_up": "寻找具体型号的规格书和封装说明。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:hygon-dcu-20261222",
+        "claim_id": "claim:hygon-dcu-20261222",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "product",
+        "statement": "海光设计基于 GPGPU 架构的 DCU，面向 AI 计算。"
+      },
+      {
+        "relation_id": "relation:issuer_element:hygon-hbm-20261222",
+        "claim_id": "claim:hygon-hbm-20261222",
+        "subject": "issuer",
+        "role": "integrate",
+        "stage": "product",
+        "statement": "DCU 集成高带宽内存，控制器支持 HBM。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688825",
+    "question": "哪些产品可以直接从披露中确认？",
+    "boundary": "图谱节点合称 DRAM/NAND，不等于两者均有生产，更不能由 DDR5 推断 HBM 量产。",
+    "follow_up": "寻找按内存类别列示的出货、新品验证和收入披露。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:cxmt-dram-products-20261222",
+        "claim_id": "claim:cxmt-dram-business-20260527",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "product",
+        "statement": "补充法律意见书将 DRAM 研发、设计、生产及销售列为主营业务。"
+      },
+      {
+        "relation_id": "relation:issuer_element:cxmt-dram-products-20261222",
+        "claim_id": "claim:cxmt-dram-products-20261222",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "product",
+        "statement": "招股书列明 LPDDR5/5X 芯片与采用自有 DRAM 的 DDR4、DDR5 模组。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001046179",
+    "question": "晶圆制程和封装服务如何区分？",
+    "boundary": "此前的量产计划不代表后续产能利用率，CoWoS 服务也不等同于制造 HBM。",
+    "follow_up": "分别复核制程收入与先进封装扩产进度。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:tsmc-n2-20261222",
+        "claim_id": "claim:tsmc-n2-20261222",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "plan",
+        "statement": "2025 年 4 月公告将 N2 年内量产描述为计划。"
+      },
+      {
+        "relation_id": "relation:issuer_element:tsmc-n2-20261222",
+        "claim_id": "claim:3a5bfedbd48a19d1651ef524",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "后续 20-F 将 2 至 7 纳米工艺列入高性能计算服务。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:c4bd08fa4442744b64ebf9ad",
+        "claim_id": "claim:9c04a01c429731d98b9d8e7e",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "3DFabric 组合涵盖 SoIC 与 CoWoS。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688836",
+    "question": "整机之外有哪些自研能力？",
+    "boundary": "部件自研不等同于全部自产，更不能据此建立对外供货关系。",
+    "follow_up": "跟踪关节等部件的外销与内部配套是否分项披露。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:unitree-robots",
+        "claim_id": "claim:unitree-robotics-business-20260320",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "product",
+        "statement": "招股材料列出通用人形机器人和四足机器人整机。"
+      },
+      {
+        "relation_id": "relation:issuer_element:unitree-joints-20261222",
+        "claim_id": "claim:unitree-joints-20261222",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "product",
+        "statement": "后续招股书说明关节模组、运动控制系统及电机自研能力。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-603486",
+    "question": "服务机器人有哪些内部配套？",
+    "boundary": "自用传动部件不能算作外销，开发项目不等于已出货。",
+    "follow_up": "核对新模组量产进度与对外客户披露。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:0895d29dbcff25e795d42cad",
+        "claim_id": "claim:99d1e70324b473e909a27a8d",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "product",
+        "statement": "官网介绍 DEEBOT 扫地机器人产品。"
+      },
+      {
+        "relation_id": "relation:issuer_element:8959a5d201e8eebe93be2e0e",
+        "claim_id": "claim:35a3e6b1e2fd3f742924d07a",
+        "subject": "issuer",
+        "role": "use",
+        "stage": "deployed",
+        "statement": "行星和平行轴传动已经用于自有产品。"
+      },
+      {
+        "relation_id": "relation:issuer_element:8959a5d201e8eebe93be2e0e",
+        "claim_id": "claim:35a3e6b1e2fd3f742924d07a",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "research",
+        "statement": "谐波齿轮箱和灵巧手模组仍在开发。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-603881",
+    "question": "数据中心运营与算力平台规划有什么区别？",
+    "boundary": "募资预案不是在运机柜，也不能按拟建项目推算现有算力收入。",
+    "follow_up": "检查募集资金落地、投运公告和相应收入。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:dcfbad1c5578081ca550672a",
+        "claim_id": "claim:885dda3b1b7e08894cff62aa",
+        "subject": "issuer",
+        "role": "operate",
+        "stage": "deployed",
+        "statement": "数据中心托管按客户实际使用的机柜提供运维。"
+      },
+      {
+        "relation_id": "relation:issuer_element:135665f4e3ea5eb6c9bdcedf",
+        "claim_id": "claim:7eeb6ae51e63afedda7baf18",
+        "subject": "issuer",
+        "role": "use",
+        "stage": "deployed",
+        "statement": "在运营数据中心应用浸没式液冷。"
+      },
+      {
+        "relation_id": "relation:issuer-element:dataport-develops-ai-compute-service-20261214",
+        "claim_id": "claim:dataport-develops-ai-compute-service-20261214",
+        "subject": "issuer",
+        "role": "invest",
+        "stage": "plan",
+        "statement": "发行预案拟建国产智算集群及服务平台。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0000789019",
+    "question": "基础设施和训练工具分别是什么角色？",
+    "boundary": "发布优化工具不代表所有 Azure 客户均采用，也不能推出特定芯片采购量。",
+    "follow_up": "区分软件文档支持范围与云服务实际部署。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:ee02a58facb93dbd1c525566",
+        "claim_id": "claim:3dc0c5834465f3954205641c",
+        "subject": "issuer",
+        "role": "operate",
+        "stage": "deployed",
+        "statement": "Azure 运营跨区域数据中心。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:862f5df8a5282611266ac5c2",
+        "claim_id": "claim:f25720f098de4fd981ae2b96",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "DeepSpeed 提供分布式训练和推理优化能力。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-600602",
+    "question": "自营机房与转售云资源怎样区分？",
+    "boundary": "转售规模不能计作自建算力，子公司运营不等于母公司直接运营。",
+    "follow_up": "分开追踪自营机房上架率和云资源转售口径。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:831e9d1efe0684cd1ed23e82",
+        "claim_id": "claim:9fd3480cf8bb13f7604cfa80",
+        "subject": "issuer",
+        "role": "distribute",
+        "stage": "product",
+        "statement": "云服务包括云资源转售及托管服务。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:f66c09480f1c941fac0b47b4",
+        "claim_id": "claim:ddb8407de861d3da559f0552",
+        "subject": "subsidiary",
+        "role": "operate",
+        "stage": "deployed",
+        "statement": "全资子公司科技网开展数据中心和云服务运营。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-bj-920223",
+    "question": "量产的是液冷系统还是零件？",
+    "boundary": "批产对象是快接头零件，不是整套服务器液冷系统；项目投资额也不是收入。",
+    "follow_up": "查扩产项目验收和快接头零件实际出货。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:f5405981717e60d327516df0",
+        "claim_id": "claim:557ce57aaeef263f457c513b",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "volume",
+        "statement": "年报披露服务器液冷快接头精密零件于 2025 年二季度批产。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:086663387380ca7725ef3c74",
+        "claim_id": "claim:4ea0f31cf45b2b69733e9cb9",
+        "subject": "group",
+        "role": "invest",
+        "stage": "plan",
+        "statement": "董事会通过快接头零件项目投资，由公司及全资孙公司实施。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688313",
+    "question": "哪些光器件与 CPO 有关？",
+    "boundary": "面向 CPO 的器件不等于 CPO 交换机交付；项目计划也不能当作量产记录。",
+    "follow_up": "寻找 FAU 客户验证或批量交付的单独披露。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:6c3791fbbefdd88d3a48221a",
+        "claim_id": "claim:211df62defad19bc111b5c9f",
+        "subject": "issuer",
+        "role": "participate",
+        "stage": "product",
+        "statement": "MT-FA 与大通道 FAU 面向 CPO 交换机等场景。"
+      },
+      {
+        "relation_id": "relation:issuer_element:184f717fb9d09ec1e047c3a6",
+        "claim_id": "claim:cf30bb6adbb5be7e3ed7fd34",
+        "subject": "issuer",
+        "role": "invest",
+        "stage": "plan",
+        "statement": "另有高速光芯片与器件产业化投资计划。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688072",
+    "question": "HBM 相关设备和晶圆设备有何差别？",
+    "boundary": "工艺设备面向 HBM 不等于公司生产 HBM，也不说明特定客户采用。",
+    "follow_up": "区分设备型号、验证通过和进入产线三个口径。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:60476cc417ecaf06f3cacf8b",
+        "claim_id": "claim:c9fcaa658e66d2382207f9cd",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "Propus 300 与 Pleione 300 面向键合工艺，应用包括 HBM。"
+      },
+      {
+        "relation_id": "relation:issuer_element:b239233a348bc08d201d12d3",
+        "claim_id": "claim:88e6629adf60e1f3b309d6b9",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "deployed",
+        "statement": "PECVD 等薄膜沉积设备已进入晶圆产线。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300474",
+    "question": "GPU 产品和边端 SoC 分别进展如何？",
+    "boundary": "CH37 属于子公司项目，公告时尚未量产外销；不能把 GPU 产品记录套到它身上。",
+    "follow_up": "核对 CH37 后续量产、销售公告及研发主体。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:4e97a3066a98e1af96334262",
+        "claim_id": "claim:e20c680ccffe4f761c0b5d14",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "product",
+        "statement": "JM 系列 GPU 从图形渲染向计算拓展。"
+      },
+      {
+        "relation_id": "relation:issuer_element:b71a793e919718a12f5aa5f7",
+        "claim_id": "claim:2bc999c2b5d9b35323d09de3",
+        "subject": "subsidiary",
+        "role": "develop",
+        "stage": "sample",
+        "statement": "控股子公司 CH37 系列完成流片、点亮和测试。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-301095",
+    "question": "处理器 IP 与硅光测试是否处于同一阶段？",
+    "boundary": "联合研发不等于测试设备量产或已获订单，原图谱动作须结合阶段解释。",
+    "follow_up": "查硅光测试系统的原型、验收和销售公告。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:270e1a50a0b5b2a49ed632e0",
+        "claim_id": "claim:9b476e129e65bed13c5aa25b",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "product",
+        "statement": "已形成基于 Taiga 的定制 IP 核与原型验证平台。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:f9849ba5c926fdd246e1648c",
+        "claim_id": "claim:e02ce69b9c20fb50f43758e1",
+        "subject": "joint",
+        "role": "develop",
+        "stage": "research",
+        "statement": "与浙江大学共建研发中心，研究晶圆级硅光测试。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-603986",
+    "question": "定制存储试产和 DRAM 项目如何区分？",
+    "boundary": "小批试产不是规模出货，不能将全部定制存储项目归入同一 DRAM 产线。",
+    "follow_up": "追踪送样转量产的客户项目和子公司项目进度。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:cb94d282c3d56c63195063c5",
+        "claim_id": "claim:0655404689d20b25da86a049",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "sample",
+        "statement": "面向 AI 手机和 PC 的定制存储进入送样及小批试产。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:5b86b69fffecb9ad41acfb02",
+        "claim_id": "claim:0fe68eff2b22f820fedbfc9c",
+        "subject": "subsidiary",
+        "role": "invest",
+        "stage": "plan",
+        "statement": "DRAM 研发及产业化募投项目由全资子公司及孙公司实施。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688049",
+    "question": "从芯片到部署工具，公司做了哪些工作？",
+    "boundary": "单一型号进入量产不代表全部系列均已量产，也不代表工具独立收费。",
+    "follow_up": "按芯片系列核对量产状态与工具支持范围。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:2d40cb37281ef7b6a9f11406",
+        "claim_id": "claim:22d8b6177a83f574bbc1511c",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "volume",
+        "statement": "ATS323X 进入量产并导入终端产品。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:49553f334eeb30011b7e85e8",
+        "claim_id": "claim:da4bc57871c65a78d3c1821f",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "product",
+        "statement": "ANDT 支持模型转换、量化和端侧部署。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-603061",
+    "question": "自有测试分选机和参股布局如何区分？",
+    "boundary": "参股不能记作母公司生产，计划扩产也不是已投产。",
+    "follow_up": "核实项目建设验收及参股公司独立产品清单。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:20873c44f79f193895f5655a",
+        "claim_id": "claim:6d7db2ba7d33bceec16a1a9f",
+        "subject": "investee",
+        "role": "invest",
+        "stage": "investment",
+        "statement": "通过参股布局固晶及老化测试等设备。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:aafe615feb0b27d99a7611c1",
+        "claim_id": "claim:00082445d2b9bd7fbed10410",
+        "subject": "subsidiary",
+        "role": "invest",
+        "stage": "plan",
+        "statement": "全资子公司拟建设生产运营中心，扩充测试分选机制造能力。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300054",
+    "question": "光刻胶获单是否说明封装材料也已放量？",
+    "boundary": "订单和确认收入存在区别，光刻胶的订单不能推及封装 PI 或临时键合胶。",
+    "follow_up": "核实订单交付及封装材料客户验证结果。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:d3d5ad667723eefb3c67a128",
+        "claim_id": "claim:2ab9ae942e7e5e326fec30f6",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "orders",
+        "statement": "晶圆光刻胶取得批量订单并用于晶圆厂量产线。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:38f2557a7266a054827e8022",
+        "claim_id": "claim:d1778cdd3c7dd34d66d54b4f",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "research",
+        "statement": "封装 PI 和临时键合胶处于开发验证和市场推广阶段。"
+      }
+    ]
+  }
+]
