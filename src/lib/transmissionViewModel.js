@@ -1,4 +1,5 @@
 import dagre from "@dagrejs/dagre";
+import { findProducts } from "./commercial.js";
 import { isSemanticReviewPending } from "./semanticReview.js";
 import {
   createTransmissionIndex,
@@ -223,7 +224,8 @@ export function searchTransmissionGraph(graph, query, options = {}) {
 
   for (const { entity, fields, terms } of searchEntries.entities) {
     const exactChild = entity.attributes?.anchor_role === "sub_element" && fields.compact.includes(normalized);
-    const match = terms.includes(normalized) ? 120 : searchScore(normalized, fields);
+    const termScore = entity.attributes?.anchor_role === "sub_element" ? 115 : 120;
+    const match = terms.includes(normalized) ? termScore : searchScore(normalized, fields);
     if (!match) continue;
     // Keep the chain entry reachable when several subnodes match a broad term.
     const score = exactChild ? 122 : entity.entity_type === "chain" && match < 120 ? match + 5 : match;
@@ -241,6 +243,17 @@ export function searchTransmissionGraph(graph, query, options = {}) {
     });
   }
 
+  if (options.products && normalized.length >= 2) {
+    for (const p of findProducts(graph, query)) {
+      if (!issuerMatchesMarket(p.from_id, market, index)) continue;
+      const issuer = index.entitiesById.get(p.from_id);
+      const element = index.entitiesById.get(p.to_id);
+      results.push({ id: p.id, entity: issuer, kind: "sku", match: "product",
+        score: normalizeSearchText(p.name) === normalized ? 123
+          : p.name.split(/\s+/).some(part => normalizeSearchText(part) === normalized) ? 100 : 76,
+        primary: p.name, secondary: [issuer, element].map(e => localize(e, "name", locale)).join(" · ") });
+    }
+  }
   return results
     .sort((left, right) => right.score - left.score || left.primary.localeCompare(right.primary, locale === "zh" ? "zh-CN" : "en"))
     .slice(0, limit);
@@ -805,7 +818,7 @@ function countMarketIssuers(issuerIds, market, index) {
   return [...issuerIds].filter((issuerId) => issuerMatchesMarket(issuerId, market, index)).length;
 }
 
-function issuerMatchesMarket(issuerId, market, index) {
+export function issuerMatchesMarket(issuerId, market, index) {
   if (market === "all") return true;
   return (index.securitiesByIssuer.get(issuerId) || []).some((security) => getSecurityMarket(security) === market);
 }

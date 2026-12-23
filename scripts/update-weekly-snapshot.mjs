@@ -71,6 +71,7 @@ for (const batch of batches) {
   imported.sources += result.sourcesAdded;
   imported.claims += result.claimsAdded;
   imported.relations += result.relationsAdded;
+  if (result.commercial) imported.commercial = (imported.commercial || 0) + result.commercial;
   if (result.enriched) imported.enriched = (imported.enriched || 0) + result.enriched;
   imported.withdrawn_relations += result.relationsWithdrawn;
   appliedBatchIds.add(batch.batch_id);
@@ -104,6 +105,7 @@ const changed = imported.entities
   + imported.claims
   + imported.relations
   + (imported.enriched || 0)
+  + (imported.commercial || 0)
   + imported.withdrawn_relations
   + promotions.promotedRelations
   + promotions.reclassifiedRelations

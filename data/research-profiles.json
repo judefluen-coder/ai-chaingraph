@@ -750,5 +750,725 @@
         "statement": "提供探针台、分选机和配套自动测试设备。"
       }
     ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-600601",
+    "question": "雷达板和服务器板都已量产吗？",
+    "boundary": "研发和扩产均不等于已交付。",
+    "follow_up": "核对高速板产线投产与客户认证。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:7e7ed56208a749eee79dffc8",
+        "claim_id": "claim:996abb8dae7c08f283df66ef",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "research",
+        "statement": "雷达用高可靠 PCB 在研。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:84b91fa6b9c8a89d494c6ac7",
+        "claim_id": "claim:766e7405cb50984e9e97887d",
+        "subject": "issuer",
+        "role": "invest",
+        "stage": "plan",
+        "statement": "扩产面向 AI 服务器和高速交换机。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-600821",
+    "question": "内部用 AI 还是对外提供算力？",
+    "boundary": "内部使用不代表软件销售。",
+    "follow_up": "跟踪子公司算力服务验收。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:fd9a3d2679843161784b6c50",
+        "claim_id": "claim:97c40b5902ee195f63d66d83",
+        "subject": "issuer",
+        "role": "use",
+        "stage": "deployed",
+        "statement": "企业智能体已接入经营系统。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:b10ecde4d19de61b108e32a2",
+        "claim_id": "claim:6b534104612a68066d0d1ff7",
+        "subject": "subsidiary",
+        "role": "provide",
+        "stage": "orders",
+        "statement": "全资子公司已签署并履行算力服务合同。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688191",
+    "question": "电力模型是否对应硬件收入？",
+    "boundary": "规划产能不是销量。",
+    "follow_up": "核查边缘设备交付数量。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:2c669480b210f5edaf44bab8",
+        "claim_id": "claim:bf433596c06bcdd34fa4d802",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "电语模型面向隐患识别等任务。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:c3dc0ff160b6322d36ce680b",
+        "claim_id": "claim:6526ec217014d2f47fcc4080",
+        "subject": "issuer",
+        "role": "invest",
+        "stage": "investment",
+        "statement": "边缘感知设备项目规划年产二十万台套。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688207",
+    "question": "AI 终端和多模态项目到哪一步？",
+    "boundary": "在研项目不能等同于终端功能。",
+    "follow_up": "查多模态项目验收公告。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:5c9a4eec511d1054c8efdf87",
+        "claim_id": "claim:0b4e3ba648c1d9eecc6f10fe",
+        "subject": "group",
+        "role": "develop",
+        "stage": "research",
+        "statement": "多模态模型项目增加共同实施主体。"
+      },
+      {
+        "relation_id": "relation:issuer_element:7a1eb4c73b7dc82f06abf960",
+        "claim_id": "claim:39c4da0db5ae178c514a972e",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "推出带本地助手的墨刃 Z1。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688292",
+    "question": "数字员工和鉴伪系统都已商用吗？",
+    "boundary": "鉴伪项目投资额不是销售额。",
+    "follow_up": "查鉴伪系统交付进度。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:80133318f810c3c6e3298878",
+        "claim_id": "claim:db541b54cecba4ed250ef986",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "product",
+        "statement": "迭代金融和电信数字员工。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:1a0acf27093c5afff98652c6",
+        "claim_id": "claim:addbf43b9fde73f2493dc424",
+        "subject": "group",
+        "role": "invest",
+        "stage": "investment",
+        "statement": "深度合成鉴伪项目新增控股子公司参与。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688327",
+    "question": "客服平台和算力项目由谁做？",
+    "boundary": "安装调试不等于自产服务器。",
+    "follow_up": "核对智算项目履约节点。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:2109f551497c4b2e7ca67d91",
+        "claim_id": "claim:d7f21d423706fbb2ce85926d",
+        "subject": "joint",
+        "role": "provide",
+        "stage": "deployed",
+        "statement": "与合作方推出多模态客服平台。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:82373addce84c8224556eed4",
+        "claim_id": "claim:8f09bd4ea4e87fba16d4c288",
+        "subject": "subsidiary",
+        "role": "integrate",
+        "stage": "orders",
+        "statement": "全资子公司签约负责智算项目安装调试。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688432",
+    "question": "硅部件与单晶基地有什么区别？",
+    "boundary": "拟建厂房还不算投产。",
+    "follow_up": "查单晶基地设备进场情况。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:52d131cb4bc5169dac4a624a",
+        "claim_id": "claim:93dd518e4bd6f228a86170a5",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "product",
+        "statement": "生产刻蚀设备用硅材料及部件。"
+      },
+      {
+        "relation_id": "relation:issuer_element:df464236f8a474b454792632",
+        "claim_id": "claim:3bec68770083ef86d5f4cae6",
+        "subject": "issuer",
+        "role": "invest",
+        "stage": "plan",
+        "statement": "拟建设大尺寸半导体硅单晶基地。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688807",
+    "question": "光通信芯片认证能否套到激光雷达？",
+    "boundary": "不同应用需分别认证。",
+    "follow_up": "跟进雷达芯片客户测试进展。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:3044f2e0d8a4b4150b0f5506",
+        "claim_id": "claim:89cf6bf0c96088bdff8c77c1",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "research",
+        "statement": "激光雷达及光传感芯片在研。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:689d27eed8a0521e29c27065",
+        "claim_id": "claim:4f7c83ccc7b71f6f1e56ec74",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "光通信电芯片完成客户导入认证。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688818",
+    "question": "储能产品已经用于数据中心了吗？",
+    "boundary": "行动方案不是备电项目订单。",
+    "follow_up": "查看备电中标与交付。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:d7a74b9dd8b8e5a5ef26175d",
+        "claim_id": "claim:429934b2f7910f7fbd907a2d",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "通过定制和招投标销售储能系统。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:58e7ee84a3c264c7a6bc637e",
+        "claim_id": "claim:6a2ee21bbff47ad79512154c",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "plan",
+        "statement": "计划拓展数据中心和基站备电。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-000530",
+    "question": "液冷和 AI 控制系统都已落地吗？",
+    "boundary": "子公司的控制系统不是液冷订单。",
+    "follow_up": "查液冷实际交付。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:2d9c01916b76d79f1f9cfebb",
+        "claim_id": "claim:797f92d7bddb107200b6f236",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "research",
+        "statement": "有数据中心液冷技术储备。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:7ad144e6b6c755d9fd664a1e",
+        "claim_id": "claim:be8346288a27fc60adc5ea85",
+        "subject": "subsidiary",
+        "role": "develop",
+        "stage": "deployed",
+        "statement": "冰山嘉德研发的 AI 控制系统已有前期应用。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-000533",
+    "question": "数据中心买的是储能还是配电？",
+    "boundary": "配电供货数量不能算作储能柜数量。",
+    "follow_up": "核对储能柜应用去向。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:7947c5c3c481bb93888b2b54",
+        "claim_id": "claim:682c8b5453cef1e823b6e762",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "储能产品包括分布式储能柜。"
+      },
+      {
+        "relation_id": "relation:issuer_element:e7cd3461315ced7623af1726",
+        "claim_id": "claim:36f84f01223a258af19a90a3",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "deployed",
+        "statement": "已向数据中心供应配电设备。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-000559",
+    "question": "机器人丝杠是否进入量产？",
+    "boundary": "送样不等于定点或供货。",
+    "follow_up": "跟踪丝杠产线与订单披露。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:06360c09cdd833c88531339e",
+        "claim_id": "claim:7feead9cb27936fb4a1186d8",
+        "subject": "issuer",
+        "role": "use",
+        "stage": "deployed",
+        "statement": "将 AI 决策用于自身生产管理。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:2c50c30dabf25888389cf206",
+        "claim_id": "claim:b9f1d97d2cc163487f80fb9b",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "sample",
+        "statement": "开发行星滚柱丝杠等部件并送样。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-000753",
+    "question": "城市大脑一期是否正式验收？",
+    "boundary": "试运行不同于整体验收。",
+    "follow_up": "查项目验收和运维主体。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:579ab2a3baaa46c25400322f",
+        "claim_id": "claim:e6eb09f535e9dfde79a3b217",
+        "subject": "group",
+        "role": "integrate",
+        "stage": "deployed",
+        "statement": "城市大脑一期进入试运行。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:7d8fe77b8d4b19e2a1155d68",
+        "claim_id": "claim:b494a277917a7f883c69ff3c",
+        "subject": "subsidiary",
+        "role": "integrate",
+        "stage": "deployed",
+        "statement": "控股企业已建成视频融合等平台。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-000909",
+    "question": "公交终端与模型各自做什么？",
+    "boundary": "基于外部模型开发不是自研基座。",
+    "follow_up": "确认公交运营单位使用范围。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:5f216e342c28ef576e3f5355",
+        "claim_id": "claim:c6a9a0d070128b2cc395bc11",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "提供智能电子站牌等终端。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:92a644de0121adfc86db6b03",
+        "claim_id": "claim:ecdc979b7b15d5cef3f30caf",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "product",
+        "statement": "基于 QWEN3 推出 AI 问公交。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-000999",
+    "question": "健康助手与 AI 制药是同一业务吗？",
+    "boundary": "助手发布不能证明新药研发结果。",
+    "follow_up": "跟进算法参与的具体制药环节。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:62fe449a8522620290dbfc72",
+        "claim_id": "claim:1dfe458b414bc88d582e1973",
+        "subject": "joint",
+        "role": "provide",
+        "stage": "product",
+        "statement": "与腾讯健康推出健康服务助手。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:c75b4ecdc229ee4cea0b88f5",
+        "claim_id": "claim:ac6ba921848d65d98e4db917",
+        "subject": "issuer",
+        "role": "use",
+        "stage": "research",
+        "statement": "探索智能算法在制药环节的应用。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-002152",
+    "question": "平台研发与中试建设是什么关系？",
+    "boundary": "中标不是验收，不能推定自研平台被选用。",
+    "follow_up": "查软硬件项目交付清单。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:27d6eb5493b60e641ecf8ed2",
+        "claim_id": "claim:c98589a8f485344c50def790",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "product",
+        "statement": "望道模型服务平台完成首版研发。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:a0c594c62541318e0d0ba81e",
+        "claim_id": "claim:9dfe72f5a39579a5cd541d71",
+        "subject": "issuer",
+        "role": "integrate",
+        "stage": "orders",
+        "statement": "收到中试基地软硬件建设中标通知。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-002324",
+    "question": "钠电订单都来自数据中心吗？",
+    "boundary": "不能把启停电源订单归入机房。",
+    "follow_up": "查数据中心客户验证结果。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:41f5b072c2c4d344d0c7a5b2",
+        "claim_id": "claim:662cd379b749be311b1386fe",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "orders",
+        "statement": "储能和启停电源有批量订单，备电客户仍在验证。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:7499bacca799127716a5a854",
+        "claim_id": "claim:95d9d214406cf3f14bfe344a",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "product",
+        "statement": "电池业务覆盖多种化学体系。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-003007",
+    "question": "谁负责算力集群实施？",
+    "boundary": "项目合同不证明自有全部设备。",
+    "follow_up": "查看合同验收与运营期限。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:1999d7687f44a063c1dca137",
+        "claim_id": "claim:4083a81cee7c36cc5531c3e7",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "提供智算中心建设和集群运营服务。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:f66d32e1542aadfd7021d422",
+        "claim_id": "claim:5c3b7d1dc3c4ae964e31a3bb",
+        "subject": "group",
+        "role": "integrate",
+        "stage": "orders",
+        "statement": "已签一体化合同，由全资子公司推进。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300031",
+    "question": "游戏和机器人业务各怎么用 AI？",
+    "boundary": "二次开发不代表自产四足本体。",
+    "follow_up": "追踪海外订单交付。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:7d01d418e01f31b05b502873",
+        "claim_id": "claim:4b85ab7b1c8b08f3db4b1c3b",
+        "subject": "issuer",
+        "role": "use",
+        "stage": "deployed",
+        "statement": "将 AI 用于游戏翻译及配音等工作。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:854d2359f2bdfaa1bf4aff8b",
+        "claim_id": "claim:d127f99e322bdfc2862496d5",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "deployed",
+        "statement": "清扫和巡检机器人系统已在工业场景应用。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300037",
+    "question": "电池材料扩产能算半导体收入吗？",
+    "boundary": "化学品业务需按用途拆分。",
+    "follow_up": "查天津电子化学品产能利用率。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:06d9f7a26bc9e6f64134bbd9",
+        "claim_id": "claim:d713ca251b89b2b667560d6a",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "product",
+        "statement": "生产电解液、添加剂和新型锂盐。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:9dc2e21cb35a88ce9a2f97e0",
+        "claim_id": "claim:ac19cde68df10740a65f5dab",
+        "subject": "issuer",
+        "role": "invest",
+        "stage": "investment",
+        "statement": "天津项目二期核心产线建成。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300088",
+    "question": "玻璃基板和算力服务进度一致吗？",
+    "boundary": "子公司租赁合同不验证基板技术。",
+    "follow_up": "跟踪 TGV 基板样品验证。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:2ed894620f381403c5d34578",
+        "claim_id": "claim:32a56064ceb590f300851fbb",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "research",
+        "statement": "研发微孔互连玻璃基板。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:f6830d9b8c7fe03df615d32f",
+        "claim_id": "claim:60bc23350377edf7e0ff3b8b",
+        "subject": "subsidiary",
+        "role": "provide",
+        "stage": "product",
+        "statement": "长信智算提供算力系统和租赁运维。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300113",
+    "question": "营销应用和智能体引擎怎么区分？",
+    "boundary": "研发能力不等于垂直应用收入。",
+    "follow_up": "跟进医疗智能体客户部署。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:039b8a62c8bd922db8e05b4b",
+        "claim_id": "claim:2a72a82ed4be31275bb17f2f",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "为游戏厂商提供智能营销服务。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:0e118fb69ea3a24383a154c9",
+        "claim_id": "claim:77277e3b46386d2edcae1d77",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "product",
+        "statement": "自研智能体引擎支持多模型融合。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300331",
+    "question": "导光板和光刻设备由谁提供？",
+    "boundary": "节能用途不证明光刻机客户名单。",
+    "follow_up": "跟进直写设备封装应用。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:d045e15034db3c3980af6949",
+        "claim_id": "claim:58d0031bb3f4be7804f0f922",
+        "subject": "subsidiary",
+        "role": "provide",
+        "stage": "product",
+        "statement": "子公司超薄导光板可降低显示功耗。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:23a96e4a4b81447a823da572",
+        "claim_id": "claim:a6405190f59488de2ed9b893",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "product",
+        "statement": "研发生产激光直写与纳米压印设备。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300398",
+    "question": "HBM 材料验证到了哪一步？",
+    "boundary": "初步验证不等于量产供货。",
+    "follow_up": "查客户导入与正式出货。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:86ec9918548939378ee9dc5b",
+        "claim_id": "claim:15e11de561172f44d0da9ff3",
+        "subject": "issuer",
+        "role": "invest",
+        "stage": "investment",
+        "statement": "半导体专用材料项目奠基。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:9a5d2dbdc9604c5cb9b4e127",
+        "claim_id": "claim:e2123657fb160e3423310f65",
+        "subject": "issuer",
+        "role": "develop",
+        "stage": "research",
+        "statement": "部分先进封装产品完成初步验证。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300432",
+    "question": "材料业务是否已延伸到关节量产？",
+    "boundary": "合作开发计划不是关节出货。",
+    "follow_up": "跟踪关节产品试制。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:7ba4b92951324899998d52a2",
+        "claim_id": "claim:8ce4152a1b1f6c024dc0b3b0",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "product",
+        "statement": "生产销售磷酸铁锂正极材料。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:61b0f24acedd143f7e64effd",
+        "claim_id": "claim:c70a9d64e67e21d9180d2e4e",
+        "subject": "joint",
+        "role": "develop",
+        "stage": "plan",
+        "statement": "计划合作开发人形机器人及关键部件。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300609",
+    "question": "城市应用和算力运营主体有何不同？",
+    "boundary": "受托运营不表示自有全部服务器。",
+    "follow_up": "查子公司订单履约和设备权属。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:0783761000c026c36f9e74e8",
+        "claim_id": "claim:f3ef1a37804e9ab25807eaad",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "为城市运行提供数字化方案。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:ae19e56299fccfc23bc8b1e3",
+        "claim_id": "claim:4bd733add38456d844795c40",
+        "subject": "subsidiary",
+        "role": "operate",
+        "stage": "orders",
+        "statement": "四川汇算智算中标并履行部分合同。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300628",
+    "question": "会议助手如何落到硬件？",
+    "boundary": "终端采用算法不代表自研底层模型。",
+    "follow_up": "查看不同机型支持的功能。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:0509b725727d78ab3d990f96",
+        "claim_id": "claim:00f4e41eb52367c984ef3ee7",
+        "subject": "issuer",
+        "role": "use",
+        "stage": "deployed",
+        "statement": "机器学习用于降噪、翻译和会议纪要。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:8813b6d5e2f8934830acb81b",
+        "claim_id": "claim:472bc33c880b47234fd9b408",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "product",
+        "statement": "推出带智能功能的会议平板和摄像头。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-301128",
+    "question": "精密件量产能否证明服务器液冷收入？",
+    "boundary": "拟投资额不是液冷业务收入。",
+    "follow_up": "核实液冷项目开工与订单。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_segment_fallback:ab56e5e4717b181a764eef70",
+        "claim_id": "claim:d4071152d747c704bcd4b5e4",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "volume",
+        "statement": "向半导体设备厂商批量供应结构件。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:f5e23a3c579c147d850c5081",
+        "claim_id": "claim:c129e9942b9b30a7620e351b",
+        "subject": "issuer",
+        "role": "invest",
+        "stage": "plan",
+        "statement": "拟建设包含 AI 服务器液冷业务的研发制造总部。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-301526",
+    "question": "高速电子布项目是否全线投产？",
+    "boundary": "玻璃纤维和电子布产能单位不同。",
+    "follow_up": "分别跟进纱和布的投产时间。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:668b55c1e70f4fe0e0725811",
+        "claim_id": "claim:6032ea872efda0b0fe989d11",
+        "subject": "issuer",
+        "role": "invest",
+        "stage": "plan",
+        "statement": "高频高速电子纤维布项目分步建设。"
+      },
+      {
+        "relation_id": "relation:issuer_element:668b55c1e70f4fe0e0725811",
+        "claim_id": "claim:4fb4c59e3b5c58dacfc9290e",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "volume",
+        "statement": "电子级玻璃纤维生产线投产。"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-301611",
+    "question": "陶瓷部件通过验证还是已经供货？",
+    "boundary": "部分型号验证不能代表所有型号。",
+    "follow_up": "跟踪静电卡盘验证覆盖范围。",
+    "findings": [
+      {
+        "relation_id": "relation:issuer_element:1f57d0c11d1c1bb596ed87e9",
+        "claim_id": "claim:a15d99c68e61c84a869783ba",
+        "subject": "issuer",
+        "role": "provide",
+        "stage": "volume",
+        "statement": "批量供应陶瓷加热器和静电卡盘。"
+      },
+      {
+        "relation_id": "relation:issuer_segment_fallback:debad9f8724dff9d42e682cf",
+        "claim_id": "claim:6fb1f14a13a1864c5ebb87ec",
+        "subject": "issuer",
+        "role": "manufacture",
+        "stage": "volume",
+        "statement": "薄膜沉积用陶瓷加热器已量产。"
+      }
+    ]
   }
 ]

@@ -12,6 +12,7 @@ import {
 import { assertReadmeSnapshotSummary } from "./lib/readme-snapshot-summary.mjs";
 import { assertNoFutureReleaseDates } from "./lib/release-dates.mjs";
 import { nextWeeklyCheckAt } from "./lib/weekly-schedule.mjs";
+import { validateCommercial } from "./lib/commercial-quality.mjs";
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const snapshotPath = resolve(
@@ -122,6 +123,9 @@ const listingReconciliation = validateAshareReconciliations(
 invariant(graph.meta.refresh.a_share_listing_reconciled_through === listingReconciliation.reconciled_through, "The stored A-share reconciliation date does not match the approved manifests.");
 invariant(JSON.stringify(graph.meta.refresh.a_share_listing_reconciliation) === JSON.stringify(listingReconciliation), "The stored A-share reconciliation summary does not match the approved manifests.");
 const approvedBatches = await readApprovedCandidateBatches(projectRoot);
+validateCommercial(graph);
+const approvedCommercial = approvedBatches.flatMap(batch => batch.commercial || []);
+invariant(approvedCommercial.length === (graph.commercial || []).length, "Unapproved commercial records.");
 const archivedRelationIds = new Set(approvedBatches.flatMap((batch) => [
   ...(batch.withdrawn_relations || []).map((item) => item.relation.id),
   ...(batch.relations || []).map((item) => item.replaces_relation_id).filter(Boolean),

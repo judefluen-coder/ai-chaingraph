@@ -108,7 +108,7 @@ export function TopBar({
                   <strong>{item.primary}</strong>
                   <small>{item.secondary}</small>
                 </span>
-                <em>{item.kind === "issuer" ? getMarketTag(item.secondary) : item.entity.entity_type}</em>
+                <em>{item.kind === "sku" ? "SKU" : item.kind === "issuer" ? getMarketTag(item.secondary) : item.entity.entity_type}</em>
               </button>
             ))}
           </div>

@@ -4,6 +4,8 @@ import { structureQuality } from "./structure-quality.mjs";
 import { INVESTMENT_CONTEXT, SPECIFIC_RELATION_TYPES } from "./relationship-quality.mjs";
 import { nextWeeklyCheckAt } from "./weekly-schedule.mjs";
 import { resolveProfiles } from "../../agent/profiles.mjs";
+import { commercialIndex } from "../../src/lib/commercial.js";
+import { validateCommercial } from "./commercial-quality.mjs";
 
 const focus = [
   ["HBM", "component:hbm"], ["GPU", "product:ai_accelerators"],
@@ -22,6 +24,7 @@ export function rotate(items, period, count) {
 }
 
 export function researchQuality(graph, now, profiles = []) {
+  validateCommercial(graph);
   const index = createGraphViewIndex(graph);
   const { sharedOnly, ...structure } = structureQuality(graph, index);
   const { available, stale } = resolveProfiles(graph, profiles);
@@ -93,14 +96,35 @@ export function researchQuality(graph, now, profiles = []) {
     }
     return { ...segment, terms, search_leads_only: rotate(leads.values(), week, 3) };
   });
+  const { records, products } = commercialIndex(graph);
+  const links = records.filter(r => r.type !== "product");
+  const trades = links.filter(r => ["supply", "contract"].includes(r.type));
+  const single = links.filter(r => r.confirmation === "single");
+  const checkRecord = r => ({ id: r.id, name: r.name, type: r.type, reviewed_on: r.reviewed_on,
+    through: r.through, locator: r.locator, sources: r.evidence.map(s => s.url) });
+  const nextMonth = new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth() + 1, 1)).toISOString().slice(0, 7);
+  const leads = graph.claims.filter(c => /供应商|采购协议|主要客户|supply agreement|major customer/i.test(c.excerpt + " " + c.excerpt_en)
+    && index.sourcesById.get(c.source_document_id)?.url);
   return {
     data_changed_at: graph.meta.updated_at, checked_at: graph.meta.refresh.last_checked_at,
+    commercial: {
+      products: products.length, disclosed_links: links.length, archived_links: links.filter(r => r.archived).length,
+      supply_or_contract: trades.length, pairs: new Set(links.map(r => [r.from_id, r.to_id].sort().join("|"))).size,
+      single: single.length, both: links.length - single.length,
+      with_evidence: links.filter(r => r.evidence.length && r.locator).length,
+    },
     source_cutoff: graph.meta.refresh.source_cutoff_date,
     issuers: index.issuers.length, single_mapping: singleMapping, single_document: singleSource,
     issuers_with_nonpending_specific: nonPending, pending_relations: pending.length,
     missing_evidence: missing, topics, structure,
     profile_count: available.size, multi_document_leads: candidates.length,
     weekly: {
+      review_products: rotate(products, week, 5).map(checkRecord),
+      seek_counterparty: rotate(single.filter(r => !r.archived), week, 8).map(checkRecord),
+      check_expiry: records.filter(r => !r.archived && r.through && r.through <= nextMonth).map(checkRecord),
+      commercial_leads_only: rotate(leads, week, 8).map(c => ({
+        id: c.id, url: index.sourcesById.get(c.source_document_id).url, excerpt: c.excerpt || c.excerpt_en,
+      })),
       review_backbone: rotate(sharedOnly, week, 8).map(r => ({
         id: r.id, from: index.entitiesById.get(r.from_id)?.name, to: index.entitiesById.get(r.to_id)?.name,
         sources: r.claim_ids.map(id => index.sourcesById.get(index.claimsById.get(id)?.source_document_id)?.url),

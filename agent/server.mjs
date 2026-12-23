@@ -15,7 +15,14 @@ const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
   const parsed = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
 }, "Use a real YYYY-MM-DD date");
+const commercialPage = { ...paging, snapshot_id, limit: z.number().int().min(1).max(10).default(5) };
 const definitions = {
+  search_products: ["Find disclosed product models, optionally by issuer. A product is not a customer relationship.", {
+    ...commercialPage, query: z.string().trim().min(1).max(120).optional(), issuer_id: id.optional(),
+  }],
+  get_commercial_links: ["Read dated disclosures, not live transactions. Product filters require explicit links. Two hops never imply a direct deal.", {
+    ...commercialPage, issuer_id: id, scope: z.enum(["direct", "two_hop", "history"]).default("direct"), product_id: id.optional(),
+  }],
   get_dataset_status: ["Start here: read snapshot ID, freshness and coverage warnings. Pin snapshot_id on subsequent calls.", {}],
   search_entities: ["Resolve company names, codes or industry terms to candidate IDs. Never assume the first candidate is correct.", { query: z.string().trim().min(1).max(120), kind: z.enum(["all", "issuer", "industry"]).default("all"), market, ...paging }],
   list_industry_companies: ["List mapped issuers for a typed industry element, chain or domain. Not keyword matches. Check interpretation status and page until next_offset is null.", {

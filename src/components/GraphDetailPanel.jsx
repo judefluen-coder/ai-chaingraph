@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { HistoryDetails } from "./HistoryDetails.jsx";
 import { historyCopy } from "../lib/releaseHistory.js";
 import { isSemanticReviewPending } from "../lib/semanticReview.js";
+import { CommercialSection } from "./CommercialSection.jsx";
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -42,6 +43,9 @@ export function GraphDetailPanel({
   companyHistory,
   profile,
   historyLoading,
+  graph,
+  commercialId,
+  market,
   historyUnavailable,
   onRetryHistory,
   locale,
@@ -81,7 +85,7 @@ export function GraphDetailPanel({
   }, [detail?.entity?.id, interactive, relationDetail?.relation.id]);
 
   useEffect(() => {
-    if (!relationDetail) return;
+    if (!relationDetail && !commercialId) return;
     const panel = panelRef.current;
     const heading = evidenceRef.current;
     if (!panel || !heading) return;
@@ -92,7 +96,7 @@ export function GraphDetailPanel({
     const top = panel.scrollTop + headingBounds.top - panelBounds.top - headerHeight - 12;
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     panel.scrollTo({ top, behavior });
-  }, [relationDetail?.relation.id]);
+  }, [relationDetail?.relation.id, commercialId]);
 
   if (!detail) return null;
   const { entity } = detail;
@@ -139,6 +143,8 @@ export function GraphDetailPanel({
       {detail.kind !== "issuer" && detail.context && <ContextSection detail={detail} locale={locale} copy={copy} onSelect={onSelectEntity} />}
       {relationDetail && <RelationEvidence key={relationDetail.relation.id} headingRef={evidenceRef} detail={relationDetail} locale={locale} copy={copy} events={relationHistory} loading={historyLoading} unavailable={historyUnavailable} onRetry={onRetryHistory} onSelectRelation={onSelectRelation} />}
 
+      {graph?.commercial && <CommercialSection key={entity.id + ":" + commercialId} graph={graph}
+        entity={entity} market={market} selectedId={commercialId} headingRef={evidenceRef} locale={locale} onSelect={onSelectEntity} />}
       {detail.kind === "issuer" ? (
         <IssuerPositions
           detail={detail}

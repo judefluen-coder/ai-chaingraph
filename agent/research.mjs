@@ -7,6 +7,7 @@ import { buildCompanyComparison, comparisonSearch } from "../src/lib/companyComp
 import { isSemanticReviewPending } from "../src/lib/semanticReview.js";
 import { getRefreshStatus } from "../src/lib/refreshStatus.js";
 import { resolveProfiles } from "./profiles.mjs";
+import { commercialView, findProducts } from "../src/lib/commercial.js";
 import pkg from "../package.json" with { type: "json" };
 
 const SITE = "https://judefluen-coder.github.io/ai-chaingraph/";
@@ -177,7 +178,40 @@ export function createResearch(dataset, { now = Date.now } = {}) {
       coverage: "Only recorded approved batches; absence of events is not proof of no business changes." };
   }
 
+  function disclosure(row, locale) {
+    const doc = s => ({ id: s.id, publisher: s.issuer_id, title: localize(s, "title", locale),
+      date: s.publish_date, url: publicUrl(s.url) });
+    return { id: row.id, type: row.type, stage: row.stage, name: localize(row, "name", locale),
+      from: entity(row.from_id, locale), to: entity(row.to_id, locale), product_id: row.product_id,
+      signed_on: row.signed_on, through: row.through, disclosed: row.disclosed, reviewed_on: row.reviewed_on,
+      archived: row.archived, supersedes: row.supersedes, reason: row.reason, locator: row.locator,
+      confirmation: row.confirmation, evidence: row.evidence.map(doc),
+      identity_only: row.identity_source && doc(row.identity_source),
+      website_url: website({ entity: row.from_id, relation: row.id }) };
+  }
+
   const actions = {
+    search_products: ({ query = "", issuer_id, locale, offset, limit = 5 }) => {
+      if (issuer_id) requireIssuer(issuer_id);
+      const products = findProducts(graph, query).filter(r => !issuer_id || issuer_id === r.from_id);
+      const result = page(products, offset, limit);
+      return { ...result, items: result.items.map(r => disclosure(r, locale)) };
+    },
+    get_commercial_links: ({ issuer_id, product_id, scope = "direct", locale, offset, limit = 5 }) => {
+      requireIssuer(issuer_id);
+      const { direct, paths, byId } = commercialView(graph, issuer_id);
+      if (product_id && (scope === "two_hop" || byId.get(product_id)?.type !== "product")) {
+        throw new ResearchError("INVALID_PRODUCT", "Use a recorded product ID with direct or history scope.");
+      }
+      const two = scope === "two_hop";
+      const rows = two ? paths : direct.filter(r => (scope === "history" ? r.archived : !r.archived && r.type !== "product")
+        && (!product_id || r.product_id === product_id || r.id === product_id));
+      const result = page(rows, offset, limit);
+      return { ...result, scope, items: result.items.map(r => two ? {
+        direction: r.direction, via: r.via, end: r.end, first: disclosure(r.first, locale), second: disclosure(r.second, locale),
+      } : disclosure(r, locale)),
+      meaning: "Dated disclosures only. Both publishers may share a joint release. Listings, partnerships, validation and adoption are not orders. Two hops do not establish a direct transaction or a shared product." };
+    },
     get_dataset_status: () => ({ counts: graph.meta.counts, available_briefs: available.size, withheld_briefs: stale.length,
       read_only: true, transport: "stdio", update_policy: "restart_after_local_snapshot_update" }),
     list_industry_companies: members,

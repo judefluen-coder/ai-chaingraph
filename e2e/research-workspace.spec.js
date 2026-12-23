@@ -3,6 +3,32 @@ import { expect, test } from "@playwright/test";
 const MAX_BROWSER_READY_AFTER_SNAPSHOT_MS = 2_500;
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test(`commercial product and two separate disclosures at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => {
+      localStorage.setItem("ai-chaingraph-disclaimer", "ack");
+      localStorage.setItem("ai-chaingraph-locale", "zh");
+    });
+    await page.goto("./");
+    await page.getByRole("combobox", { name: "搜索图谱" }).fill("G1");
+    const match = page.getByRole("option").first();
+    await expect(match).toContainText("宇树 G1");
+    await match.click();
+    const section = page.locator(".txCommercial");
+    await expect(section.getByRole("link")).toHaveAttribute("href", /002178_20260602_SU4G.pdf$/);
+    await expect(page).toHaveURL(/relation=sku%3Ag1/);
+    await page.reload();
+    await expect(section.locator(".txCommercialEvidence:visible")).toContainText("PDF 27");
+    await expect(section.locator(".txCommercialEvidence:visible")).not.toContainText("京东");
+    await page.goto("./?entity=issuer%3Asec-cik-0001795589");
+    await section.getByText(/^产品与商业关系/).click();
+    await section.getByText(/^两级路径/).click();
+    await section.locator("summary:visible").filter({ hasText: /宇树科技.*京东/ }).first().click();
+    await expect(section.locator(".txCommercialEvidence:visible")).toHaveCount(2);
+    await expect(section.getByRole("link")).toHaveCount(3);
+    expect(await section.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  });
+
   test(`subnode navigation and evidence at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
