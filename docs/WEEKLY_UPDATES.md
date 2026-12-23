@@ -31,6 +31,14 @@ The local Monday heartbeat is configured separately from GitHub Actions. Actions
 
 `npm run test:research` rebuilds recorded history and checks 20 repeatable questions. `npm run build:sites` includes these checks, the research audit, browser tests and packaging. Product version in `release-revision.json` follows package.json; data version, contract version, source cutoff and change time are independent. A successful local build does not establish deployment parity.
 
+## Commercial disclosures (v1.8.0)
+
+`npm run audit:research` validates all commercial records and writes coverage, product rotation, single-sided follow-ups, upcoming expiries and candidate excerpts to `output/research-quality.json`. Leads never create links. Read the named parties and transaction stage in the original document. Separate a subsidiary identity check from transaction evidence.
+
+- Append to an approved batch's `commercial` array, following [the first batch](../data/weekly-candidates/2026-12-23-commercial.batch.json). Match `batch_id` and UTC `reviewed_on`. Add SKU records first (issuer to element), then company records (issuer to issuer). Supply and contract arrows run from provider to recipient. Non-trade arrows do not establish payment or delivery.
+- Require HTTPS source IDs published by an endpoint, a section or page locator and an explicit stage. Only set `product_id` if the disclosure identifies it. Distinct publishers may mirror one release. Unknown dates stay unset. `signed_on` is the signing date; `through` is the last disclosed month, inclusive, not a renewal assumption.
+- Append a new ID with `supersedes` and `reason` to revise, end or withdraw an entry. Do not rewrite the original. Replaced, ended, withdrawn and past-period records appear under history, excluded from active two-hop exploration. Compare dates against the snapshot, not the browser clock. Run `npm run validate:snapshot` after import.
+
 ## Industry structure (v1.7.0)
 
 The same audit includes `structure` and `weekly.review_backbone`. Every segment keeps one original anchor. A `sub_element` is a sibling in the stored membership list, displayed below that anchor. Membership is not a transmission edge. Broad positions and automated promotions resolve only to the original anchor.

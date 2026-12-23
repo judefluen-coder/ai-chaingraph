@@ -73,7 +73,7 @@ test("real stdio handshake and research workflow", { timeout: 30000 }, async () 
   try {
     await client.connect(new StdioClientTransport({ command: process.execPath, args: [resolve("agent/server.mjs")] }));
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 10);
+    assert.equal(tools.length, 12);
     assert.ok(tools.every(tool => tool.annotations.readOnlyHint && !tool.annotations.destructiveHint));
     async function call(name, args = {}) {
       const response = await client.callTool({ name, arguments: args });
@@ -83,6 +83,18 @@ test("real stdio handshake and research workflow", { timeout: 30000 }, async () 
     const status = await call("get_dataset_status");
     assert.equal(status.result.read_only, true);
     const pin = { snapshot_id: status.dataset.snapshot_id };
+    const sku = (await call("search_products", { ...pin, query: "G1" })).result.items[0];
+    assert.equal(sku.id, "sku:g1");
+    assert.match(sku.website_url, /relation=sku%3Ag1/);
+    const params = { ...pin, issuer_id: sku.from.id };
+    assert.equal((await call("get_commercial_links", { ...params, product_id: sku.id })).result.total, 0);
+    const deals = (await call("get_commercial_links", { ...params, limit: 1 })).result;
+    assert.equal(deals.next_offset, 1);
+    assert.ok(deals.items[0].evidence[0].url.startsWith("https://"));
+    const twoHop = (await call("get_commercial_links", { ...pin, issuer_id: "issuer:sec-cik-0001795589", scope: "two_hop" })).result.items[0];
+    assert.equal(twoHop.via, sku.from.id);
+    assert.equal(twoHop.first.confirmation, "single");
+    assert.ok(twoHop.first.identity_only);
     assert.equal(client.getServerVersion().version, status.dataset.product_version);
     const industry = await call("search_entities", { ...pin, query: "HBM", kind: "industry" });
     const industry_id = industry.result.items[0].id;
@@ -139,6 +151,8 @@ test("real stdio handshake and research workflow", { timeout: 30000 }, async () 
       ["summarize_watchlist_changes", { ...pin, issuer_ids: [issuer, issuer], since: "2026-12-22" }],
       ["summarize_watchlist_changes", { ...pin, issuer_ids: [issuer, "unknown"], since: "2026-12-22" }],
       ["search_entities", { query: "" }],
+      ["search_products", { query: "G1" }],
+      ["get_commercial_links", { ...params, product_id: sku.id, scope: "two_hop" }],
       ["search_entities", { query: "test", limit: 100000 }],
       ["search_entities", { query: "test", unexpected: true }],
       ["get_company_profile", { issuer_id: "missing" }],

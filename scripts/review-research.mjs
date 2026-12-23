@@ -11,6 +11,8 @@ await mkdir(output, { recursive: true });
 await writeFile(resolve(output, "research-quality.json"), JSON.stringify(report, null, 2) + "\n");
 const { weekly, monthly, topics, structure, ...metrics } = report;
 console.log(metrics);
+console.log("Products / counterparty / expiry / trade leads to review:",
+  weekly.review_products.length, weekly.seek_counterparty.length, weekly.check_expiry.length, weekly.commercial_leads_only.length);
 console.log("Industry elements / subnodes / dependencies / distinct claims / documents / shared evidence only:",
   structure.elements, structure.subnodes, structure.dependencies, structure.distinct_claims, structure.distinct_documents, structure.shared_only);
 if (structure.errors.length) throw new Error(structure.errors.join("\n"));

@@ -179,7 +179,9 @@ function App() {
 
   const index = useMemo(() => graph ? createGraphViewIndex(graph) : null, [graph]);
   const navigation = useMemo(() => graph ? getIndustryNavigation(graph) : [], [graph]);
-  const searchResults = useMemo(() => graph ? searchTransmissionGraph(graph, query, { locale, market: marketFilter, limit: 10 }) : [], [graph, query, locale, marketFilter]);
+  const searchResults = useMemo(() => graph ? searchTransmissionGraph(graph, query, {
+    locale, market: marketFilter, limit: 10, products: !pathStartId || !!pathTargetId,
+  }) : [], [graph, query, locale, marketFilter, pathStartId, pathTargetId]);
   const activeEntity = activeId ? index?.entitiesById.get(activeId) : null;
   const selectedChain = selectedChainId ? index?.entitiesById.get(selectedChainId) : null;
   const chainElements = selectedChainId ? index?.elementsByChain.get(selectedChainId) || [] : [];
@@ -314,6 +316,12 @@ function App() {
   }
 
   function selectSearchResult(item) {
+    if (item.kind === "sku") {
+      selectEntity(item.entity.id);
+      setActiveRelationId(item.id);
+      setQuery("");
+      return;
+    }
     if (pathStartId && !pathTargetId && item.id !== pathStartId) {
       setPathTargetId(item.id);
       setActiveRelationId(null);
@@ -509,6 +517,9 @@ function App() {
         />
         {detail ? (
           <GraphDetailPanel
+            graph={graph}
+            commercialId={activeRelationId}
+            market={marketFilter}
             detail={detail}
             relationDetail={relationDetail}
             relationHistory={relationEvents(historyState.data, activeRelationId)}

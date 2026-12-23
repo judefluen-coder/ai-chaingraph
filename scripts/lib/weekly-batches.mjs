@@ -2,6 +2,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { SPECIFIC_RELATION_TYPES } from "./relationship-quality.mjs";
 import { dependencyRelationTypes } from "../../src/lib/transmissionGraph.js";
+import { validateCommercial } from "./commercial-quality.mjs";
 
 const NEW_ENTITY_TYPES = new Set(["issuer", "security"]);
 
@@ -57,6 +58,7 @@ export async function readApprovedCandidateBatches(projectRoot) {
 export function assertCandidateBatchApplied(graph, batch, archivedRelationIds = new Set()) {
   const filename = batch.filename || batch.batch_id;
   const collections = [
+    [graph.commercial || [], batch.commercial || [], "commercial record"],
     [graph.entities, [...batch.entities || [], ...batch.industry_elements || []], "entity"],
     [graph.source_documents, batch.source_documents || [], "source"],
     [graph.claims, batch.claims || [], "claim"],
@@ -289,5 +291,16 @@ export function applyCandidateBatch(graph, batch) {
       return false;
     });
   }
-  return { entitiesAdded, issuersAdded, securitiesAdded, sourcesAdded, claimsAdded, relationsAdded, relationsWithdrawn, ...(enriched && { enriched }) };
+  let commercial = 0;
+  if (batch.commercial?.length) {
+    const records = [...graph.commercial || []];
+    for (const row of batch.commercial) {
+      invariant(row.batch_id === batch.batch_id && row.reviewed_on === batch.reviewed_at.slice(0, 10), "Commercial review date or batch mismatch.");
+      commercial += Number(addOrConfirm(records, row, "commercial record"));
+    }
+    validateCommercial({ ...graph, commercial: records });
+    graph.commercial = records;
+  }
+  return { entitiesAdded, issuersAdded, securitiesAdded, sourcesAdded, claimsAdded, relationsAdded, relationsWithdrawn,
+    ...(enriched && { enriched }), ...(commercial && { commercial }) };
 }

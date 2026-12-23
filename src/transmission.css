@@ -1310,6 +1310,23 @@ button:disabled {
   font-weight: 690;
 }
 
+.txCommercial {
+  color: var(--tx-body);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.txCommercial summary { cursor: pointer; font-weight: 620; color: var(--tx-ink); }
+.txCommercial summary:hover { color: var(--tx-primary); }
+.txCommercial details { border-top: 1px solid var(--tx-line-soft); padding: 8px 0; }
+.txCommercial details details { margin: 6px 0 0 8px; padding-bottom: 0; }
+.txCommercial small, .txCommercial p { display: block; color: var(--tx-muted); font-size: 11px; font-weight: 400; }
+.txCommercialEvidence { margin: 8px 0; padding-left: 10px; border-left: 2px solid var(--tx-line); }
+.txCommercialEvidence a { display: block; margin: 6px 0; }
+.txCommercialEvidence button { cursor: pointer; padding: 0; border: 0; background: none; font: inherit; }
+.txCommercialEvidence :is(button, a) { color: var(--tx-primary); text-align: left; overflow-wrap: anywhere; }
+.txCommercialEvidence :is(button, a):hover { text-decoration: underline; }
+
 .txCompanyBrief {
   color: var(--tx-body);
   font-size: 13px;

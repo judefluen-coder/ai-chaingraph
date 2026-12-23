@@ -8,7 +8,7 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 [GitHub Pages](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites mirror](https://ai-chaingraph.judefluen.chatgpt.site/) · [简体中文](README.md)
 
-[![Product](https://img.shields.io/badge/product-v1.7.0-1659a5)](package.json)
+[![Product](https://img.shields.io/badge/product-v1.8.0-1659a5)](package.json)
 [![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
@@ -17,7 +17,15 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 </div>
 
-## v1.7.0: Explore individual components
+## v1.8.0: What was disclosed, and about which product?
+
+Search for [G1](https://judefluen-coder.github.io/ai-chaingraph/?entity=issuer%3Acn-sh-688836&relation=sku%3Ag1). Unitree's customer disclosure names JD but does not identify a model. The company link is therefore not a G1 sale. Open [Kingsoft Cloud](https://judefluen-coder.github.io/ai-chaingraph/?entity=issuer%3Asec-cik-0001795589) and expand **Products & business links → Two-hop paths** to check each disclosure separately.
+
+The [first batch](data/weekly-candidates/2026-12-23-commercial.batch.json) adds **142 product records** (models, series, platforms and services) and **149 business disclosures** across 90 issuers and 120 pairs. These include 40 supply, service or agreement records (one historical), 19 supplier listings and 90 adoption, validation or collaboration records. They are not 149 orders.
+
+All 149 have source references and locators. 147 are single-sided and two have both publishers, potentially via joint releases. Unknown duration does not imply continued performance. The snapshot stores these in `commercial`, separate from 157 industry nodes and 262 dependencies. [Weekly review rules](docs/WEEKLY_UPDATES.md)
+
+### Explore individual components (v1.7.0)
 
 Search **Dexterous hands** to see which companies disclosed work on the hands themselves. Follow the upstream links to coreless motors and six-axis force sensors, or open a company position to check whether the disclosure describes development or samples.
 
@@ -35,13 +43,13 @@ Open Unitree's company details and expand **Research brief** below its positions
 
 ### Research with citations
 
-Ten read-only MCP tools now include **industry membership** by market and review status, **company briefs** with evidence and limits, and **watchlist changes** for up to 20 issuers by review date. This is recorded graph history, not a news feed.
+Twelve read-only MCP tools include product search, direct and two-hop commercial disclosures, **industry membership** by market and review status, **company briefs** with evidence and limits, and **watchlist changes** for up to 20 issuers by review date. This is recorded graph history, not a news feed.
 
 Run `npm ci`, `npm run agent:prepare`, then `npm run agent:demo -- --industry HBM` or `npm run agent:demo -- NVDA`. Generate local settings with `npm run --silent agent:config -- codex` (POSIX shell) or `npm run --silent agent:config -- workbuddy` (JSON). Neither command edits host settings. See the [connection guide](docs/AGENT_GUIDE.md) and [research Skill](skills/ai-chaingraph-research/SKILL.md). Restart MCP after syncing the snapshot; desktop-host acceptance is not yet verified.
 
 ### What has a company actually demonstrated?
 
-The **30 research profiles** shared by the website and Agent distinguish actors, products and milestones, with at least two cited documents per issuer, limits and follow-up questions. Try `npm run research:profiles -- CXMT` or [browse the profiles and filters (Chinese)](docs/RESEARCH_PROFILES.md).
+The **60 research profiles** shared by the website and Agent distinguish actors, products and milestones, with at least two cited documents per issuer, limits and follow-up questions. Try `npm run research:profiles -- CXMT` or [browse the profiles and filters (Chinese)](docs/RESEARCH_PROFILES.md).
 
 ### A search hit is not a verified relationship
 
@@ -58,11 +66,11 @@ The existing layout now uses improved acronym, legal-name and ticker matching. W
 <!-- snapshot-summary:start -->
 | Listed issuers | Chains / segments | Company mappings | Specific mappings | Public sources |
 | ---: | ---: | ---: | ---: | ---: |
-| **4,552** | **12 / 111** | **6,663** | **6,043 (93.4% of issuers)** | **4,653** |
+| **4,552** | **12 / 111** | **6,707** | **6,087 (93.4% of issuers)** | **4,683** |
 
 - Data version: **v1.2.0**
 - Last checked: **2026-12-21**
-- Data last changed: **2026-12-22**
+- Data last changed: **2026-12-23**
 - Included sources run through: **2026-12-04**
 - New A-share listings reconciled through: **2026-12-21**
 - Markets: A-shares and US-listed securities
@@ -74,7 +82,7 @@ Companies may appear in multiple segments, so chain-level company counts are not
 
 | Research task | Capability |
 | --- | --- |
-| Discover companies from an industry | Navigate 12 chains, 111 segments and 126 industry nodes across A-shares and US listings |
+| Discover companies from an industry | Navigate 12 chains, 111 segments and 157 industry nodes across A-shares and US listings |
 | Reverse-map a company | Search by name or ticker and inspect its products, components, materials, equipment, services, and applications |
 | Compare company positions | Open Compare from company details, select up to four issuers, inspect actions, shared positions and source dates, and share a restorable link |
 | Trace transmission | Traverse upstream, downstream, or both directions at 1, 3, or 5 hops |
@@ -131,7 +139,7 @@ Coverage only matters when relationships are specific and reviewable. v1.2 raise
 Known boundaries:
 
 - Some issuers still have broad mappings only and require more specific, verifiable disclosure.
-- A few segments, including HBM, have fewer than five company mappings; see the snapshot quality statistics for current counts and names.
+- A few segments, including advanced foundry, have fewer than five company mappings; see the snapshot quality statistics for current counts and names.
 - New A-share listings have an explicit reconciliation manifest; US listing coverage still requires a separate SEC and exchange-source reconciliation.
 - The product reads a versioned static snapshot. It is not a real-time filing, market-data, or trading system.
 
