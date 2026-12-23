@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { readApprovedCandidateBatches } from "./lib/weekly-batches.mjs";
+import { resolveProfiles } from "../agent/profiles.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const graph = JSON.parse(await readFile(resolve(root, "public/snapshots/transmission-v1.1.json"), "utf8"));
@@ -68,9 +69,13 @@ const archivedRelations = [...historicalRecords.values()].filter((relation) => !
     ...(review ? { replacement_reason: review.reason, ...(review.reason_en ? { replacement_reason_en: review.reason_en } : {}) } : {}),
   };
 });
+// Reuse the optional, snapshot-bound response. Never publish withheld briefs.
+const profiles = JSON.parse(await readFile(resolve(root, "data/research-profiles.json"), "utf8"));
+const { available } = resolveProfiles(graph, profiles);
 const history = {
   schema_version: "1.0.0",
   data_updated_at: graph.meta.updated_at,
+  research_profiles: Object.fromEntries(available),
   batches: batches.map((batch) => ({ id: batch.batch_id, reviewed_at: batch.reviewed_at })),
   events,
   archived_relations: archivedRelations,

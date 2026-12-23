@@ -8,7 +8,7 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 [GitHub Pages](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites mirror](https://ai-chaingraph.judefluen.chatgpt.site/) · [简体中文](README.md)
 
-[![Product](https://img.shields.io/badge/product-v1.5.0-1659a5)](package.json)
+[![Product](https://img.shields.io/badge/product-v1.7.0-1659a5)](package.json)
 [![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
@@ -17,7 +17,23 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 </div>
 
-## v1.5.0: Research with citations
+## v1.7.0: Explore individual components
+
+Search **Dexterous hands** to see which companies disclosed work on the hands themselves. Follow the upstream links to coreless motors and six-axis force sensors, or open a company position to check whether the disclosure describes development or samples.
+
+| Search | Follow the graph |
+| --- | --- |
+| **CDU** | Coolant distribution units to cold plate cooling to AI servers |
+| **Hybrid bonding** | Bonding equipment to HBM to AI accelerators |
+| **DIMM** | DRAM modules, their applications and the evidence behind each company position |
+
+The [reviewed batch](data/weekly-candidates/2026-12-22-structure.batch.json) keeps all 111 segments and adds **15 subnodes, 38 company positions and 21 industry links**. It adds more specific citations to 12 existing links. This is a review of existing sources, not new listings or announcements. Broad membership does not carry over to subnodes. An industry path does not establish a contract between companies.
+
+### Company briefs and review reminders
+
+Open Unitree's company details and expand **Research brief** below its positions. Each finding links to a dated source and its graph evidence. The existing watchlist now flags due reviews and counts graph revisions recorded over the past seven days, not company news. Notes and watchlists stay in the current browser and do not sync across sites.
+
+### Research with citations
 
 Ten read-only MCP tools now include **industry membership** by market and review status, **company briefs** with evidence and limits, and **watchlist changes** for up to 20 issuers by review date. This is recorded graph history, not a news feed.
 
@@ -25,7 +41,7 @@ Run `npm ci`, `npm run agent:prepare`, then `npm run agent:demo -- --industry HB
 
 ### What has a company actually demonstrated?
 
-The first **20 research profiles** distinguish actors, products and milestones, with at least two cited documents per issuer, limits and follow-up questions. Try `npm run research:profiles -- CXMT` or [browse the pilot and filters (Chinese)](docs/RESEARCH_PROFILES.md). These are local research features; the website layout is unchanged.
+The **30 research profiles** shared by the website and Agent distinguish actors, products and milestones, with at least two cited documents per issuer, limits and follow-up questions. Try `npm run research:profiles -- CXMT` or [browse the profiles and filters (Chinese)](docs/RESEARCH_PROFILES.md).
 
 ### A search hit is not a verified relationship
 
@@ -42,7 +58,7 @@ The existing layout now uses improved acronym, legal-name and ticker matching. W
 <!-- snapshot-summary:start -->
 | Listed issuers | Chains / segments | Company mappings | Specific mappings | Public sources |
 | ---: | ---: | ---: | ---: | ---: |
-| **4,552** | **12 / 111** | **6,625** | **6,003 (93.3% of issuers)** | **4,653** |
+| **4,552** | **12 / 111** | **6,663** | **6,043 (93.4% of issuers)** | **4,653** |
 
 - Data version: **v1.2.0**
 - Last checked: **2026-12-21**
@@ -58,7 +74,7 @@ Companies may appear in multiple segments, so chain-level company counts are not
 
 | Research task | Capability |
 | --- | --- |
-| Discover companies from an industry | Navigate 12 chains and 111 typed segments across A-shares and US listings |
+| Discover companies from an industry | Navigate 12 chains, 111 segments and 126 industry nodes across A-shares and US listings |
 | Reverse-map a company | Search by name or ticker and inspect its products, components, materials, equipment, services, and applications |
 | Compare company positions | Open Compare from company details, select up to four issuers, inspect actions, shared positions and source dates, and share a restorable link |
 | Trace transmission | Traverse upstream, downstream, or both directions at 1, 3, or 5 hops |

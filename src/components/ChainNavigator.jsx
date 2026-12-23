@@ -172,6 +172,12 @@ export function ChainNavigator({
                   <button key={record.issuer_id} type="button" className={activeEntityId === record.issuer_id ? "isActive" : ""} onClick={() => { onSelectWatchlist(record.issuer_id); onClose(); }}>
                     <span><strong>{locale === "en" ? record.name_en || record.name : record.name}</strong><small>{record.codes || record.industry}</small></span>
                     <em className={`priority-${record.priority}`}>{copy[`priority_${record.priority}`]}</em>
+                    {(record.reviewDue || record.recentChanges > 0) && (
+                      <span className="txWatchStatus">
+                        {record.reviewDue && <span>{locale === "en" ? "Review due" : "待复查"}</span>}
+                        {record.recentChanges > 0 && <span>{locale === "en" ? "7d revisions" : "近 7 天修订"} · {record.recentChanges}</span>}
+                      </span>
+                    )}
                   </button>
                 ))}
               </div>

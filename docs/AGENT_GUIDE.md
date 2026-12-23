@@ -91,6 +91,8 @@ Skill 文件存在于仓库不代表每个客户端都会自动发现它。先�
 
 后续查询传第一次返回的 `snapshot_id`。如果不匹配，重新开始核验，不能把两个版本混在一起。长摘录会带 `truncated` 标记；分页没读完时也不能声称已查全。
 
+按节点调用 `list_industry_companies` 时，`parent_element` 可以回到原节点，`sub_elements` 列出可继续查询的细分节点。例如先查 `component:robotics_components`，再用 `component:dexterous_hands` 单独查询灵巧手。父子名单按各自证据返回，不相互继承。要找上下游请调用 `trace_industry_path`，分类归属不算产业传导。
+
 ## 三个可直接交给 Agent 的任务
 
 1. **“按 HBM 产业节点列出 A 股和美股，分开生产与集成。”** 先查 `search_entities(query="HBM", kind="industry")`，再用节点 ID 查 `list_industry_companies`。market 取 all、a_share 或 us；interpretation 可选 all、specific、pending、broad。按公司去重后分页；看 positions 中的 relation_id。产业链和领域聚合下属节点，宽泛记录的 target_id 可能是环节而非 element_id。

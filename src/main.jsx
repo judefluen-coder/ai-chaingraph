@@ -34,7 +34,7 @@ import {
 import { getCopy, translations } from "./lib/i18n.js";
 import { getRefreshStatus } from "./lib/refreshStatus.js";
 import { parseWorkspaceSearch, serializeWorkspaceSearch } from "./lib/workspaceState.js";
-import { createWatchlistRecord, downloadWatchlist, readWatchlist, writeWatchlist } from "./lib/watchlist.js";
+import { createWatchlistRecord, downloadWatchlist, readWatchlist, watchlistStatus, writeWatchlist } from "./lib/watchlist.js";
 import "./transmission.css";
 
 const eventCopyKeys = {
@@ -189,6 +189,7 @@ function App() {
     if (relationDetail && !activeId) setActiveId(relationDetail.relation.from_id);
   }, [relationDetail, activeId]);
   const watchRecord = detail?.kind === "issuer" ? watchlistRecords.find((record) => record.issuer_id === detail.entity.id) || null : null;
+  const watchlistView = useMemo(() => watchlistStatus(watchlistRecords, historyState.data, now), [watchlistRecords, historyState.data, now]);
 
   const shockSpec = useMemo(() => {
     if (!graph || !activeId || !shockType) return null;
@@ -481,7 +482,7 @@ function App() {
         onOpenUpdates={() => { setSidebarOpen(false); setReleaseOpen(true); }}
         onReset={resetWorkspace}
         onCopyLink={copyResearchLink}
-        watchlistRecords={watchlistRecords}
+        watchlistRecords={watchlistView}
         onSelectWatchlist={selectEntity}
         onExportWatchlist={() => downloadWatchlist(watchlistRecords)}
         open={sidebarOpen}
@@ -512,6 +513,7 @@ function App() {
             relationDetail={relationDetail}
             relationHistory={relationEvents(historyState.data, activeRelationId)}
             companyHistory={issuerEvents(historyState.data, detail.entity.id)}
+            profile={historyState.data?.research_profiles?.[detail.entity.id]}
             historyLoading={historyState.loading}
             historyUnavailable={historyState.error}
             onRetryHistory={() => setHistoryReloadKey((value) => value + 1)}

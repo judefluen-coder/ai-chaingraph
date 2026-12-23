@@ -40,6 +40,7 @@ export function GraphDetailPanel({
   relationDetail,
   relationHistory,
   companyHistory,
+  profile,
   historyLoading,
   historyUnavailable,
   onRetryHistory,
@@ -135,7 +136,7 @@ export function GraphDetailPanel({
         </button>
       </div>
 
-      {detail.kind !== "issuer" && detail.context && <ContextSection context={detail.context} locale={locale} copy={copy} />}
+      {detail.kind !== "issuer" && detail.context && <ContextSection detail={detail} locale={locale} copy={copy} onSelect={onSelectEntity} />}
       {relationDetail && <RelationEvidence key={relationDetail.relation.id} headingRef={evidenceRef} detail={relationDetail} locale={locale} copy={copy} events={relationHistory} loading={historyLoading} unavailable={historyUnavailable} onRetry={onRetryHistory} onSelectRelation={onSelectRelation} />}
 
       {detail.kind === "issuer" ? (
@@ -166,6 +167,10 @@ export function GraphDetailPanel({
         </>
       )}
 
+      {detail.kind === "issuer" && profile && (
+        <CompanyBrief key={profile.issuer_id} profile={profile} locale={locale} onSelectRelation={onSelectRelation} />
+      )}
+
       {detail.kind === "issuer" && watchRecord && (
         <ResearchNote key={watchRecord.issuer_id} record={watchRecord} copy={copy} onUpdate={onUpdateWatchlist} events={companyHistory} locale={locale} loading={historyLoading} unavailable={historyUnavailable} onRetry={onRetryHistory} onSelectRelation={onSelectRelation} />
       )}
@@ -194,7 +199,9 @@ export function GraphDetailPanel({
   );
 }
 
-function ContextSection({ context, locale, copy }) {
+function ContextSection({ detail, locale, copy, onSelect }) {
+  const { context, parentElement, subElements } = detail;
+  const links = parentElement ? [parentElement] : subElements;
   const parts = [context.domain, context.chain, context.segment].filter(Boolean);
   return (
     <section className="txDetailSection txContextSection">
@@ -205,6 +212,12 @@ function ContextSection({ context, locale, copy }) {
         ))}
       </div>
       {context.stage && <em>{getStageLabel(context.stage, locale)}</em>}
+      {links.length > 0 && <div className="txSubElements">
+        <strong>{parentElement ? (locale === "en" ? "Parent" : "所属节点") : (locale === "en" ? "Subnodes" : "细分节点")}</strong>
+        {links.map(item => <button key={item.id} type="button" onClick={() => onSelect(item.id)}>
+          {localize(item, "name", locale)}
+        </button>)}
+      </div>}
     </section>
   );
 }
@@ -357,6 +370,29 @@ function EvidenceBadge({ relation, copy }) {
     className = "isOntology";
   }
   return <em className={`txEvidenceBadge ${className}`}>{label}</em>;
+}
+
+const stageNames = {
+  plan: "规划", investment: "参股", research: "研发", sample: "送样或试产",
+  product: "产品披露", orders: "获单", volume: "量产", deployed: "已应用",
+};
+
+function CompanyBrief({ profile, locale, onSelectRelation }) {
+  const en = locale === "en";
+  return <details className="txDetailSection txCompanyBrief">
+    <summary>{en ? "Research brief (Chinese)" : "研究档案"} · {profile.document_count} {en ? "sources" : "份资料"}</summary>
+    <h3 lang="zh">{profile.question}</h3>
+    {profile.findings.map((finding, index) => (
+      <article key={index}>
+        <time dateTime={finding.source.publish_date}>{finding.source.publish_date} · {en ? finding.stage : stageNames[finding.stage]}</time>
+        <p lang="zh">{finding.statement}</p>
+        <a href={finding.source.url} target="_blank" rel="noreferrer" lang="zh">{finding.source.title} <ExternalLink size={12} /></a>
+        <button type="button" onClick={() => onSelectRelation(finding.relation_id)}>{historyCopy(locale).relation}</button>
+      </article>
+    ))}
+    <p lang="zh"><strong>不能据此推断：</strong>{profile.boundary}</p>
+    <p lang="zh"><strong>后续核对：</strong>{profile.follow_up}</p>
+  </details>;
 }
 
 function ResearchNote({ record, copy, onUpdate, events, locale, loading, unavailable, onRetry, onSelectRelation }) {

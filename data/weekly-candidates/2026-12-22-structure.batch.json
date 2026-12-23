@@ -1,0 +1,1532 @@
+{
+  "batch_id": "weekly-2026-12-22-structure",
+  "review_status": "approved",
+  "reviewer": "codex:official-evidence-audit",
+  "reviewed_at": "2026-12-22T10:11:57.069Z",
+  "entities": [],
+  "source_documents": [],
+  "claims": [
+    {
+      "id": "claim:structure-637d4544d7a7d1192462cb6d",
+      "source_document_id": "source:637d4544d7a7d1192462cb6d",
+      "excerpt": "PDF 第 24 页：杭州柯林已形成用于机器人关节、灵巧手和机械臂末端的六维力传感器产品。",
+      "excerpt_en": "PDF p. 24: Hangzhou Kelin offers six-axis force sensors for robot joints, dexterous hands, and arm end effectors.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-27604e19a4ed9c04307b1080",
+      "source_document_id": "source:27604e19a4ed9c04307b1080",
+      "excerpt": "PDF 第 14 页：华之杰正在研发用于机器人关节和协作机器人的无框力矩电机与空心杯电机。",
+      "excerpt_en": "PDF p. 14: Huazhijie is developing frameless torque motors and coreless motors for robot joints and collaborative robots.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-22a3a5c8bb83373e72bf639e",
+      "source_document_id": "source:22a3a5c8bb83373e72bf639e",
+      "excerpt": "PDF 第 11 页：公司行星滚柱丝杠已完成送样和初步量产，属于机器人线性执行机构所需精密传动部件。",
+      "excerpt_en": "PDF p. 11: The company's planetary roller screws have completed sampling and initial mass production and are precision-transmission components used in robotic linear actuators.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-df9776175a0213a85a822b22",
+      "source_document_id": "source:df9776175a0213a85a822b22",
+      "excerpt": "PDF 第 44 页：华培动力已研制两代六维力传感器，面向智能执行载体和机器人场景。",
+      "excerpt_en": "PDF p. 44: Sinotec has developed two generations of six-axis force sensors for intelligent actuators and robot applications.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-c05d8a65526a8db543513f71",
+      "source_document_id": "source:c05d8a65526a8db543513f71",
+      "excerpt": "PDF 第 12 页：微光股份披露关节模组量产，并研发了空心杯电机、无框力矩电机。",
+      "excerpt_en": "PDF p. 12: Weiguang reports production of joint modules and development of coreless and frameless torque motors.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-b01c41da4b4a6494bbd08b58",
+      "source_document_id": "source:b01c41da4b4a6494bbd08b58",
+      "excerpt": "PDF 第 10 页：绿的谐波已产业化生产谐波减速器，精密传动产品还包括行星滚柱丝杠，应用涉及智能机器人。",
+      "excerpt_en": "PDF p. 10: Leaderdrive manufactures harmonic reducers and lists planetary roller screws among its transmission products for applications including robotics.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-14aefaf8eb26bb687f78ce75",
+      "source_document_id": "source:14aefaf8eb26bb687f78ce75",
+      "excerpt": "PDF 第 15 页：大地熊列举烧结钕铁硼在无框力矩电机和空心杯电机中的应用，前者用于机器人关节，后者可驱动灵巧手指。",
+      "excerpt_en": "PDF p. 15: The report describes sintered NdFeB in frameless torque motors for robot joints and coreless motors for dexterous fingers.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-0536d3eb2f42417031e66e59",
+      "source_document_id": "source:0536d3eb2f42417031e66e59",
+      "excerpt": "PDF 第 15 页：威孚高科已完成灵巧手、谐波减速器和柔性压力传感器首轮样品试制与功能测试。",
+      "excerpt_en": "PDF p. 15: Weifu High-Technology completed first-round prototypes and functional tests for dexterous hands, harmonic reducers, and flexible pressure sensors.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-0818121cd585d254153d7154",
+      "source_document_id": "source:0818121cd585d254153d7154",
+      "excerpt": "PDF 第 2 页：公司披露正在开发人形机器人用行星滚柱丝杠、关节精密轴和精密减速器，相关产品已向行业头部客户送样，并推进机器人专用轴承与丝杠产线建设。",
+      "excerpt_en": "PDF p. 2: The company states that it is developing planetary roller screws, precision joint shafts, and precision reducers for humanoid robots, has sent related products to leading industry customers for sampling, and is building dedicated bearing and screw capacity.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-e37749f168a9985e3d72a489",
+      "source_document_id": "source:e37749f168a9985e3d72a489",
+      "excerpt": "PDF 第 15 页：兆威机电披露其仿生灵巧手集成结构、软硬件系统，可与具身机器人配合完成复杂抓握；公司同时提供行星减速器、空心杯电机及微型电控系统。",
+      "excerpt_en": "PDF p. 15: Zhaowei states that its bionic dexterous hand integrates mechanical, hardware, and software systems for complex grasping with embodied robots, alongside planetary reducers, coreless motors, and micro-control systems.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-f5fe80f81a995984692fada4",
+      "source_document_id": "source:f5fe80f81a995984692fada4",
+      "excerpt": "PDF 第 12 页：公司硬质合金特小模数齿轮刀具用于人形机器人关节RV减速器、谐波减速器等内外齿轮加工，拉削刀具亦用于机器人关节零部件批量制造。",
+      "excerpt_en": "PDF p. 12: The company's carbide ultra-small-module gear tools are used to machine internal and external gears for humanoid-robot joint RV and harmonic reducers, while its broaching tools are also used in batch manufacturing of robot-joint parts.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-16c7ccc414d72a5f1184c529",
+      "source_document_id": "source:16c7ccc414d72a5f1184c529",
+      "excerpt": "PDF 第 34 页：昊志机电已形成完整谐波减速器系列，并开发机器人关节模组和末端执行机构。",
+      "excerpt_en": "PDF p. 34: Haozhi Industrial has a complete harmonic-reducer range and develops robot joint modules and end effectors.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-e5fb5b77b269a3bf418077b3",
+      "source_document_id": "source:e5fb5b77b269a3bf418077b3",
+      "excerpt": "PDF 第 18 页：信捷电气披露面向人形机器人开发空心杯电机、无框力矩电机等。",
+      "excerpt_en": "PDF p. 18: Xinje describes developing coreless and frameless torque motors for humanoid robots.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-3edf4a1e76d1ae28cc205833",
+      "source_document_id": "source:3edf4a1e76d1ae28cc205833",
+      "excerpt": "PDF 第 24 页：易事特披露已推出面向AI训练和超算场景的冷板式液冷一体化解决方案。",
+      "excerpt_en": "PDF p. 24: EAST states that it launched an integrated cold-plate liquid-cooling solution for AI training and supercomputing.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-b9b66663bb71bc561264471a",
+      "source_document_id": "source:b9b66663bb71bc561264471a",
+      "excerpt": "PDF 第 26–27 页：北方华创披露12英寸晶圆对晶圆及芯片对晶圆混合键合设备面向HBM与三维集成，其中芯片对晶圆设备已实现产业化应用。",
+      "excerpt_en": "PDF p. 26–27: NAURA states that its 12-inch wafer-to-wafer and chip-to-wafer hybrid-bonding systems target HBM and 3D integration and that the chip-to-wafer system has achieved industrial deployment.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-8ce8eadaf4dd2c464c1bd694",
+      "source_document_id": "source:8ce8eadaf4dd2c464c1bd694",
+      "excerpt": "PDF 第 19 页：长川科技披露其提供测试机、探针台、分选机和晶圆光学检测设备。",
+      "excerpt_en": "PDF p. 19: Hangzhou Changchuan Technology Co., Ltd. states that it supplies testers, probers, handlers, and wafer optical-inspection equipment.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-16608fe6aabb5be235107ad5",
+      "source_document_id": "source:16608fe6aabb5be235107ad5",
+      "excerpt": "PDF 第 15 页：佳力图的液冷方案中，液冷板经分水器和环网连接 CDU 换热，产品包括机架式和机柜式 CDU 及冷板式液冷方案。",
+      "excerpt_en": "PDF p. 15: Canatal describes cold plates connected via manifolds and a ring to a CDU for heat exchange, and lists rack and cabinet CDUs and cold plate cooling solutions.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-5a44172343f70dd8c1738ef3",
+      "source_document_id": "source:5a44172343f70dd8c1738ef3",
+      "excerpt": "PDF 第 11 页：立讯精密披露其数据中心热管理产品覆盖冷板液冷系统、分水器、插框式及柜式CDU、盲插快接头和浸没式液冷箱。",
+      "excerpt_en": "PDF p. 11: Luxshare discloses a data-center thermal-management portfolio covering cold-plate systems, manifolds, rack and cabinet CDUs, blind-mate quick connectors, and immersion tanks.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-41f6f460a8d17968414d290e",
+      "source_document_id": "source:41f6f460a8d17968414d290e",
+      "excerpt": "PDF 第 5、11–12 页：矽电股份的晶圆探针台用于晶圆测试（CP），分选机对半导体器件分级筛选；公司披露探针台和分选机产品生产情况。",
+      "excerpt_en": "PDF p. 5, 11–12: Sidetec describes its production of wafer probers for CP and handlers for sorting semiconductor devices.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-af722f6e5d0bfd06ec13de88",
+      "source_document_id": "source:af722f6e5d0bfd06ec13de88",
+      "excerpt": "PDF 第 24 页：拓荆科技披露Propus 300芯片对晶圆键合表面处理设备及Pleione 300混合键合设备主要应用于HBM和芯片三维集成。",
+      "excerpt_en": "PDF p. 24: Piotech states that its Propus 300 chip-to-wafer pre-bond surface-treatment system and Pleione 300 hybrid bonder primarily serve HBM and chip-level 3D integration.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-3a2915c9462c545b4adca71b",
+      "source_document_id": "source:3a2915c9462c545b4adca71b",
+      "excerpt": "PDF 第 26 页：深科达披露其半导体设备包括测试分选机、晶圆探针台和固晶机，已服务长电、通富、华天、华润微及西部数据等客户。",
+      "excerpt_en": "PDF p. 26: S-King states that its semiconductor equipment includes test handlers, wafer probers, and die bonders serving customers including JCET, Tongfu, Huatian, CR Micro, and Western Digital.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-67030f7a3a25ef53e171f515",
+      "source_document_id": "source:67030f7a3a25ef53e171f515",
+      "excerpt": "10-K, Integrated Memory：Penguin Solutions 的 DRAM 模组包括多种 DIMM，应用市场覆盖企业存储和计算。",
+      "excerpt_en": "10-K, Integrated Memory: Penguin Solutions lists DIMMs in its DRAM module portfolio for markets including enterprise storage and computing.",
+      "language": "en",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-d96c302eb63164ca7a542902",
+      "source_document_id": "source:d96c302eb63164ca7a542902",
+      "excerpt": "PDF 第 13 页：鸿富瀚披露铜基液冷板制造工艺、液冷分水器等产品和冷板式液冷模组在 AI 服务器上的应用。",
+      "excerpt_en": "PDF p. 13: Hongfuhan describes copper cold plate manufacturing, cooling manifolds and the use of cold plate modules in AI servers.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-unitree-joints-20260602",
+      "source_document_id": "source:unitree-joints-20260602",
+      "excerpt": "PDF 第 34、150 页：宇树科技招股书列出关节模组和灵巧手等自研机器人核心部组件。",
+      "excerpt_en": "PDF p. 34, 150: Unitree lists joint modules and dexterous hands among its in-house robot components.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-e105c42a22e306cd17c89c44",
+      "source_document_id": "source:e105c42a22e306cd17c89c44",
+      "excerpt": "PDF 第 18 页：沐曦股份说明 GPU 芯片可通过板卡合作方集成为加速卡或模组，多张卡可组装成服务器。",
+      "excerpt_en": "PDF p. 18: MetaX describes partners integrating GPU chips into cards or modules and assembling multiple cards into servers.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-042dd8b4317322e5a592c941",
+      "source_document_id": "source:042dd8b4317322e5a592c941",
+      "excerpt": "PDF 第 34 页：景旺电子披露其PCB应用于AI加速卡、通用服务器和AI服务器，2025年AI服务器PCB经过多年蓄势后实现规模出货。",
+      "excerpt_en": "PDF p. 34: Kinwong states that its PCBs are used in AI accelerator cards general servers and AI servers and that AI-server PCB shipments reached commercial scale in 2025.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-583f0379cd9c30d90204619f",
+      "source_document_id": "source:583f0379cd9c30d90204619f",
+      "excerpt": "PDF 第 24 页：欣锐科技披露已完成CRPS标准AI服务器电源性能验证，产品处于研发和试产阶段。",
+      "excerpt_en": "PDF p. 24: VMAX states that it completed performance validation of CRPS-standard AI-server power products, which are in development and pilot production.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    },
+    {
+      "id": "claim:structure-4c84fbbf90f7c64e5d31fb54",
+      "source_document_id": "source:4c84fbbf90f7c64e5d31fb54",
+      "excerpt": "PDF 第 22 页：世运电路披露其已量产28层AI服务器线路板和24层超低损耗服务器PCB，产品覆盖GPU载板、Switch载板、OAM与UBB等部件。",
+      "excerpt_en": "PDF p. 22: Ellington states that it mass-produces 28-layer AI server boards and 24-layer ultra-low-loss server PCBs covering GPU and switch carrier boards, OAMs, and UBBs.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T10:11:57.069Z"
+    }
+  ],
+  "industry_elements": [
+    {
+      "id": "component:harmonic_reducers",
+      "entity_type": "component",
+      "name": "谐波减速器",
+      "name_en": "Harmonic reducers",
+      "aliases": [
+        "谐波减速机",
+        "Harmonic drive"
+      ],
+      "attributes": {
+        "segment_id": "robotics_components",
+        "chain_id": "ai_devices_robotics",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "component:planetary_roller_screws",
+      "entity_type": "component",
+      "name": "行星滚柱丝杠",
+      "name_en": "Planetary roller screws",
+      "aliases": [
+        "行星滚柱丝杆"
+      ],
+      "attributes": {
+        "segment_id": "robotics_components",
+        "chain_id": "ai_devices_robotics",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "component:robot_joints",
+      "entity_type": "component",
+      "name": "机器人关节模组",
+      "name_en": "Robot joint modules",
+      "aliases": [
+        "关节模组"
+      ],
+      "attributes": {
+        "segment_id": "robotics_components",
+        "chain_id": "ai_devices_robotics",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "component:dexterous_hands",
+      "entity_type": "component",
+      "name": "灵巧手",
+      "name_en": "Dexterous hands",
+      "aliases": [
+        "仿生灵巧手",
+        "Dexterous hand"
+      ],
+      "attributes": {
+        "segment_id": "robotics_components",
+        "chain_id": "ai_devices_robotics",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "component:coreless_motors",
+      "entity_type": "component",
+      "name": "空心杯电机",
+      "name_en": "Coreless motors",
+      "aliases": [
+        "空心杯马达"
+      ],
+      "attributes": {
+        "segment_id": "robotics_components",
+        "chain_id": "ai_devices_robotics",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "component:frameless_torque_motors",
+      "entity_type": "component",
+      "name": "无框力矩电机",
+      "name_en": "Frameless torque motors",
+      "aliases": [
+        "无框电机"
+      ],
+      "attributes": {
+        "segment_id": "robotics_components",
+        "chain_id": "ai_devices_robotics",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "component:six_axis_force_sensors",
+      "entity_type": "component",
+      "name": "六维力传感器",
+      "name_en": "Six-axis force sensors",
+      "aliases": [
+        "六轴力传感器",
+        "六维力矩传感器"
+      ],
+      "attributes": {
+        "segment_id": "robotics_components",
+        "chain_id": "ai_devices_robotics",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "component:liquid_cold_plates",
+      "entity_type": "component",
+      "name": "液冷板",
+      "name_en": "Liquid cold plates",
+      "aliases": [
+        "冷板",
+        "水冷板"
+      ],
+      "attributes": {
+        "segment_id": "cooling_components",
+        "chain_id": "data_center_power_cooling",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "equipment:coolant_distribution_units",
+      "entity_type": "equipment",
+      "name": "冷却液分配单元",
+      "name_en": "Coolant distribution units",
+      "aliases": [
+        "CDU",
+        "CDU液冷",
+        "液冷CDU"
+      ],
+      "attributes": {
+        "segment_id": "cooling_components",
+        "chain_id": "data_center_power_cooling",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "component:cooling_manifolds",
+      "entity_type": "component",
+      "name": "液冷分水器",
+      "name_en": "Cooling manifolds",
+      "aliases": [
+        "分水器",
+        "Manifold"
+      ],
+      "attributes": {
+        "segment_id": "cooling_components",
+        "chain_id": "data_center_power_cooling",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "product:cold_plate_cooling",
+      "entity_type": "product",
+      "name": "冷板式液冷",
+      "name_en": "Cold plate liquid cooling",
+      "aliases": [
+        "冷板液冷"
+      ],
+      "attributes": {
+        "segment_id": "liquid_cooling_systems",
+        "chain_id": "data_center_power_cooling",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "equipment:hybrid_bonders",
+      "entity_type": "equipment",
+      "name": "混合键合设备",
+      "name_en": "Hybrid bonders",
+      "aliases": [
+        "混合键合",
+        "Hybrid bonding"
+      ],
+      "attributes": {
+        "segment_id": "packaging_equipment",
+        "chain_id": "advanced_packaging_memory",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "equipment:wafer_probers",
+      "entity_type": "equipment",
+      "name": "晶圆探针台",
+      "name_en": "Wafer probers",
+      "aliases": [
+        "探针台",
+        "Wafer prober"
+      ],
+      "attributes": {
+        "segment_id": "packaging_equipment",
+        "chain_id": "advanced_packaging_memory",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "equipment:test_handlers",
+      "entity_type": "equipment",
+      "name": "芯片测试分选机",
+      "name_en": "IC test handlers",
+      "aliases": [
+        "测试分选机",
+        "分选机"
+      ],
+      "attributes": {
+        "segment_id": "packaging_equipment",
+        "chain_id": "advanced_packaging_memory",
+        "anchor_role": "sub_element"
+      }
+    },
+    {
+      "id": "component:dram_modules",
+      "entity_type": "component",
+      "name": "DRAM 内存模组",
+      "name_en": "DRAM modules",
+      "aliases": [
+        "内存条",
+        "内存模组",
+        "DIMM",
+        "DDR5模组"
+      ],
+      "attributes": {
+        "segment_id": "dram_nand",
+        "chain_id": "advanced_packaging_memory",
+        "anchor_role": "sub_element"
+      }
+    }
+  ],
+  "industry_relations": [
+    {
+      "id": "relation:segment_has_element:backbone:harmonic_reducers",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:robotics_components",
+      "to_id": "component:harmonic_reducers",
+      "stage_role": "upstream",
+      "order": 11,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:planetary_roller_screws",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:robotics_components",
+      "to_id": "component:planetary_roller_screws",
+      "stage_role": "upstream",
+      "order": 12,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:robot_joints",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:robotics_components",
+      "to_id": "component:robot_joints",
+      "stage_role": "upstream",
+      "order": 13,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:dexterous_hands",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:robotics_components",
+      "to_id": "component:dexterous_hands",
+      "stage_role": "upstream",
+      "order": 14,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:coreless_motors",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:robotics_components",
+      "to_id": "component:coreless_motors",
+      "stage_role": "upstream",
+      "order": 15,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:frameless_torque_motors",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:robotics_components",
+      "to_id": "component:frameless_torque_motors",
+      "stage_role": "upstream",
+      "order": 16,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:six_axis_force_sensors",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:robotics_components",
+      "to_id": "component:six_axis_force_sensors",
+      "stage_role": "upstream",
+      "order": 17,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:liquid_cold_plates",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:cooling_components",
+      "to_id": "component:liquid_cold_plates",
+      "stage_role": "upstream",
+      "order": 11,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:coolant_distribution_units",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:cooling_components",
+      "to_id": "equipment:coolant_distribution_units",
+      "stage_role": "upstream",
+      "order": 12,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:cooling_manifolds",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:cooling_components",
+      "to_id": "component:cooling_manifolds",
+      "stage_role": "upstream",
+      "order": 13,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:cold_plate_cooling",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:liquid_cooling_systems",
+      "to_id": "product:cold_plate_cooling",
+      "stage_role": "core",
+      "order": 11,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:hybrid_bonders",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:packaging_equipment",
+      "to_id": "equipment:hybrid_bonders",
+      "stage_role": "upstream",
+      "order": 11,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:wafer_probers",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:packaging_equipment",
+      "to_id": "equipment:wafer_probers",
+      "stage_role": "upstream",
+      "order": 12,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:test_handlers",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:packaging_equipment",
+      "to_id": "equipment:test_handlers",
+      "stage_role": "upstream",
+      "order": 13,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:segment_has_element:backbone:dram_modules",
+      "relation_type": "segment_has_element",
+      "from_id": "segment:dram_nand",
+      "to_id": "component:dram_modules",
+      "stage_role": "core",
+      "order": 11,
+      "relation_basis": "ontology_curated"
+    },
+    {
+      "id": "relation:backbone:robotics_manufacturing_equipment:equipment_for:harmonic_reducers",
+      "relation_type": "equipment_for",
+      "from_id": "equipment:robotics_manufacturing_equipment",
+      "to_id": "component:harmonic_reducers",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-f5fe80f81a995984692fada4"
+      ],
+      "relation_summary": "小模数刀具用于加工谐波减速器齿轮。",
+      "relation_summary_en": "Small-module cutters machine gears for harmonic reducers."
+    },
+    {
+      "id": "relation:backbone:harmonic_reducers:component_of:robot_joints",
+      "relation_type": "component_of",
+      "from_id": "component:harmonic_reducers",
+      "to_id": "component:robot_joints",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-f5fe80f81a995984692fada4"
+      ],
+      "relation_summary": "人形机器人关节可采用谐波减速器。",
+      "relation_summary_en": "Humanoid joints can use harmonic reducers."
+    },
+    {
+      "id": "relation:backbone:planetary_roller_screws:used_in:industrial_service_robots",
+      "relation_type": "used_in",
+      "from_id": "component:planetary_roller_screws",
+      "to_id": "product:industrial_service_robots",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-b01c41da4b4a6494bbd08b58",
+        "claim:structure-0818121cd585d254153d7154"
+      ],
+      "relation_summary": "行星滚柱丝杠可用于机器人线性传动。",
+      "relation_summary_en": "Planetary roller screws can provide linear motion in robots."
+    },
+    {
+      "id": "relation:backbone:robot_magnetic_materials:material_for:coreless_motors",
+      "relation_type": "material_for",
+      "from_id": "material:robot_magnetic_materials",
+      "to_id": "component:coreless_motors",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-14aefaf8eb26bb687f78ce75"
+      ],
+      "relation_summary": "烧结钕铁硼可用作空心杯电机的永磁材料。",
+      "relation_summary_en": "Coreless motors can use sintered NdFeB magnets."
+    },
+    {
+      "id": "relation:backbone:robot_magnetic_materials:material_for:frameless_torque_motors",
+      "relation_type": "material_for",
+      "from_id": "material:robot_magnetic_materials",
+      "to_id": "component:frameless_torque_motors",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-14aefaf8eb26bb687f78ce75"
+      ],
+      "relation_summary": "无框力矩电机可采用烧结钕铁硼磁材。",
+      "relation_summary_en": "Frameless torque motors can use sintered NdFeB magnets."
+    },
+    {
+      "id": "relation:backbone:coreless_motors:used_in:dexterous_hands",
+      "relation_type": "used_in",
+      "from_id": "component:coreless_motors",
+      "to_id": "component:dexterous_hands",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-14aefaf8eb26bb687f78ce75",
+        "claim:structure-c05d8a65526a8db543513f71"
+      ],
+      "relation_summary": "空心杯电机可驱动灵巧手手指。",
+      "relation_summary_en": "Coreless motors can drive the fingers of dexterous hands."
+    },
+    {
+      "id": "relation:backbone:frameless_torque_motors:used_in:robot_joints",
+      "relation_type": "used_in",
+      "from_id": "component:frameless_torque_motors",
+      "to_id": "component:robot_joints",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-27604e19a4ed9c04307b1080",
+        "claim:structure-14aefaf8eb26bb687f78ce75"
+      ],
+      "relation_summary": "无框力矩电机可为机器人关节提供动力。",
+      "relation_summary_en": "Frameless torque motors can power robot joints."
+    },
+    {
+      "id": "relation:backbone:six_axis_force_sensors:used_in:robot_joints",
+      "relation_type": "used_in",
+      "from_id": "component:six_axis_force_sensors",
+      "to_id": "component:robot_joints",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-637d4544d7a7d1192462cb6d"
+      ],
+      "relation_summary": "六维力传感器可用于关节模组的力感知。",
+      "relation_summary_en": "Joint modules can use six-axis force sensing."
+    },
+    {
+      "id": "relation:backbone:six_axis_force_sensors:used_in:dexterous_hands",
+      "relation_type": "used_in",
+      "from_id": "component:six_axis_force_sensors",
+      "to_id": "component:dexterous_hands",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-637d4544d7a7d1192462cb6d"
+      ],
+      "relation_summary": "灵巧手可采用六维力传感器感知受力。",
+      "relation_summary_en": "Dexterous hands can use six-axis force sensors."
+    },
+    {
+      "id": "relation:backbone:robot_joints:component_of:industrial_service_robots",
+      "relation_type": "component_of",
+      "from_id": "component:robot_joints",
+      "to_id": "product:industrial_service_robots",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-unitree-joints-20260602",
+        "claim:structure-16c7ccc414d72a5f1184c529"
+      ],
+      "relation_summary": "机器人关节模组是机器人运动部件。",
+      "relation_summary_en": "Joint modules are motion components of robots."
+    },
+    {
+      "id": "relation:backbone:dexterous_hands:component_of:industrial_service_robots",
+      "relation_type": "component_of",
+      "from_id": "component:dexterous_hands",
+      "to_id": "product:industrial_service_robots",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-e37749f168a9985e3d72a489",
+        "claim:structure-unitree-joints-20260602"
+      ],
+      "relation_summary": "具身机器人可用灵巧手完成抓握。",
+      "relation_summary_en": "Embodied robots can grasp objects with dexterous hands."
+    },
+    {
+      "id": "relation:backbone:liquid_cold_plates:component_of:cold_plate_cooling",
+      "relation_type": "component_of",
+      "from_id": "component:liquid_cold_plates",
+      "to_id": "product:cold_plate_cooling",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-16608fe6aabb5be235107ad5",
+        "claim:structure-d96c302eb63164ca7a542902"
+      ],
+      "relation_summary": "冷板将热量传递给循环冷却液。",
+      "relation_summary_en": "Cold plates transfer heat to circulating coolant."
+    },
+    {
+      "id": "relation:backbone:cooling_manifolds:component_of:cold_plate_cooling",
+      "relation_type": "component_of",
+      "from_id": "component:cooling_manifolds",
+      "to_id": "product:cold_plate_cooling",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-16608fe6aabb5be235107ad5",
+        "claim:structure-5a44172343f70dd8c1738ef3"
+      ],
+      "relation_summary": "分水器连接冷板支路与冷却回路。",
+      "relation_summary_en": "Manifolds connect cold plate branches to the cooling loop."
+    },
+    {
+      "id": "relation:backbone:coolant_distribution_units:used_in:cold_plate_cooling",
+      "relation_type": "used_in",
+      "from_id": "equipment:coolant_distribution_units",
+      "to_id": "product:cold_plate_cooling",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-16608fe6aabb5be235107ad5",
+        "claim:structure-5a44172343f70dd8c1738ef3"
+      ],
+      "relation_summary": "CDU 为冷板液冷回路提供换热。",
+      "relation_summary_en": "A CDU provides heat exchange for a cold plate loop."
+    },
+    {
+      "id": "relation:backbone:cold_plate_cooling:used_in:ai_servers",
+      "relation_type": "used_in",
+      "from_id": "product:cold_plate_cooling",
+      "to_id": "product:ai_servers",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-d96c302eb63164ca7a542902",
+        "claim:structure-16608fe6aabb5be235107ad5"
+      ],
+      "relation_summary": "AI 服务器可通过冷板液冷模组散热。",
+      "relation_summary_en": "AI servers can use cold plate cooling modules."
+    },
+    {
+      "id": "relation:backbone:hybrid_bonders:equipment_for:hbm",
+      "relation_type": "equipment_for",
+      "from_id": "equipment:hybrid_bonders",
+      "to_id": "component:hbm",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-b9b66663bb71bc561264471a",
+        "claim:structure-af722f6e5d0bfd06ec13de88"
+      ],
+      "relation_summary": "混合键合设备面向 HBM 堆叠应用，并非所有 HBM 均采用该工艺。",
+      "relation_summary_en": "Hybrid bonding targets HBM stacking but is not used in every HBM process."
+    },
+    {
+      "id": "relation:backbone:hybrid_bonders:equipment_for:advanced_packaging",
+      "relation_type": "equipment_for",
+      "from_id": "equipment:hybrid_bonders",
+      "to_id": "product:advanced_packaging",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-b9b66663bb71bc561264471a",
+        "claim:structure-af722f6e5d0bfd06ec13de88"
+      ],
+      "relation_summary": "芯片对晶圆混合键合可用于三维集成。",
+      "relation_summary_en": "Die-to-wafer hybrid bonding supports 3D integration."
+    },
+    {
+      "id": "relation:backbone:wafer_probers:equipment_for:semiconductor_test",
+      "relation_type": "equipment_for",
+      "from_id": "equipment:wafer_probers",
+      "to_id": "service:semiconductor_test",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-41f6f460a8d17968414d290e"
+      ],
+      "relation_summary": "晶圆探针台用于晶圆测试（CP）。",
+      "relation_summary_en": "Wafer probers support wafer testing (CP)."
+    },
+    {
+      "id": "relation:backbone:test_handlers:equipment_for:semiconductor_test",
+      "relation_type": "equipment_for",
+      "from_id": "equipment:test_handlers",
+      "to_id": "service:semiconductor_test",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-41f6f460a8d17968414d290e",
+        "claim:structure-3a2915c9462c545b4adca71b"
+      ],
+      "relation_summary": "测试分选机用于芯片测试与分级筛选。",
+      "relation_summary_en": "Test handlers enable chip testing and sorting."
+    },
+    {
+      "id": "relation:backbone:hbm:component_of:ai_accelerators",
+      "relation_type": "component_of",
+      "from_id": "component:hbm",
+      "to_id": "product:ai_accelerators",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:nvidia-hbm-20261222",
+        "claim:amd-hbm-20261222"
+      ],
+      "relation_summary": "H200 和 MI300X 等加速器集成 HBM；不表示加速器厂商生产 HBM。",
+      "relation_summary_en": "Accelerators such as H200 and MI300X integrate HBM. This does not imply memory production."
+    },
+    {
+      "id": "relation:backbone:dram_modules:component_of:enterprise_storage",
+      "relation_type": "component_of",
+      "from_id": "component:dram_modules",
+      "to_id": "product:enterprise_storage",
+      "relation_basis": "industry_reference",
+      "evidence_level": "L2",
+      "claim_ids": [
+        "claim:structure-67030f7a3a25ef53e171f515"
+      ],
+      "relation_summary": "企业存储设备可使用 DIMM 内存模组。",
+      "relation_summary_en": "Enterprise storage systems can use DIMMs."
+    }
+  ],
+  "backbone_evidence": [
+    {
+      "relation_id": "relation:backbone:robotics_components:component_of:industrial_service_robots",
+      "claim_ids": [
+        "claim:structure-unitree-joints-20260602",
+        "claim:structure-e37749f168a9985e3d72a489"
+      ]
+    },
+    {
+      "relation_id": "relation:backbone:ai_sensors:component_of:industrial_service_robots",
+      "claim_ids": [
+        "claim:structure-637d4544d7a7d1192462cb6d"
+      ]
+    },
+    {
+      "relation_id": "relation:backbone:robot_magnetic_materials:material_for:robotics_components",
+      "claim_ids": [
+        "claim:structure-14aefaf8eb26bb687f78ce75"
+      ]
+    },
+    {
+      "relation_id": "relation:backbone:cooling_components:component_of:liquid_cooling_systems",
+      "claim_ids": [
+        "claim:structure-16608fe6aabb5be235107ad5",
+        "claim:structure-5a44172343f70dd8c1738ef3"
+      ]
+    },
+    {
+      "relation_id": "relation:backbone:packaging_equipment:equipment_for:hbm",
+      "claim_ids": [
+        "claim:structure-b9b66663bb71bc561264471a",
+        "claim:structure-af722f6e5d0bfd06ec13de88"
+      ]
+    },
+    {
+      "relation_id": "relation:backbone:packaging_equipment:equipment_for:advanced_packaging",
+      "claim_ids": [
+        "claim:structure-b9b66663bb71bc561264471a",
+        "claim:structure-af722f6e5d0bfd06ec13de88"
+      ]
+    },
+    {
+      "relation_id": "relation:backbone:dram_nand:component_of:enterprise_storage",
+      "claim_ids": [
+        "claim:structure-67030f7a3a25ef53e171f515"
+      ]
+    },
+    {
+      "relation_id": "relation:backbone:ai_accelerator_cards:component_of:ai_servers",
+      "claim_ids": [
+        "claim:structure-e105c42a22e306cd17c89c44"
+      ]
+    },
+    {
+      "relation_id": "relation:backbone:ai_accelerators:used_in:ai_accelerator_cards",
+      "claim_ids": [
+        "claim:structure-e105c42a22e306cd17c89c44"
+      ]
+    },
+    {
+      "relation_id": "relation:backbone:server_pcb:component_of:ai_servers",
+      "claim_ids": [
+        "claim:structure-042dd8b4317322e5a592c941"
+      ]
+    },
+    {
+      "relation_id": "relation:backbone:high_layer_pcb:component_of:ai_servers",
+      "claim_ids": [
+        "claim:structure-4c84fbbf90f7c64e5d31fb54"
+      ]
+    },
+    {
+      "relation_id": "relation:backbone:server_components:component_of:ai_servers",
+      "claim_ids": [
+        "claim:structure-583f0379cd9c30d90204619f"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation:issuer_element:cn-sh-688017-harmonic_reducers",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sh-688017",
+      "to_id": "component:harmonic_reducers",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-b01c41da4b4a6494bbd08b58"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-300503-harmonic_reducers",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sz-300503",
+      "to_id": "component:harmonic_reducers",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-16c7ccc414d72a5f1184c529"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-000581-harmonic_reducers",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sz-000581",
+      "to_id": "component:harmonic_reducers",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-0536d3eb2f42417031e66e59"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-688017-planetary_roller_screws",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sh-688017",
+      "to_id": "component:planetary_roller_screws",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-b01c41da4b4a6494bbd08b58"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-601100-planetary_roller_screws",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sh-601100",
+      "to_id": "component:planetary_roller_screws",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-22a3a5c8bb83373e72bf639e"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-000559-planetary_roller_screws",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sz-000559",
+      "to_id": "component:planetary_roller_screws",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-0818121cd585d254153d7154"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-300503-robot_joints",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sz-300503",
+      "to_id": "component:robot_joints",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-16c7ccc414d72a5f1184c529"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-002801-robot_joints",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sz-002801",
+      "to_id": "component:robot_joints",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-c05d8a65526a8db543513f71"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-688836-robot_joints",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sh-688836",
+      "to_id": "component:robot_joints",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-unitree-joints-20260602"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-000581-dexterous_hands",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sz-000581",
+      "to_id": "component:dexterous_hands",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-0536d3eb2f42417031e66e59"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-003021-dexterous_hands",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sz-003021",
+      "to_id": "component:dexterous_hands",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-e37749f168a9985e3d72a489"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-688836-dexterous_hands",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sh-688836",
+      "to_id": "component:dexterous_hands",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-unitree-joints-20260602"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-002801-coreless_motors",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sz-002801",
+      "to_id": "component:coreless_motors",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-c05d8a65526a8db543513f71"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-603400-coreless_motors",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sh-603400",
+      "to_id": "component:coreless_motors",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-27604e19a4ed9c04307b1080"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-603416-coreless_motors",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sh-603416",
+      "to_id": "component:coreless_motors",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-e5fb5b77b269a3bf418077b3"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-002801-frameless_torque_motors",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sz-002801",
+      "to_id": "component:frameless_torque_motors",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-c05d8a65526a8db543513f71"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-603400-frameless_torque_motors",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sh-603400",
+      "to_id": "component:frameless_torque_motors",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-27604e19a4ed9c04307b1080"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-603416-frameless_torque_motors",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sh-603416",
+      "to_id": "component:frameless_torque_motors",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-e5fb5b77b269a3bf418077b3"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-688611-six_axis_force_sensors",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sh-688611",
+      "to_id": "component:six_axis_force_sensors",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-637d4544d7a7d1192462cb6d"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-603121-six_axis_force_sensors",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sh-603121",
+      "to_id": "component:six_axis_force_sensors",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-df9776175a0213a85a822b22"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-301086-liquid_cold_plates",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sz-301086",
+      "to_id": "component:liquid_cold_plates",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-d96c302eb63164ca7a542902"
+      ],
+      "attributes": {
+        "legacy_chain_id": "data_center_power_cooling",
+        "legacy_segment_id": "cooling_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-603912-coolant_distribution_units",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sh-603912",
+      "to_id": "equipment:coolant_distribution_units",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-16608fe6aabb5be235107ad5"
+      ],
+      "attributes": {
+        "legacy_chain_id": "data_center_power_cooling",
+        "legacy_segment_id": "cooling_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-002475-coolant_distribution_units",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sz-002475",
+      "to_id": "equipment:coolant_distribution_units",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-5a44172343f70dd8c1738ef3"
+      ],
+      "attributes": {
+        "legacy_chain_id": "data_center_power_cooling",
+        "legacy_segment_id": "cooling_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-002475-cooling_manifolds",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sz-002475",
+      "to_id": "component:cooling_manifolds",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-5a44172343f70dd8c1738ef3"
+      ],
+      "attributes": {
+        "legacy_chain_id": "data_center_power_cooling",
+        "legacy_segment_id": "cooling_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-301086-cooling_manifolds",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sz-301086",
+      "to_id": "component:cooling_manifolds",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-d96c302eb63164ca7a542902"
+      ],
+      "attributes": {
+        "legacy_chain_id": "data_center_power_cooling",
+        "legacy_segment_id": "cooling_components"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-603912-cold_plate_cooling",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sh-603912",
+      "to_id": "product:cold_plate_cooling",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-16608fe6aabb5be235107ad5"
+      ],
+      "attributes": {
+        "legacy_chain_id": "data_center_power_cooling",
+        "legacy_segment_id": "liquid_cooling_systems"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-002475-cold_plate_cooling",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sz-002475",
+      "to_id": "product:cold_plate_cooling",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-5a44172343f70dd8c1738ef3"
+      ],
+      "attributes": {
+        "legacy_chain_id": "data_center_power_cooling",
+        "legacy_segment_id": "liquid_cooling_systems"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-300376-cold_plate_cooling",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sz-300376",
+      "to_id": "product:cold_plate_cooling",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-3edf4a1e76d1ae28cc205833"
+      ],
+      "attributes": {
+        "legacy_chain_id": "data_center_power_cooling",
+        "legacy_segment_id": "liquid_cooling_systems"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-002371-hybrid_bonders",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sz-002371",
+      "to_id": "equipment:hybrid_bonders",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-b9b66663bb71bc561264471a"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "packaging_equipment"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-688072-hybrid_bonders",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sh-688072",
+      "to_id": "equipment:hybrid_bonders",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-af722f6e5d0bfd06ec13de88"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "packaging_equipment"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-301629-wafer_probers",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sz-301629",
+      "to_id": "equipment:wafer_probers",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-41f6f460a8d17968414d290e"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "packaging_equipment"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-300604-wafer_probers",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sz-300604",
+      "to_id": "equipment:wafer_probers",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-8ce8eadaf4dd2c464c1bd694"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "packaging_equipment"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-688328-wafer_probers",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sh-688328",
+      "to_id": "equipment:wafer_probers",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-3a2915c9462c545b4adca71b"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "packaging_equipment"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-301629-test_handlers",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sz-301629",
+      "to_id": "equipment:test_handlers",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-41f6f460a8d17968414d290e"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "packaging_equipment"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sz-300604-test_handlers",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sz-300604",
+      "to_id": "equipment:test_handlers",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-8ce8eadaf4dd2c464c1bd694"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "packaging_equipment"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-688328-test_handlers",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:cn-sh-688328",
+      "to_id": "equipment:test_handlers",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-3a2915c9462c545b4adca71b"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "packaging_equipment"
+      }
+    },
+    {
+      "id": "relation:issuer_element:cn-sh-688825-dram_modules",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sh-688825",
+      "to_id": "component:dram_modules",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:cxmt-dram-products-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "dram_nand"
+      }
+    },
+    {
+      "id": "relation:issuer_element:sec-cik-0001616533-dram_modules",
+      "relation_type": "issuer_provides",
+      "from_id": "issuer:sec-cik-0001616533",
+      "to_id": "component:dram_modules",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:structure-67030f7a3a25ef53e171f515"
+      ],
+      "attributes": {
+        "legacy_chain_id": "advanced_packaging_memory",
+        "legacy_segment_id": "dram_nand"
+      }
+    }
+  ]
+}

@@ -1310,6 +1310,50 @@ button:disabled {
   font-weight: 690;
 }
 
+.txCompanyBrief {
+  color: var(--tx-body);
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.txCompanyBrief summary {
+  cursor: pointer;
+  color: var(--tx-primary-hover);
+  font-weight: 650;
+}
+
+.txCompanyBrief h3,
+.txCompanyBrief > p {
+  margin: 12px 0 0;
+}
+
+.txCompanyBrief article {
+  margin-top: 12px;
+  border-bottom: 1px solid var(--tx-line-soft);
+}
+
+.txCompanyBrief article p {
+  margin: 4px 0;
+}
+
+.txCompanyBrief time {
+  color: var(--tx-muted);
+}
+
+.txCompanyBrief a,
+.txCompanyBrief button {
+  color: var(--tx-primary-hover);
+  font-size: 12px;
+}
+
+.txCompanyBrief button {
+  display: block;
+  padding: 8px 0;
+  background: none;
+  border: 0;
+}
+
 .txSectionHeading {
   display: flex;
   gap: 10px;
@@ -1339,6 +1383,26 @@ button:disabled {
   font-size: 10px;
   line-height: 1.5;
 }
+
+.txSubElements {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.txSubElements button {
+  background: none;
+  border: 0;
+  padding: 5px 0;
+  color: #1659a5;
+  font: inherit;
+  cursor: pointer;
+}
+
+.txSubElements button:hover { text-decoration: underline; }
 
 .txContextSection > em {
   display: inline-block;
@@ -2898,6 +2962,15 @@ textarea:focus-visible {
   min-width: 0;
   display: grid;
   gap: 2px;
+}
+
+.txWatchlistItems button > .txWatchStatus {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--tx-primary-hover);
+  font-size: 11px;
 }
 
 .txWatchlistItems strong,

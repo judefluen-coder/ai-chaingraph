@@ -9,8 +9,11 @@ const report = researchQuality(graph, new Date(), profiles);
 const output = resolve(root, "output");
 await mkdir(output, { recursive: true });
 await writeFile(resolve(output, "research-quality.json"), JSON.stringify(report, null, 2) + "\n");
-const { weekly, monthly, topics, ...metrics } = report;
+const { weekly, monthly, topics, structure, ...metrics } = report;
 console.log(metrics);
+console.log("Industry elements / subnodes / dependencies / distinct claims / documents / shared evidence only:",
+  structure.elements, structure.subnodes, structure.dependencies, structure.distinct_claims, structure.distinct_documents, structure.shared_only);
+if (structure.errors.length) throw new Error(structure.errors.join("\n"));
 if (weekly.stale_profiles.length) console.warn("Profiles withheld pending review:", weekly.stale_profiles);
 console.table(topics);
 console.log("Review leads only; check official documents before importing. Full queue: output/research-quality.json");

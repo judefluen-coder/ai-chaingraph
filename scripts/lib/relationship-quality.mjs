@@ -86,9 +86,10 @@ export function promoteEvidenceBackedFallbacks(graph) {
   const claimsById = new Map(graph.claims.map((claim) => [claim.id, claim]));
   const sourcesById = new Map(graph.source_documents.map((source) => [source.id, source]));
   const entityTypesById = new Map(graph.entities.map((entity) => [entity.id, entity.entity_type]));
+  const children = new Set(graph.entities.filter(e => e.attributes?.anchor_role === "sub_element").map(e => e.id));
   const anchorBySegment = new Map(
     graph.relations
-      .filter((relation) => relation.relation_type === "segment_has_element")
+      .filter((relation) => relation.relation_type === "segment_has_element" && !children.has(relation.to_id))
       .map((relation) => [relation.from_id, relation.to_id]),
   );
   const promotionsByType = {};

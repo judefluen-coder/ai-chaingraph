@@ -1,5 +1,6 @@
 import { buildDetailModel, createGraphViewIndex, searchTransmissionGraph } from "../../src/lib/transmissionViewModel.js";
 import { isSemanticReviewPending } from "../../src/lib/semanticReview.js";
+import { structureQuality } from "./structure-quality.mjs";
 import { INVESTMENT_CONTEXT, SPECIFIC_RELATION_TYPES } from "./relationship-quality.mjs";
 import { nextWeeklyCheckAt } from "./weekly-schedule.mjs";
 import { resolveProfiles } from "../../agent/profiles.mjs";
@@ -8,6 +9,8 @@ const focus = [
   ["HBM", "component:hbm"], ["GPU", "product:ai_accelerators"],
   ["CPO", "component:cpo_silicon_photonics"], ["先进制程", "product:advanced_foundry"],
   ["液冷", "product:liquid_cooling_systems"], ["机器人", "product:industrial_service_robots"],
+  ["灵巧手", "component:dexterous_hands"], ["CDU", "equipment:coolant_distribution_units"],
+  ["混合键合", "equipment:hybrid_bonders"], ["DIMM", "component:dram_modules"],
 ];
 
 // A stable window within each Shanghai review week. Never treat a queue entry as evidence.
@@ -20,6 +23,7 @@ export function rotate(items, period, count) {
 
 export function researchQuality(graph, now, profiles = []) {
   const index = createGraphViewIndex(graph);
+  const { sharedOnly, ...structure } = structureQuality(graph, index);
   const { available, stale } = resolveProfiles(graph, profiles);
   const covered = new Set(profiles.map(p => p.issuer_id));
   const candidates = [];
@@ -71,7 +75,7 @@ export function researchQuality(graph, now, profiles = []) {
     sources: [...new Set((r.claim_ids || []).map(id => index.sourcesById.get(index.claimsById.get(id)?.source_document_id)?.url))],
   });
   const sparse = graph.meta.quality.sparse_segments.map(segment => {
-    const element = index.elements.find(item => index.segmentRelationByElement.get(item.id)?.from_id === segment.segment_id);
+    const element = index.entitiesById.get(index.transmission.primaryElementBySegment.get(segment.segment_id));
     const members = index.issuerIdsByElement.get(element?.id);
     const terms = [...new Set([segment.name, ...(element?.aliases || []),
       ...focus.filter(([, id]) => id === element?.id).map(([query]) => query)])];
@@ -94,9 +98,13 @@ export function researchQuality(graph, now, profiles = []) {
     source_cutoff: graph.meta.refresh.source_cutoff_date,
     issuers: index.issuers.length, single_mapping: singleMapping, single_document: singleSource,
     issuers_with_nonpending_specific: nonPending, pending_relations: pending.length,
-    missing_evidence: missing, topics,
+    missing_evidence: missing, topics, structure,
     profile_count: available.size, multi_document_leads: candidates.length,
     weekly: {
+      review_backbone: rotate(sharedOnly, week, 8).map(r => ({
+        id: r.id, from: index.entitiesById.get(r.from_id)?.name, to: index.entitiesById.get(r.to_id)?.name,
+        sources: r.claim_ids.map(id => index.sourcesById.get(index.claimsById.get(id)?.source_document_id)?.url),
+      })),
       stale_profiles: stale,
       review_profiles: rotate([...available.values()].map(p => ({
         id: p.issuer_id, name: p.name, follow_up: p.follow_up,

@@ -1,6 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { SPECIFIC_RELATION_TYPES } from "./relationship-quality.mjs";
+import { dependencyRelationTypes } from "../../src/lib/transmissionGraph.js";
 
 const NEW_ENTITY_TYPES = new Set(["issuer", "security"]);
 
@@ -56,7 +57,7 @@ export async function readApprovedCandidateBatches(projectRoot) {
 export function assertCandidateBatchApplied(graph, batch, archivedRelationIds = new Set()) {
   const filename = batch.filename || batch.batch_id;
   const collections = [
-    [graph.entities, batch.entities || [], "entity"],
+    [graph.entities, [...batch.entities || [], ...batch.industry_elements || []], "entity"],
     [graph.source_documents, batch.source_documents || [], "source"],
     [graph.claims, batch.claims || [], "claim"],
   ];
@@ -69,6 +70,16 @@ export function assertCandidateBatchApplied(graph, batch, archivedRelationIds = 
   }
 
   const relationsById = new Map(graph.relations.map((relation) => [relation.id, relation]));
+  for (const edge of batch.industry_relations || []) {
+    const actual = relationsById.get(edge.id);
+    invariant(actual && sameRecord({ ...actual, claim_ids: edge.claim_ids }, edge)
+      && (edge.claim_ids || []).every(id => actual.claim_ids?.includes(id)), `${filename}: industry relation ${edge.id} differs from its approved batch.`);
+  }
+  for (const patch of batch.backbone_evidence || []) {
+    const actual = relationsById.get(patch.relation_id);
+    invariant(dependencyRelationTypes.has(actual?.relation_type) && patch.claim_ids.every(id => actual.claim_ids?.includes(id)),
+      `${filename}: missing approved evidence for ${patch.relation_id}.`);
+  }
   for (const relation of batch.relations || []) {
     if (archivedRelationIds.has(relation.id)) {
       invariant(!relationsById.has(relation.id), `${filename}: archived relation ${relation.id} is still published.`);
@@ -88,6 +99,51 @@ export function assertCandidateBatchApplied(graph, batch, archivedRelationIds = 
     const source = graph.source_documents.find((item) => item.id === replacement.source_document_id);
     invariant(replacement.reason && source?.issuer_id === replacement.relation.from_id, `${filename}: replaced relation ${replacement.relation.id} needs its issuer's review source and reason.`);
     invariant(replacement.relation.claim_ids?.some((id) => graph.claims.find((claim) => claim.id === id)?.source_document_id === source.id), `${filename}: replaced relation ${replacement.relation.id} must retain its original evidence.`);
+  }
+}
+
+function validateIndustryBatch(graph, batch, entityTypes, claims, sources) {
+  const { industry_elements: elements = [], industry_relations: edges = [], backbone_evidence: patches = [] } = batch;
+  if (!elements.length && !edges.length && !patches.length) return;
+  const key = r => JSON.stringify([r.from_id, r.relation_type, r.to_id]);
+  const known = new Map(graph.relations.map(r => [key(r), r.id]));
+  const byId = new Map(graph.relations.map(r => [r.id, r]));
+  const anchors = new Map(graph.entities.filter(e => e.attributes?.anchor_role === "segment_transmission_anchor")
+    .map(e => [e.attributes.segment_id, e]));
+  const children = new Set(elements.map(e => e.id));
+  invariant(children.size === elements.length, "Duplicate industry element.");
+  for (const e of elements) {
+    const { segment_id, chain_id, anchor_role } = e.attributes || {};
+    const anchor = anchors.get(segment_id);
+    const membership = edges.filter(r => r.relation_type === "segment_has_element" && r.to_id === e.id);
+    invariant(anchor_role === "sub_element" && e.name && e.name_en && e.id?.startsWith(e.entity_type + ":")
+      && ["component", "equipment", "product", "material", "service"].includes(e.entity_type)
+      && anchor && anchor.attributes.chain_id === chain_id && membership.length === 1
+      && membership[0].from_id === "segment:" + segment_id, `Invalid parent for ${e.id}.`);
+    invariant(batch.relations?.some(r => r.to_id === e.id && SPECIFIC_RELATION_TYPES.has(r.relation_type))
+      && edges.some(r => dependencyRelationTypes.has(r.relation_type) && [r.from_id, r.to_id].includes(e.id)),
+      `${e.id} needs a company and a dependency.`);
+    entityTypes.set(e.id, e.entity_type);
+  }
+  const typedIds = new Set([...graph.relations.filter(r => r.relation_type === "segment_has_element").map(r => r.to_id), ...children]);
+  function verifyEvidence(ids, label) {
+    invariant(ids?.length && ids.every(id => sources.get(claims.get(id)?.source_document_id)?.url?.startsWith("https://")),
+      `Missing industry evidence for ${label}.`);
+  }
+  for (const r of edges) {
+    invariant(r.id && (!known.has(key(r)) || known.get(key(r)) === r.id), `Duplicate industry edge ${r.id}.`);
+    known.set(key(r), r.id);
+    if (r.relation_type === "segment_has_element") {
+      invariant(children.has(r.to_id) && entityTypes.get(r.from_id) === "segment", `Invalid membership ${r.id}.`);
+      continue;
+    }
+    invariant(dependencyRelationTypes.has(r.relation_type) && typedIds.has(r.from_id) && typedIds.has(r.to_id)
+      && r.from_id !== r.to_id && r.relation_summary && r.relation_summary_en, `Invalid dependency ${r.id}.`);
+    verifyEvidence(r.claim_ids, r.id);
+  }
+  for (const patch of patches) {
+    invariant(dependencyRelationTypes.has(byId.get(patch.relation_id)?.relation_type), `Unknown dependency ${patch.relation_id}.`);
+    verifyEvidence(patch.claim_ids, patch.relation_id);
   }
 }
 
@@ -120,6 +176,7 @@ export function applyCandidateBatch(graph, batch) {
   const knownClaimIds = new Set(graph.claims.map((claim) => claim.id).concat(pendingClaims.map((claim) => claim.id)));
   const sourcesById = new Map(graph.source_documents.concat(pendingSources).map((source) => [source.id, source]));
   const claimsById = new Map(graph.claims.concat(pendingClaims).map((claim) => [claim.id, claim]));
+  validateIndustryBatch(graph, batch, entityTypes, claimsById, sourcesById);
 
   for (const source of pendingSources) {
     invariant(/^https:\/\//.test(source.url || ""), `${filename}: source ${source.id} must use HTTPS.`);
@@ -201,7 +258,7 @@ export function applyCandidateBatch(graph, batch) {
   let claimsAdded = 0;
   let relationsAdded = 0;
   let relationsWithdrawn = 0;
-  for (const entity of pendingEntities) {
+  for (const entity of pendingEntities.concat(batch.industry_elements || [])) {
     const added = addOrConfirm(graph.entities, entity, "entity");
     entitiesAdded += Number(added);
     issuersAdded += Number(added && entity.entity_type === "issuer");
@@ -209,6 +266,16 @@ export function applyCandidateBatch(graph, batch) {
   }
   for (const source of pendingSources) sourcesAdded += Number(addOrConfirm(graph.source_documents, source, "source"));
   for (const claim of pendingClaims) claimsAdded += Number(addOrConfirm(graph.claims, claim, "claim"));
+  for (const edge of batch.industry_relations || []) relationsAdded += Number(addOrConfirm(graph.relations, edge, "industry relation"));
+  let enriched = 0;
+  for (const patch of batch.backbone_evidence || []) {
+    const edge = graph.relations.find(r => r.id === patch.relation_id);
+    const ids = [...new Set([...patch.claim_ids, ...edge.claim_ids])];
+    if (ids.length !== edge.claim_ids.length) {
+      edge.claim_ids = ids;
+      enriched++;
+    }
+  }
   for (const relation of pendingRelations) {
     if (relation.replaces_relation_id) {
       graph.relations = graph.relations.filter((existing) => existing.id !== relation.replaces_relation_id);
@@ -222,5 +289,5 @@ export function applyCandidateBatch(graph, batch) {
       return false;
     });
   }
-  return { entitiesAdded, issuersAdded, securitiesAdded, sourcesAdded, claimsAdded, relationsAdded, relationsWithdrawn };
+  return { entitiesAdded, issuersAdded, securitiesAdded, sourcesAdded, claimsAdded, relationsAdded, relationsWithdrawn, ...(enriched && { enriched }) };
 }

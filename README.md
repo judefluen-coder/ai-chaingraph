@@ -9,7 +9,7 @@
 
 [GitHub Pages 在线体验](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites 备用入口](https://ai-chaingraph.judefluen.chatgpt.site/) · [English](README.en.md)
 
-[![Product](https://img.shields.io/badge/product-v1.5.0-1659a5)](package.json)
+[![Product](https://img.shields.io/badge/product-v1.7.0-1659a5)](package.json)
 [![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
@@ -22,7 +22,26 @@
 
 > AI-ChainGraph 不是“AI 概念股名单”，也不回答“应该买什么”。它回答的是：**一家公司在 AI 产业链中具体做什么、处在哪一环、上下游如何连接，以及这个判断来自哪里。**
 
-## v1.5.0：让 Agent 带着出处回答
+## v1.7.0：从大类走到具体零部件
+
+以前搜「灵巧手」只能找到机器人核心部件。现在可以直接看**哪些公司披露过灵巧手、哪些还在做样品，以及它会用到什么电机和传感器**。
+
+| 搜索 | 沿图谱继续看 |
+| --- | --- |
+| **灵巧手** | 上游看空心杯电机和六维力传感器；点宇树科技或威孚高科，核对研发与试样披露。 |
+| **CDU** | 从冷却液分配单元到冷板式液冷，再到 AI 服务器。 |
+| **混合键合设备** | 沿 HBM 到 GPU 与 AI 加速器，区分设备、存储和集成。 |
+| **DIMM** | 查看 DRAM 内存模组，核对长鑫科技的产品范围。 |
+
+保留 111 个原环节，新增 **15 个细分节点、38 条公司映射、21 条产业关系**，给 12 条旧关系补了更具体的出处。[本批数据](data/weekly-candidates/2026-12-22-structure.batch.json)来自已有资料的复核，不是新增上市或新公告。父节点的公司不会自动进入细分名单，节点之间有路径也不代表公司之间有订单。
+
+### 看懂一家公司，记住下次查什么
+
+搜索 **宇树科技**，在公司详情的产业位置下方展开 **研究档案**。每条判断旁都有披露日期和原始材料，还能点「查看关系」核对证据。
+
+加入观察后，在研究备注里设置「下次复核」。左侧观察列表会提示到期复查和近 7 天的图谱修订。修订按审核记录统计，不是公司新闻。名单和备注只保存在当前浏览器、当前站点，两个网址不会自动同步。
+
+### 让 Agent 带着出处回答
 
 | 想问什么 | 现在能查到什么 |
 | --- | --- |
@@ -34,9 +53,9 @@
 
 ### 一家公司，能确认到哪一步？
 
-长鑫披露的 DRAM 产品能不能算 HBM？宇树做整机，也做哪些部件？首批 **20 家深度档案** 把业务主体、产品、阶段和证据放在一起，每家引用至少两份公开材料，列出不能推断的结论和下一步核对项。
+长鑫披露的 DRAM 产品能不能算 HBM？宇树做整机，也做哪些部件？本版 **30 家深度档案** 把业务主体、产品、阶段和证据放在一起，每家引用至少两份公开材料，列出不能推断的结论和下一步核对项。
 
-在仓库运行 `npm run research:profiles -- 长鑫`，或[先看样例和筛选方法](docs/RESEARCH_PROFILES.md)。深度档案是本地研究功能，网站沿用原有布局。
+在仓库运行 `npm run research:profiles -- 长鑫`，或[先看样例和筛选方法](docs/RESEARCH_PROFILES.md)。网页和 Agent 复用同一批档案，未建档公司仍可查看基础关系。
 
 ### 搜到公司，不等于证实业务
 
@@ -49,7 +68,7 @@
 <!-- snapshot-summary:start -->
 | 上市发行人 | 产业链 / 环节 | 公司产业映射 | 具体动作关系 | 公开证据来源 |
 | ---: | ---: | ---: | ---: | ---: |
-| **4,552** | **12 / 111** | **6,625** | **6,003（93.3% 公司）** | **4,653** |
+| **4,552** | **12 / 111** | **6,663** | **6,043（93.4% 公司）** | **4,653** |
 
 - 数据版本：**v1.2.0**
 - 最近核验：**2026-12-21**
@@ -65,7 +84,7 @@
 
 | 研究任务 | AI-ChainGraph 提供的能力 |
 | --- | --- |
-| 从产业寻找公司 | 从 12 条产业链进入 111 个细分环节，查看相关 A 股和美股上市公司 |
+| 从产业寻找公司 | 从 12 条产业链进入 111 个环节、126 个产业节点，查看相关 A 股和美股上市公司 |
 | 从公司反查产业位置 | 按公司名称或股票代码搜索，查看产品、部件、材料、设备、服务与应用映射 |
 | 对比几家公司的业务位置 | 公司详情中打开“公司对比”，选择最多 4 家公司，比较动作、共同位置和来源日期，分享可恢复的对比链接 |
 | 追踪上下游传导 | 对任意节点进行上游、下游或双向 1 / 3 / 5 跳展开 |

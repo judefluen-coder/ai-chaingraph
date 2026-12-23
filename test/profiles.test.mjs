@@ -3,10 +3,29 @@ import test from "node:test";
 import { loadDataset, parseDataset } from "../agent/dataset.mjs";
 import { filterProfiles, resolveProfiles } from "../agent/profiles.mjs";
 import { researchQuality } from "../scripts/lib/research-quality.mjs";
+import { watchlistStatus } from "../src/lib/watchlist.js";
 
 const { graph, profiles } = await loadDataset();
 const { available } = resolveProfiles(graph, profiles);
 const micron = "issuer:sec-cik-0000723125";
+
+test("browser briefs mirror only currently available research profiles", async () => {
+  const { history } = await loadDataset();
+  assert.ok(profiles.length >= 30);
+  assert.deepEqual(history.research_profiles, Object.fromEntries(available));
+});
+
+test("review dates are local and graph revisions use a rolling seven-day window", () => {
+  const now = new Date(2026, 11, 23, 0, 5).getTime();
+  const records = [{ issuer_id: "a", next_review_at: "2026-12-23" }, { issuer_id: "b", next_review_at: "" }];
+  const events = [-7, -8, 0, 1].map(days => ({ issuer_id: "a", recorded_at: new Date(now + days * 86400000).toISOString() }));
+  const [due, other] = watchlistStatus(records, { events }, now);
+  assert.ok(due.reviewDue && !other.reviewDue);
+  assert.equal(due.recentChanges, 2);
+  assert.equal(other.recentChanges, 0);
+  assert.equal(watchlistStatus(records, null, now)[0].recentChanges, null);
+  assert.equal(records[0].reviewDue, undefined);
+});
 
 test("pilot records require distinct documents and role/stage must match one finding", () => {
   assert.ok(profiles.length >= 20);

@@ -1,0 +1,214 @@
+{
+  "batch_id": "weekly-2026-12-22-light-research",
+  "review_status": "approved",
+  "reviewer": "codex:official-evidence-audit",
+  "reviewed_at": "2026-12-22T09:06:25.626Z",
+  "entities": [],
+  "source_documents": [],
+  "claims": [
+    {
+      "id": "claim:henghe-gearbox-20261222",
+      "source_document_id": "source:fc24463bbcf9e83f11e5b704",
+      "excerpt": "2025 年报 PDF 第 10 页：公司研发制造精密零组件，产品包括用于扫地机器人的高精度齿轮箱及驱动系统。",
+      "excerpt_en": "2025 report, PDF p. 10: the manufacturer lists precision gearboxes and drive systems for robotic vacuums.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T09:06:25.626Z"
+    },
+    {
+      "id": "claim:xingdesheng-motor-20261222",
+      "source_document_id": "source:01def5a03fbcf794186f43bb",
+      "excerpt": "2025 年报 PDF 第 11 页：公司生产微特电机，直流无刷电机的终端应用包括扫地机器人。",
+      "excerpt_en": "2025 report, PDF p. 11: the company manufactures motors including brushless DC motors for robotic vacuums.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T09:06:25.626Z"
+    },
+    {
+      "id": "claim:qifan-robot-cable-20261222",
+      "source_document_id": "source:673a9b3de38d1f8b4d3fb460",
+      "excerpt": "2025 年报第 15 页：技术中心改进工业机器人柔性电缆并进行机械性能测试，启用 QFRM 型号拓展市场。",
+      "excerpt_en": "2025 report p. 15: the technical center improved and tested flexible industrial robot cables; QFRM identifies the product line.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T09:06:25.626Z"
+    },
+    {
+      "id": "claim:allegro-power-ic-20261222",
+      "source_document_id": "source:f08c771bf7eaf594290b5c09",
+      "excerpt": "2026 财年 10-K 的 Business 部分：公司设计专用功率 IC，用于电机控制、电源转换及调节。",
+      "excerpt_en": "FY2026 Form 10-K, Business: Allegro designs application-specific power ICs for motor control and power conversion and regulation.",
+      "language": "zh",
+      "reviewed_at": "2026-12-22T09:06:25.626Z"
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation:issuer_element:henghe-gearbox-20261222",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sz-300539",
+      "to_id": "component:robotics_components",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:henghe-gearbox-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      },
+      "replaces_relation_id": "relation:issuer_segment_fallback:08cc8a7749b16e5305ec65e3"
+    },
+    {
+      "id": "relation:issuer_element:xingdesheng-motor-20261222",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sh-603344",
+      "to_id": "component:robotics_components",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:xingdesheng-motor-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      },
+      "replaces_relation_id": "relation:issuer_segment_fallback:2005eaff6c9be4088425a8a3"
+    },
+    {
+      "id": "relation:issuer_element:qifan-robot-cable-20261222",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:cn-sh-605222",
+      "to_id": "component:robotics_components",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:qifan-robot-cable-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "ai_devices_robotics",
+        "legacy_segment_id": "robotics_components"
+      },
+      "replaces_relation_id": "relation:issuer_segment_fallback:0b5218e3cc460c97635d4f64"
+    },
+    {
+      "id": "relation:issuer_element:allegro-power-ic-20261222",
+      "relation_type": "issuer_develops",
+      "from_id": "issuer:sec-cik-0000866291",
+      "to_id": "component:power_semiconductors",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:allegro-power-ic-20261222"
+      ],
+      "attributes": {
+        "legacy_chain_id": "data_center_power_cooling",
+        "legacy_segment_id": "power_semiconductors"
+      },
+      "replaces_relation_id": "relation:issuer_segment_fallback:e921cca8b85d51345974b999"
+    }
+  ],
+  "replaced_relations": [
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:08cc8a7749b16e5305ec65e3",
+        "relation_type": "issuer_integrates",
+        "from_id": "issuer:cn-sz-300539",
+        "to_id": "component:robotics_components",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:f01502790cd276c10b291d82"
+        ],
+        "attributes": {
+          "mapping_precision": "evidence_typed_anchor",
+          "legacy_chain_id": "ai_devices_robotics",
+          "legacy_segment_id": "robotics_components",
+          "candidate_element_id": "component:robotics_components",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "evidence_action_resolved",
+          "promoted_from_relation_type": "issuer_participates_in_segment",
+          "promoted_from_target_id": "segment:robotics_components",
+          "promotion_rule": "integration-action-v1",
+          "promotion_version": "2"
+        }
+      },
+      "source_document_id": "source:fc24463bbcf9e83f11e5b704",
+      "reason": "齿轮箱是公司制造的部件，扫地机器人是应用场景，并非整机集成证据。",
+      "reason_en": "Making gearboxes for robotic vacuums does not establish system integration."
+    },
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:2005eaff6c9be4088425a8a3",
+        "relation_type": "issuer_integrates",
+        "from_id": "issuer:cn-sh-603344",
+        "to_id": "component:robotics_components",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:f0d8c8b45efadede530373f2"
+        ],
+        "attributes": {
+          "mapping_precision": "evidence_typed_anchor",
+          "legacy_chain_id": "ai_devices_robotics",
+          "legacy_segment_id": "robotics_components",
+          "candidate_element_id": "component:robotics_components",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "evidence_action_resolved",
+          "promoted_from_relation_type": "issuer_participates_in_segment",
+          "promoted_from_target_id": "segment:robotics_components",
+          "promotion_rule": "integration-action-v1",
+          "promotion_version": "2"
+        }
+      },
+      "source_document_id": "source:01def5a03fbcf794186f43bb",
+      "reason": "年报明确生产主体是电机厂商，不能由终端用途推断集成业务。",
+      "reason_en": "The issuer manufactures motors. Their end use is not an integration claim."
+    },
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:0b5218e3cc460c97635d4f64",
+        "relation_type": "issuer_participates_in_segment",
+        "from_id": "issuer:cn-sh-605222",
+        "to_id": "segment:robotics_components",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:29e11210f6a42421915a20a8"
+        ],
+        "attributes": {
+          "mapping_precision": "segment_fallback",
+          "legacy_chain_id": "ai_devices_robotics",
+          "legacy_segment_id": "robotics_components",
+          "candidate_element_id": "component:robotics_components",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "segment_fallback"
+        }
+      },
+      "source_document_id": "source:673a9b3de38d1f8b4d3fb460",
+      "reason": "技术改进和测试支持部件研发，不推断批量供货或客户。",
+      "reason_en": "Development and testing support a narrower role without implying volume orders."
+    },
+    {
+      "relation": {
+        "id": "relation:issuer_segment_fallback:e921cca8b85d51345974b999",
+        "relation_type": "issuer_participates_in_segment",
+        "from_id": "issuer:sec-cik-0000866291",
+        "to_id": "segment:power_semiconductors",
+        "relation_basis": "official_disclosure",
+        "evidence_level": "L1",
+        "claim_ids": [
+          "claim:593cd50594bd91e6106aa058"
+        ],
+        "attributes": {
+          "mapping_precision": "segment_fallback",
+          "legacy_chain_id": "data_center_power_cooling",
+          "legacy_segment_id": "power_semiconductors",
+          "candidate_element_id": "component:power_semiconductors",
+          "typed_resolution_status": "unresolved_no_direct_term",
+          "migration_resolution": "pending_typed_element"
+        }
+      },
+      "source_document_id": "source:f08c771bf7eaf594290b5c09",
+      "reason": "明确设计功率 IC，不推断特定客户采购或自产晶圆。",
+      "reason_en": "IC design does not establish a named customer or internal wafer fabrication."
+    }
+  ]
+}

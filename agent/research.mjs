@@ -126,8 +126,14 @@ export function createResearch(dataset, { now = Date.now } = {}) {
     }
     // Use the website's element membership (including broad segment fallbacks), then deduplicate before paging.
     const rows = new Map();
+    const hierarchy = {};
     for (const element of elements) {
-      for (const { issuer, securities, mapping } of buildDetailModel(current, element.id, { locale, market }).relatedIssuers) {
+      const detail = buildDetailModel(current, element.id, { locale, market });
+      if (element.id === industry_id) {
+        hierarchy.parent_element = detail.parentElement ? entity(detail.parentElement.id, locale) : null;
+        hierarchy.sub_elements = detail.subElements.map(child => entity(child.id, locale));
+      }
+      for (const { issuer, securities, mapping } of detail.relatedIssuers) {
         const status = isSemanticReviewPending(mapping) ? "pending"
           : mapping.relation_type === "issuer_participates_in_segment" ? "broad" : "specific";
         if (interpretation !== "all" && interpretation !== status) continue;
@@ -141,7 +147,7 @@ export function createResearch(dataset, { now = Date.now } = {}) {
       }
     }
     const sorted = [...rows.values()].sort((a, b) => a.issuer.name.localeCompare(b.issuer.name, locale === "zh" ? "zh-CN" : "en"));
-    return { industry: node, market, interpretation, ...page(sorted, offset, limit),
+    return { industry: node, ...hierarchy, market, interpretation, ...page(sorted, offset, limit),
       meaning: "Recorded mappings only. Broad and pending positions are not verified actions. Specific does not mean independently verified." };
   }
 
