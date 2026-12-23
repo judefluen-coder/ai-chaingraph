@@ -4,7 +4,7 @@ import { structureQuality } from "./structure-quality.mjs";
 import { INVESTMENT_CONTEXT, SPECIFIC_RELATION_TYPES } from "./relationship-quality.mjs";
 import { nextWeeklyCheckAt } from "./weekly-schedule.mjs";
 import { resolveProfiles } from "../../agent/profiles.mjs";
-import { commercialIndex } from "../../src/lib/commercial.js";
+import { commercialIndex, commercialNetwork } from "../../src/lib/commercial.js";
 import { validateCommercial } from "./commercial-quality.mjs";
 
 const focus = [
@@ -100,6 +100,10 @@ export function researchQuality(graph, now, profiles = []) {
   const links = records.filter(r => r.type !== "product");
   const trades = links.filter(r => ["supply", "contract"].includes(r.type));
   const single = links.filter(r => r.confirmation === "single");
+  const endpoints = new Set(links.flatMap(r => [r.from_id, r.to_id]));
+  const paths = [...endpoints].flatMap(id => commercialNetwork(graph, id, { depth: 2, direction: "downstream" }));
+  const linked = new Set(links.filter(r => !r.archived && r.product_id).map(r => r.product_id));
+  const thinNetwork = [...endpoints].filter(id => new Set(commercialNetwork(graph, id).map(r => r.end)).size <= 1);
   const checkRecord = r => ({ id: r.id, name: r.name, type: r.type, reviewed_on: r.reviewed_on,
     through: r.through, locator: r.locator, sources: r.evidence.map(s => s.url) });
   const nextMonth = new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth() + 1, 1)).toISOString().slice(0, 7);
@@ -110,7 +114,12 @@ export function researchQuality(graph, now, profiles = []) {
     commercial: {
       products: products.length, disclosed_links: links.length, archived_links: links.filter(r => r.archived).length,
       supply_or_contract: trades.length, pairs: new Set(links.map(r => [r.from_id, r.to_id].sort().join("|"))).size,
-      single: single.length, both: links.length - single.length,
+      companies: endpoints.size, product_companies: new Set(products.map(r => r.from_id)).size,
+      linked_products: products.filter(p => linked.has(p.id)).length,
+      two_hop_paths: new Set(paths.map(p => [p.first.from_id, p.via, p.end].join("|"))).size,
+      single: single.length, both: links.filter(r => r.confirmation === "both").length,
+      independent: links.filter(r => r.confirmation === "independent").length,
+      thin_companies: thinNetwork.length,
       with_evidence: links.filter(r => r.evidence.length && r.locator).length,
     },
     source_cutoff: graph.meta.refresh.source_cutoff_date,
@@ -120,10 +129,16 @@ export function researchQuality(graph, now, profiles = []) {
     profile_count: available.size, multi_document_leads: candidates.length,
     weekly: {
       review_products: rotate(products, week, 5).map(checkRecord),
+      seek_product_links: rotate(products.filter(p => !linked.has(p.id)), week, 5).map(checkRecord),
+      expand_network: rotate(thinNetwork.map(id => ({ id, name: index.entitiesById.get(id).name })), week, 8),
+      verify_paths: rotate(paths.map(p => ({ ...p, id: p.first.id + "|" + p.second.id })), week, 4)
+        .map(p => [checkRecord(p.first), checkRecord(p.second)]),
+      verify_sources: rotate([...new Set(records.flatMap(r => r.evidence.map(s => s.url)))].map(id => ({ id })), week, 10)
+        .map(item => item.id),
       seek_counterparty: rotate(single.filter(r => !r.archived), week, 8).map(checkRecord),
       check_expiry: records.filter(r => !r.archived && r.through && r.through <= nextMonth).map(checkRecord),
       commercial_leads_only: rotate(leads, week, 8).map(c => ({
-        id: c.id, url: index.sourcesById.get(c.source_document_id).url, excerpt: c.excerpt || c.excerpt_en,
+        id: c.id, confirmation: "candidate", url: index.sourcesById.get(c.source_document_id).url, excerpt: c.excerpt || c.excerpt_en,
       })),
       review_backbone: rotate(sharedOnly, week, 8).map(r => ({
         id: r.id, from: index.entitiesById.get(r.from_id)?.name, to: index.entitiesById.get(r.to_id)?.name,

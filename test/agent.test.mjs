@@ -73,7 +73,7 @@ test("real stdio handshake and research workflow", { timeout: 30000 }, async () 
   try {
     await client.connect(new StdioClientTransport({ command: process.execPath, args: [resolve("agent/server.mjs")] }));
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 12);
+    assert.equal(tools.length, 15);
     assert.ok(tools.every(tool => tool.annotations.readOnlyHint && !tool.annotations.destructiveHint));
     async function call(name, args = {}) {
       const response = await client.callTool({ name, arguments: args });
@@ -95,6 +95,16 @@ test("real stdio handshake and research workflow", { timeout: 30000 }, async () 
     assert.equal(twoHop.via, sku.from.id);
     assert.equal(twoHop.first.confirmation, "single");
     assert.ok(twoHop.first.identity_only);
+    const components = (await call("get_product_context", { ...pin, product_id: "sku:t1x" })).result.items;
+    assert.ok(components.some(i => i.kind === "component" && i.target.id === "sku:en1"));
+    const root = "issuer:sec-cik-0001795589";
+    const routes = (await call("get_commercial_network", { ...pin, issuer_id: root, depth: 2 })).result;
+    assert.equal(routes.items[0].second.id, twoHop.second.id);
+    const pairs = (await call("compare_commercial_links", { ...pin, issuer_ids: [root, twoHop.end] })).result;
+    assert.ok(pairs.items.some(i => i.kind === "path" && i.via.id === sku.from.id));
+    assert.ok(!pairs.items.some(i => i.kind === "direct"));
+    const link = (await call("get_relation_evidence", { ...pin, relation_id: twoHop.first.id })).result;
+    assert.equal(link.evidence.items[0].source.url, twoHop.first.evidence[0].url);
     assert.equal(client.getServerVersion().version, status.dataset.product_version);
     const industry = await call("search_entities", { ...pin, query: "HBM", kind: "industry" });
     const industry_id = industry.result.items[0].id;

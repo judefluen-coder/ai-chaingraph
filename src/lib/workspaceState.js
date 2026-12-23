@@ -1,4 +1,5 @@
 import { normalizeComparisonIds } from "./companyComparison.js";
+import { commercialTypes } from "./commercial.js";
 
 const VALID_MARKETS = new Set(["all", "a_share", "us"]);
 const VALID_DIRECTIONS = new Set(["upstream", "downstream", "both"]);
@@ -11,8 +12,16 @@ export function parseWorkspaceSearch(search = "") {
   const market = params.get("market");
   const direction = params.get("direction");
   const locale = params.get("lang");
+  const type = params.get("business");
+  const level = params.get("network") === "2" ? 2 : 1;
 
   return {
+    ...params.has("network") && { network: {
+      depth: level, page: Math.max(0, parseInt(params.get("page"), 10) || 0),
+      type: (level === 2 ? ["supply", "contract"] : ["trade", ...Object.keys(commercialTypes).filter(k => k !== "product")]).includes(type) ? type : "all",
+      direction: VALID_DIRECTIONS.has(params.get("side")) ? params.get("side") : "both",
+      confirmation: ["single", "both", "independent"].includes(params.get("evidence")) ? params.get("evidence") : "all",
+    } },
     comparisonIds: normalizeComparisonIds(params.getAll("compare")),
     query: params.get("q") || "",
     activeId: params.get("entity") || null,
@@ -34,6 +43,13 @@ export function serializeWorkspaceSearch(state) {
 
   if (state.selectedChainId) params.set("chain", state.selectedChainId);
   if (state.activeId) params.set("entity", state.activeId);
+  if (state.network && state.activeId && !state.pathStartId && !state.shockType) {
+    params.set("network", String(state.network.depth));
+    if (state.network.type !== "all") params.set("business", state.network.type);
+    if (state.network.direction !== "both") params.set("side", state.network.direction);
+    if (state.network.confirmation && state.network.confirmation !== "all") params.set("evidence", state.network.confirmation);
+    if (state.network.page) params.set("page", String(state.network.page));
+  }
   if (state.activeRelationId) params.set("relation", state.activeRelationId);
   if (state.marketFilter && state.marketFilter !== "all") params.set("market", state.marketFilter);
   if (state.direction && state.direction !== "downstream") params.set("direction", state.direction);

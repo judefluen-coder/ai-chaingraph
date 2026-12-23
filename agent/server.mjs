@@ -17,6 +17,18 @@ const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
 }, "Use a real YYYY-MM-DD date");
 const commercialPage = { ...paging, snapshot_id, limit: z.number().int().min(1).max(10).default(5) };
 const definitions = {
+  get_product_context: ["Read model family, generations, components and explicit commercial links. Do not transfer customers between models.", {
+    ...commercialPage, product_id: id,
+  }],
+  get_commercial_network: ["Explore one level of disclosures or exactly two trade hops. Market applies to peers. Direction follows recorded arrows.", {
+    ...commercialPage, issuer_id: id, market, depth: z.union([z.literal(1), z.literal(2)]).default(1),
+    type: z.enum(["all", "trade", "supply", "contract", "adopt", "validation", "supplier", "cooperate"]).default("all"),
+    direction: z.enum(["upstream", "downstream", "both"]).default("both"),
+    confirmation: z.enum(["all", "single", "both", "independent"]).default("all"),
+  }],
+  compare_commercial_links: ["Compare direct records, two-hop trades, common trade counterparties and explicitly linked models for two companies.", {
+    ...commercialPage, issuer_ids: z.array(id).length(2).refine(ids => ids[0] !== ids[1], "Select distinct companies"),
+  }],
   search_products: ["Find disclosed product models, optionally by issuer. A product is not a customer relationship.", {
     ...commercialPage, query: z.string().trim().min(1).max(120).optional(), issuer_id: id.optional(),
   }],

@@ -29,6 +29,41 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     expect(await section.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
   });
 
+  test(`commercial network opens both edges and product components at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => {
+      localStorage.setItem("ai-chaingraph-disclaimer", "ack");
+      localStorage.setItem("ai-chaingraph-locale", "zh");
+    });
+    await page.goto("./?entity=issuer%3Asec-cik-0001795589");
+    await page.getByRole("button", { name: "商业图" }).click();
+    await page.getByRole("button", { name: "两级", exact: true }).click();
+    await expect(page).toHaveURL(/network=2/);
+    await page.reload();
+    const edges = page.locator(".react-flow__edge");
+    await expect(edges).toHaveCount(2);
+    await edges.last().locator(".react-flow__edge-text").click();
+    await expect(page.locator(".txSelectedDisclosure")).toContainText("京东");
+    await expect(page.locator(".txSelectedDisclosure a")).toHaveAttribute("href", /SU4G.pdf/);
+    if (viewport.width <= 760) await page.locator(".txDetailHeader button").last().click();
+    await edges.first().press("Enter");
+    await expect(page.locator(".txSelectedDisclosure")).toContainText("云服务");
+    await page.goto("./?entity=issuer%3Acn-sh-688836&relation=sku%3Adex3");
+    await expect(page.locator(".txCommercialEvidence:visible")).toContainText("触觉传感器");
+    await page.locator(".txCommercialEvidence:visible").getByText("Dex5-1").click();
+    await expect(page).toHaveURL(/relation=sku%3Adex5/);
+    await page.goto("./?entity=issuer%3Acn-sh-688825&network=1");
+    await page.getByLabel("披露来源").selectOption("independent");
+    await expect(edges).toHaveCount(1);
+    await edges.first().press("Enter");
+    await expect(page.locator(".txSelectedDisclosure")).toContainText("双方独立披露");
+    await expect(page.locator(".txSelectedDisclosure a")).toHaveCount(2);
+    await page.goto("./?compare=issuer%3Asec-cik-0001795589&compare=issuer%3Acn-sh-688836");
+    await page.locator(".txPeers summary").click();
+    await page.locator(".txPeers button").first().click();
+    await expect(page.locator(".txCommercialEvidence:visible")).toContainText("云服务");
+  });
+
   test(`subnode navigation and evidence at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
@@ -38,7 +73,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await page.goto("./?entity=component%3Arobotics_components");
     const panel = page.locator(".txDetailPanel");
     const links = panel.locator(".txSubElements");
-    await expect(links.locator("button")).toHaveCount(7);
+    await expect(links.locator("button")).toHaveCount(14);
     expect(await links.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
     await links.getByText("六维力传感器").click();
     await expect(panel.locator(".txCompanyRows button")).toHaveCount(2);
@@ -47,7 +82,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await panel.getByRole("button", { name: "灵巧手", exact: true }).click();
     await expect(panel.locator(".txCompanyRows")).toContainText("宇树科技");
     await links.getByText("机器人核心部件").click();
-    await expect(links.locator("button")).toHaveCount(7);
+    await expect(links.locator("button")).toHaveCount(14);
   });
 
   test(`research brief, evidence and local review reminders at ${viewport.width}px`, async ({ page }) => {

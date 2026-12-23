@@ -9,7 +9,7 @@
 
 [GitHub Pages 在线体验](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites 备用入口](https://ai-chaingraph.judefluen.chatgpt.site/) · [English](README.en.md)
 
-[![Product](https://img.shields.io/badge/product-v1.8.0-1659a5)](package.json)
+[![Product](https://img.shields.io/badge/product-v1.9.0-1659a5)](package.json)
 [![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
@@ -22,19 +22,23 @@
 
 > AI-ChainGraph 不是“AI 概念股名单”，也不回答“应该买什么”。它回答的是：**一家公司在 AI 产业链中具体做什么、处在哪一环、上下游如何连接，以及这个判断来自哪里。**
 
-## v1.8.0：谁和谁做过生意？能确认到哪个产品？
+## v1.9.0：顺着商业图，查清上下游和产品来往
 
 搜 **[宇树 G1](https://judefluen-coder.github.io/ai-chaingraph/?entity=issuer%3Acn-sh-688836&relation=sku%3Ag1)**，可以看到型号、披露阶段和招股书页码。公司披露京东是客户，但没说明买了哪款机器人。因此，京东出现在公司关系里，不会被列为 G1 的买家。
 
-打开 **[金山云](https://judefluen-coder.github.io/ai-chaingraph/?entity=issuer%3Asec-cik-0001795589)**，展开「产品与商业关系 → 两级路径」。金山云相关主体与宇树的云服务协议、宇树对京东的客户披露各有出处，不能据此认定首尾有交易。
+打开 **[金山云的两级商业图](https://judefluen-coder.github.io/ai-chaingraph/?entity=issuer%3Asec-cik-0001795589&network=2)**，分别点开两条线：金山云相关主体与宇树签订云服务协议，宇树披露京东是客户。它们不能证明金山云和京东直接交易，也不能证明是同一批产品。
 
-| [首批产品与商业记录](data/weekly-candidates/2026-12-23-commercial.batch.json) | 口径 |
+- **看一家公司**：有商业披露的公司可切换「产业图 / 商业图」。一级按方向、类型、市场筛选；两级只连供货、服务和采购协议，逐段看来源。
+- **查一个型号**：搜「云燧 T1x」看使用的邃思芯片，搜「DRIVE Thor」回看上一代。系列、代际、部件都不继承客户。
+- **对比两家公司**：在「公司对比」中展开公司对，区分直接披露、共同客户或供应方、共同关联产品和两级路径。产业位置重叠另列。
+
+| [v1.9.0 商业网络批次](data/weekly-candidates/2026-12-23-network.batch.json) | 口径 |
 | --- | --- |
-| 142 条产品记录 | 含型号、系列、平台和服务。可试搜 MI300X、GB200 NVL72、G1。 |
-| 149 条公司关系，涉及 90 家公司、120 对公司 | 40 条供货、服务或采购协议（含 1 条历史记录），19 条供应商名录，90 条采用、验证或合作。不是 149 笔订单。 |
-| 149 条均有来源和原文定位 | 147 条单方披露，2 条双方发布。联合公告不算独立核验，未知期限不代表仍在履约。 |
+| 386 条产品，涉及 72 家公司 | 含型号、系列、平台和服务。67 条产品有明确的公司间披露关联。 |
+| 403 条商业披露，涉及 233 家公司、318 对公司 | 169 条供货、服务或采购协议（含 1 条历史），按三家公司去重得到 41 条两级路径。 |
+| 403 条均有来源和原文定位 | 400 条单方披露，2 条双方发布，1 条双方独立披露。联合公告不算独立核验，未知期限不代表仍在履约。 |
 
-产业骨架扩至 **157 个节点、262 条关系**。快照的 `commercial` 记录与产业路径分开维护，按周轮换复核，未收录不等于不存在。[周更规则](docs/WEEKLY_UPDATES.md)
+产业骨架扩至 **218 个节点、366 条关系**。快照的 `commercial` 记录与产业路径分开维护，按周轮换复核，未收录不等于不存在。[周更规则](docs/WEEKLY_UPDATES.md)
 
 ### 从大类走到具体零部件（v1.7.0）
 
@@ -63,11 +67,11 @@
 | 宇树的哪些部件有自研证据？ | 回到产品、业务主体、阶段和原始披露。未建档公司仍可查询基础关系。 |
 | 本周我关注的公司有什么修订？ | 一次汇总最多 20 家的新增、替代、撤回。按图谱审核日统计，不是新闻订阅。 |
 
-本地体验：运行 `npm ci`、`npm run agent:prepare`，再试 `npm run agent:demo -- --industry HBM` 或 `npm run agent:demo -- 宇树`。无需模型密钥。**12 个只读 MCP 工具**，不开放交易、写库或发布权限。[接入 Codex / WorkBuddy](docs/AGENT_GUIDE.md) · [研究 Skill](skills/ai-chaingraph-research/SKILL.md)
+本地体验：运行 `npm ci`、`npm run agent:prepare`，再试 `npm run agent:demo -- --industry HBM` 或 `npm run agent:demo -- 宇树`。无需模型密钥。**15 个只读 MCP 工具**，不开放交易、写库或发布权限。[接入 Codex / WorkBuddy](docs/AGENT_GUIDE.md) · [研究 Skill](skills/ai-chaingraph-research/SKILL.md)
 
 ### 一家公司，能确认到哪一步？
 
-长鑫披露的 DRAM 产品能不能算 HBM？宇树做整机，也做哪些部件？本版 **60 家深度档案** 把业务主体、产品、阶段和证据放在一起，每家引用至少两份公开材料，列出不能推断的结论和下一步核对项。
+长鑫披露的 DRAM 产品能不能算 HBM？宇树做整机，也做哪些部件？本版 **100 家深度档案** 把业务主体、产品、阶段和证据放在一起，每家引用至少两份公开材料，列出不能推断的结论和下一步核对项。
 
 在仓库运行 `npm run research:profiles -- 长鑫`，或[先看样例和筛选方法](docs/RESEARCH_PROFILES.md)。网页和 Agent 复用同一批档案，未建档公司仍可查看基础关系。
 
@@ -82,7 +86,7 @@
 <!-- snapshot-summary:start -->
 | 上市发行人 | 产业链 / 环节 | 公司产业映射 | 具体动作关系 | 公开证据来源 |
 | ---: | ---: | ---: | ---: | ---: |
-| **4,552** | **12 / 111** | **6,707** | **6,087（93.4% 公司）** | **4,683** |
+| **4,552** | **12 / 111** | **6,768** | **6,148（93.4% 公司）** | **4,696** |
 
 - 数据版本：**v1.2.0**
 - 最近核验：**2026-12-21**
@@ -98,7 +102,7 @@
 
 | 研究任务 | AI-ChainGraph 提供的能力 |
 | --- | --- |
-| 从产业寻找公司 | 从 12 条产业链进入 111 个环节、157 个产业节点，查看相关 A 股和美股上市公司 |
+| 从产业寻找公司 | 从 12 条产业链进入 111 个环节、218 个产业节点，查看相关 A 股和美股上市公司 |
 | 从公司反查产业位置 | 按公司名称或股票代码搜索，查看产品、部件、材料、设备、服务与应用映射 |
 | 对比几家公司的业务位置 | 公司详情中打开“公司对比”，选择最多 4 家公司，比较动作、共同位置和来源日期，分享可恢复的对比链接 |
 | 追踪上下游传导 | 对任意节点进行上游、下游或双向 1 / 3 / 5 跳展开 |

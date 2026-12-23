@@ -62,7 +62,7 @@ codex mcp add ai-chaingraph -- /absolute/path/to/node /absolute/path/to/ai-chain
 }
 ```
 
-也可通过 WorkBuddy 的 MCP 设置添加相同命令。刷新连接后检查是否出现下面的 12 个工具。
+也可通过 WorkBuddy 的 MCP 设置添加相同命令。刷新连接后检查是否出现下面的 15 个工具。
 
 配置依据：[Codex MCP 文档](https://developers.openai.com/codex/mcp)、[WorkBuddy MCP 文档](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/MCP-Guide)。客户端界面可能随版本调整。
 
@@ -80,6 +80,9 @@ Skill 文件存在于仓库不代表每个客户端都会自动发现它。先�
 | --- | --- | --- |
 | `get_dataset_status` | 数据时间、版本与状态 | 首先调用，保存 snapshot_id |
 | `search_products` | 按 query 或 issuer_id 找产品与阶段 | 必须传 snapshot_id；核对厂商、原文定位和日期 |
+| `get_product_context` | 传 snapshot_id、product_id | 同系列、上一代、下一代、部件与装配、明确关联的披露；不要继承同系列客户 |
+| `get_commercial_network` | 传 snapshot_id、issuer_id、depth=1 或 2，可按 market、direction、type、confirmation 过滤 | 两级仅含供货或协议；过滤同时作用于两段。upstream 为流入，downstream 为流出 |
+| `compare_commercial_links` | 传 snapshot_id、两个不同的 issuer_ids | 直接披露、两级路径、共同客户、供应方和明确关联的同款产品；各条分别核对 edges |
 | `get_commercial_links` | 传 snapshot_id、issuer_id；scope 取 direct、two_hop 或 history | 两级逐段取证；product_id 仅用于直接或历史记录，未指明型号的交易不返回 |
 | `search_entities` | 名称、代码、产业搜索 | 返回候选，不自动认定同名公司 |
 | `get_company_profile` | 公司与产业位置 | 支持 offset / limit 分页 |
@@ -113,4 +116,4 @@ Skill 文件存在于仓库不代表每个客户端都会自动发现它。先�
 
 ## 验证范围
 
-自动化测试覆盖实际 STDIO 握手、十二个工具、参数校验、版本锁定、历史不可用和旧关系状态。另按全部、A 股、美股三个范围比对各产业节点的工具结果与网页数据模型。未在 Codex / WorkBuddy 两个桌面客户端内进行人工对话验收，也没有自动修改全局配置。
+自动化测试覆盖实际 STDIO 握手、十五个工具、参数校验、版本锁定、历史不可用和旧关系状态。另按全部、A 股、美股三个范围比对各产业节点的工具结果与网页数据模型。未在 Codex / WorkBuddy 两个桌面客户端内进行人工对话验收，也没有自动修改全局配置。

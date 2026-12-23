@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Plus, X } from "lucide-react";
 import { buildCompanyComparison, comparisonSearch, MAX_COMPARISON_COMPANIES } from "../lib/companyComparison.js";
-import { formatSecurityCode, getRelationLabel, localize, searchTransmissionGraph } from "../lib/transmissionViewModel.js";
+import { createGraphViewIndex, formatSecurityCode, getRelationLabel, localize, searchTransmissionGraph } from "../lib/transmissionViewModel.js";
 import { isSemanticReviewPending } from "../lib/semanticReview.js";
 import { getRefreshStatus } from "../lib/refreshStatus.js";
+import { commercialIndex, commercialTypes, compareCommercial } from "../lib/commercial.js";
 
 export function ComparisonDialog({ graph, ids, onChange, locale, onClose, onSelectRelation }) {
   const ref = useRef(null);
@@ -58,6 +59,7 @@ export function ComparisonDialog({ graph, ids, onChange, locale, onClose, onSele
       {fallbackLink && <input className="txComparisonLink" aria-label={en ? "Comparison link" : "对比链接"} readOnly value={fallbackLink} onFocus={(event) => event.target.select()} />}
       {ids.length > companies.length && <p role="status">{en ? "Some companies are unavailable in this snapshot." : "部分公司在当前快照中不存在，请重新选择。"}</p>}
       <p className="txComparisonBoundary">{en ? "Positions are disclosure-based, not rankings or confirmed supplier/customer links. Missing records do not mean absence of business." : "产业位置来自已收录披露，不代表排名或已确认的供需关系；未收录不等于没有相关业务。"}</p>
+      {companies.length > 1 && <CommercialComparison {...{ companies, graph, locale, onSelectRelation }} />}
       <div className="txComparisonGrid" style={{ "--comparison-columns": Math.max(companies.length, 1) }}>
         {companies.map((company) => {
           const mappings = company.mappings.filter((item) => !sharedOnly || sharedElementIds.has(item.element?.id));
@@ -78,4 +80,31 @@ export function ComparisonDialog({ graph, ids, onChange, locale, onClose, onSele
       {!companies.length && <p>{en ? "No companies selected" : "尚未选择公司"}</p>}
     </div>
   </dialog>;
+}
+
+function CommercialComparison({ companies, graph, locale, onSelectRelation }) {
+  const en = locale === "en";
+  const labels = { direct: ["直接披露", "Direct"], path: ["两级路径", "Two hops"], buyer: ["共同客户", "Shared buyer"],
+    supplier: ["共同供应方", "Shared supplier"], product: ["共同关联产品", "Shared model"] };
+  const { entitiesById } = createGraphViewIndex(graph);
+  const { byId } = commercialIndex(graph);
+  const name = id => localize(byId.get(id) || entitiesById.get(id), "name", locale);
+  const ids = companies.map(c => c.entity.id);
+  return <section className="txPeers">
+    <strong>{en ? "Business links" : "商业关系"}</strong>
+    {ids.flatMap((left, i) => ids.slice(i + 1).map(right => {
+      const rows = compareCommercial(graph, left, right);
+      return <details key={left + right}>
+        <summary>{name(left)} · {name(right)} ({rows.length})</summary>
+        {!rows.length ? <p>{en ? "No matching disclosures" : "暂无匹配披露"}</p>
+          : <p>{en ? "Shared peers and paths do not establish direct trades." : "共同对象或两级路径不代表两家公司直接交易。"}</p>}
+        {rows.map(({ kind, via, edges }) => <div key={kind + edges.map(e => e.id).join("|")}>
+          <b>{labels[kind][en ? 1 : 0]}{via && " · " + name(via)}</b>
+          {edges.map(e => <button type="button" key={e.id} onClick={() => onSelectRelation(e.id)}>
+            {name(e.from_id)} → {name(e.to_id)} · {commercialTypes[e.type][en ? 1 : 0]} · {localize(e, "name", locale)}
+          </button>)}
+        </div>)}
+      </details>;
+    }))}
+  </section>;
 }

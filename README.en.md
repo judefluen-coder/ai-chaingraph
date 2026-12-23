@@ -8,7 +8,7 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 [GitHub Pages](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites mirror](https://ai-chaingraph.judefluen.chatgpt.site/) · [简体中文](README.md)
 
-[![Product](https://img.shields.io/badge/product-v1.8.0-1659a5)](package.json)
+[![Product](https://img.shields.io/badge/product-v1.9.0-1659a5)](package.json)
 [![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
@@ -17,13 +17,15 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 </div>
 
-## v1.8.0: What was disclosed, and about which product?
+## v1.9.0: Follow a business link back to its evidence
 
 Search for [G1](https://judefluen-coder.github.io/ai-chaingraph/?entity=issuer%3Acn-sh-688836&relation=sku%3Ag1). Unitree's customer disclosure names JD but does not identify a model. The company link is therefore not a G1 sale. Open [Kingsoft Cloud](https://judefluen-coder.github.io/ai-chaingraph/?entity=issuer%3Asec-cik-0001795589) and expand **Products & business links → Two-hop paths** to check each disclosure separately.
 
-The [first batch](data/weekly-candidates/2026-12-23-commercial.batch.json) adds **142 product records** (models, series, platforms and services) and **149 business disclosures** across 90 issuers and 120 pairs. These include 40 supply, service or agreement records (one historical), 19 supplier listings and 90 adoption, validation or collaboration records. They are not 149 orders.
+Switch from Industry to **Business** on a covered issuer. Filter direct links by market, type and direction or inspect a two-hop path edge by edge. Company comparison separates shared buyers, suppliers and models from direct links. Search **DRIVE Thor** for its predecessor or **Dex3-1** for components. Related models do not inherit customers.
 
-All 149 have source references and locators. 147 are single-sided and two have both publishers, potentially via joint releases. Unknown duration does not imply continued performance. The snapshot stores these in `commercial`, separate from 157 industry nodes and 262 dependencies. [Weekly review rules](docs/WEEKLY_UPDATES.md)
+The [network update](data/weekly-candidates/2026-12-23-network.batch.json) brings coverage to **386 products across 72 companies**, 67 explicitly linked to commercial disclosures, and **403 disclosures across 233 companies and 318 pairs**. These include 169 supply, service or agreement records (one historical) and 41 distinct two-hop company paths.
+
+All 403 have source references and locators. 400 are single-sided, two have both publishers (potentially joint releases), and one has separate disclosures from both sides. Unknown duration does not imply continued performance. Business records are separate from 218 industry nodes and 366 dependencies. [Weekly review rules](docs/WEEKLY_UPDATES.md)
 
 ### Explore individual components (v1.7.0)
 
@@ -43,13 +45,13 @@ Open Unitree's company details and expand **Research brief** below its positions
 
 ### Research with citations
 
-Twelve read-only MCP tools include product search, direct and two-hop commercial disclosures, **industry membership** by market and review status, **company briefs** with evidence and limits, and **watchlist changes** for up to 20 issuers by review date. This is recorded graph history, not a news feed.
+Fifteen read-only MCP tools include product search, direct and two-hop commercial disclosures, **industry membership** by market and review status, **company briefs** with evidence and limits, and **watchlist changes** for up to 20 issuers by review date. This is recorded graph history, not a news feed.
 
 Run `npm ci`, `npm run agent:prepare`, then `npm run agent:demo -- --industry HBM` or `npm run agent:demo -- NVDA`. Generate local settings with `npm run --silent agent:config -- codex` (POSIX shell) or `npm run --silent agent:config -- workbuddy` (JSON). Neither command edits host settings. See the [connection guide](docs/AGENT_GUIDE.md) and [research Skill](skills/ai-chaingraph-research/SKILL.md). Restart MCP after syncing the snapshot; desktop-host acceptance is not yet verified.
 
 ### What has a company actually demonstrated?
 
-The **60 research profiles** shared by the website and Agent distinguish actors, products and milestones, with at least two cited documents per issuer, limits and follow-up questions. Try `npm run research:profiles -- CXMT` or [browse the profiles and filters (Chinese)](docs/RESEARCH_PROFILES.md).
+The **100 research profiles** shared by the website and Agent distinguish actors, products and milestones, with at least two cited documents per issuer, limits and follow-up questions. Try `npm run research:profiles -- CXMT` or [browse the profiles and filters (Chinese)](docs/RESEARCH_PROFILES.md).
 
 ### A search hit is not a verified relationship
 
@@ -66,7 +68,7 @@ The existing layout now uses improved acronym, legal-name and ticker matching. W
 <!-- snapshot-summary:start -->
 | Listed issuers | Chains / segments | Company mappings | Specific mappings | Public sources |
 | ---: | ---: | ---: | ---: | ---: |
-| **4,552** | **12 / 111** | **6,707** | **6,087 (93.4% of issuers)** | **4,683** |
+| **4,552** | **12 / 111** | **6,768** | **6,148 (93.4% of issuers)** | **4,696** |
 
 - Data version: **v1.2.0**
 - Last checked: **2026-12-21**
@@ -82,7 +84,7 @@ Companies may appear in multiple segments, so chain-level company counts are not
 
 | Research task | Capability |
 | --- | --- |
-| Discover companies from an industry | Navigate 12 chains, 111 segments and 157 industry nodes across A-shares and US listings |
+| Discover companies from an industry | Navigate 12 chains, 111 segments and 218 industry nodes across A-shares and US listings |
 | Reverse-map a company | Search by name or ticker and inspect its products, components, materials, equipment, services, and applications |
 | Compare company positions | Open Compare from company details, select up to four issuers, inspect actions, shared positions and source dates, and share a restorable link |
 | Trace transmission | Traverse upstream, downstream, or both directions at 1, 3, or 5 hops |

@@ -45,6 +45,7 @@ export function GraphDetailPanel({
   historyLoading,
   graph,
   commercialId,
+  commercialGroup,
   market,
   historyUnavailable,
   onRetryHistory,
@@ -144,7 +145,8 @@ export function GraphDetailPanel({
       {relationDetail && <RelationEvidence key={relationDetail.relation.id} headingRef={evidenceRef} detail={relationDetail} locale={locale} copy={copy} events={relationHistory} loading={historyLoading} unavailable={historyUnavailable} onRetry={onRetryHistory} onSelectRelation={onSelectRelation} />}
 
       {graph?.commercial && <CommercialSection key={entity.id + ":" + commercialId} graph={graph}
-        entity={entity} market={market} selectedId={commercialId} headingRef={evidenceRef} locale={locale} onSelect={onSelectEntity} />}
+        entity={entity} market={market} selectedId={commercialId} groupRecords={commercialGroup}
+        headingRef={evidenceRef} locale={locale} onSelect={onSelectEntity} onRecord={onSelectRelation} />}
       {detail.kind === "issuer" ? (
         <IssuerPositions
           detail={detail}
@@ -390,7 +392,7 @@ function CompanyBrief({ profile, locale, onSelectRelation }) {
     <h3 lang="zh">{profile.question}</h3>
     {profile.findings.map((finding, index) => (
       <article key={index}>
-        <time dateTime={finding.source.publish_date}>{finding.source.publish_date} · {en ? finding.stage : stageNames[finding.stage]}</time>
+        <time dateTime={finding.source.publish_date}>{finding.source.publish_date} · {en ? finding.stage : finding.stage_label || stageNames[finding.stage]}</time>
         <p lang="zh">{finding.statement}</p>
         <a href={finding.source.url} target="_blank" rel="noreferrer" lang="zh">{finding.source.title} <ExternalLink size={12} /></a>
         <button type="button" onClick={() => onSelectRelation(finding.relation_id)}>{historyCopy(locale).relation}</button>

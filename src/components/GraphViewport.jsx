@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import ReactFlow, { Background, Controls, Handle, MarkerType, MiniMap, Position } from "reactflow";
 import "reactflow/dist/style.css";
-import { ArrowRight, GitCompareArrows, ListTree, Route, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, GitCompareArrows, ListTree, Route, X } from "lucide-react";
+import { commercialTypes } from "../lib/commercial.js";
 
 const nodeTypes = { transmissionNode: TransmissionNode };
 
@@ -16,6 +17,9 @@ export function GraphViewport({
   showMobileDirectoryToggle,
   onOpenMobileDirectory,
   queryControls,
+  network,
+  onNetwork,
+  locale,
   activeRelationId,
   onSelect,
   onSelectRelation,
@@ -25,7 +29,8 @@ export function GraphViewport({
   const flowInstanceRef = useRef(null);
   const fitFrameRef = useRef(null);
   const isVertical = flow.nodes.some((node) => node.data?.layoutDirection === "TB");
-  const fitViewOptions = useMemo(() => ({ padding: isVertical ? 0.1 : 0.16, minZoom: isVertical ? 0.58 : 0.2, maxZoom: 1.04 }), [isVertical]);
+  const fitViewOptions = useMemo(() => ({ padding: network ? 0.08 : isVertical ? 0.1 : 0.16,
+    minZoom: isVertical && !network ? 0.58 : 0.2, maxZoom: 1.04 }), [isVertical, network]);
   const allViewOptions = useMemo(() => ({ padding: 0.1, minZoom: 0.16, maxZoom: 1.04 }), []);
   const renderedEdges = useMemo(() => {
     const names = new Map(flow.nodes.map((node) => [node.id, node.data?.title || node.id]));
@@ -36,7 +41,7 @@ export function GraphViewport({
         ...edge,
         ariaLabel: canOpenEvidence ? `${description} · ${copy.evidence}` : description,
         focusable: canOpenEvidence,
-        className: `${edge.className || ""}${edge.id === activeRelationId ? " isSelected" : ""}`.trim(),
+        className: `${edge.className || ""}${edge.id === activeRelationId || edge.data?.records?.some(r => r.id === activeRelationId) ? " isSelected" : ""}`.trim(),
         markerEnd: { type: MarkerType.ArrowClosed, width: 15, height: 15 },
       };
     });
@@ -100,16 +105,21 @@ export function GraphViewport({
             </button>
           )}
         </div>
+        {onNetwork && <div className="txSegmented txNetworkSwitch">
+          <button type="button" aria-pressed={!network} className={!network ? "isActive" : ""} onClick={() => onNetwork(null)}>{locale === "en" ? "Industry" : "产业图"}</button>
+          <button type="button" aria-pressed={!!network} className={network ? "isActive" : ""}
+            onClick={() => onNetwork({ type: "all", direction: "both", depth: 1, page: 0 })}>{locale === "en" ? "Business" : "商业图"}</button>
+        </div>}
         <GraphQueryControls controls={queryControls} copy={copy} />
       </header>
 
-      <GraphStats meta={flow.meta} copy={copy} />
+      {network ? <NetworkFilters value={network} update={onNetwork} meta={flow.meta} en={locale === "en"} /> : <GraphStats meta={flow.meta} copy={copy} />}
 
       <div className="txGraphCanvas" onKeyDownCapture={openFocusedEdge}>
         {flow.nodes.length === 0 && (
           <div className="txGraphEmpty">
             <Route size={24} strokeWidth={1.6} />
-            <strong>{copy.noPath}</strong>
+            <strong>{network ? (locale === "en" ? "No matching disclosures" : "暂无符合条件的披露") : copy.noPath}</strong>
           </div>
         )}
         <ReactFlow
@@ -138,17 +148,55 @@ export function GraphViewport({
         >
           <Background color="#d8dee8" gap={24} size={1} />
           <Controls position="bottom-left" showInteractive={false} fitViewOptions={allViewOptions} />
-          {isVertical && <MiniMap position="top-right" style={{ width: 112, height: 84 }} pannable zoomable ariaLabel={copy.graphMiniMap} maskColor="rgba(61, 89, 148, 0.18)" />}
+          {isVertical && !network && <MiniMap position="top-right" style={{ width: 112, height: 84 }} pannable zoomable ariaLabel={copy.graphMiniMap} maskColor="rgba(61, 89, 148, 0.18)" />}
         </ReactFlow>
         <div className="txGraphLegend" aria-label={copy.factDirection}>
-          <span><i className="isFact" />{copy.factDirection}</span>
-          <span><i className="isCross" />{copy.crossChain}</span>
+          {network ? <span>{network.depth === 2
+            ? (locale === "en" ? "Separate disclosures, not a direct deal" : "两段独立披露，不代表首尾交易")
+            : (locale === "en" ? "Adoption and listings are not orders" : "采用、合作与名录不等于订单")}</span>
+            : <><span><i className="isFact" />{copy.factDirection}</span>
+              <span><i className="isCross" />{copy.crossChain}</span></>}
           {hasPendingEdges && <span><i className="isPending" />{copy.semanticReviewPending}</span>}
           {flow.meta?.mode === "shock" && <span><i className="isConditional" />{copy.conditionalLayer}</span>}
         </div>
       </div>
     </section>
   );
+}
+
+function NetworkFilters({ value, update, meta, en }) {
+  const { page, pages, total } = meta;
+  const change = patch => update({ ...value, page: 0, ...patch });
+  const types = { all: [value.depth === 2 ? "供货及协议" : "全部关系", value.depth === 2 ? "Trades" : "All links"],
+    trade: ["供货及协议", "Trades"], ...commercialTypes };
+  return <div className="txNetworkFilters">
+    <div className="txSegmented">
+      {[1, 2].map(depth => <button type="button" key={depth} className={depth === value.depth ? "isActive" : ""}
+        aria-pressed={depth === value.depth} onClick={() => change({ depth, type: "all" })}>
+        {en ? (depth === 1 ? "Direct" : "2 hops") : (depth === 1 ? "一级" : "两级")}</button>)}
+    </div>
+    <select aria-label={en ? "Link type" : "商业类型"} value={value.type} onChange={e => change({ type: e.target.value })}>
+      {Object.keys(types).filter(k => k !== "product" && (value.depth === 1 || ["all", "supply", "contract"].includes(k)))
+        .map(k => <option value={k} key={k}>{types[k][en ? 1 : 0]}</option>)}
+    </select>
+    <select aria-label={en ? "Arrow direction" : "商业方向"} value={value.direction} onChange={e => change({ direction: e.target.value })}>
+      <option value="both">{en ? "Both" : "双向"}</option>
+      <option value="upstream">{en ? "Inbound" : "流入"}</option>
+      <option value="downstream">{en ? "Outbound" : "流出"}</option>
+    </select>
+    <select aria-label={en ? "Evidence" : "披露来源"} value={value.confirmation || "all"} onChange={e => change({ confirmation: e.target.value })}>
+      <option value="all">{en ? "All sources" : "全部来源"}</option>
+      <option value="single">{en ? "One side" : "单方披露"}</option>
+      <option value="both">{en ? "Both / joint" : "双方发布"}</option>
+      <option value="independent">{en ? "Independent" : "双方独立"}</option>
+    </select>
+    <span>{total} {en ? "records" : "条"}</span>
+    {pages > 1 && <div>
+      <button type="button" title={en ? "Previous" : "上一页"} disabled={!page} onClick={() => change({ page: page - 1 })}><ChevronLeft size={16} /></button>
+      {page + 1}/{pages}
+      <button type="button" title={en ? "Next" : "下一页"} disabled={page >= pages - 1} onClick={() => change({ page: page + 1 })}><ChevronRight size={16} /></button>
+    </div>}
+  </div>;
 }
 
 function GraphQueryControls({ controls, copy }) {
