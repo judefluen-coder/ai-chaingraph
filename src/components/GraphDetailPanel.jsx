@@ -3,6 +3,7 @@ import { HistoryDetails } from "./HistoryDetails.jsx";
 import { historyCopy } from "../lib/releaseHistory.js";
 import { isSemanticReviewPending } from "../lib/semanticReview.js";
 import { CommercialSection } from "./CommercialSection.jsx";
+import { loadEvidence } from "../data/loadGraphData.js";
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -231,7 +232,18 @@ function ContextSection({ detail, locale, copy, onSelect }) {
 }
 
 function RelationEvidence({ headingRef, detail, locale, copy, events, loading, unavailable, onRetry, onSelectRelation }) {
-  const { relation, from, to, evidence } = detail;
+  const { relation, from, to, chunk, updatedAt } = detail;
+  const [rows, setRows] = useState(null);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (chunk == null) return;
+    let active = true;
+    loadEvidence(chunk, relation.id, updatedAt).then(data => {
+      if (active) setRows(data);
+    }).catch(() => { if (active) setRows([]); });
+    return () => { active = false; };
+  }, [chunk, relation.id, updatedAt, attempt]);
+  const evidence = chunk == null ? detail.evidence : rows;
   const text = historyCopy(locale);
   const summary = localize(relation, "relation_summary", locale);
   const pendingSemanticReview = isSemanticReviewPending(relation);
@@ -256,7 +268,11 @@ function RelationEvidence({ headingRef, detail, locale, copy, events, loading, u
       </p>}
       {summary && <p className="txRelationSummary">{summary}</p>}
       <div className="txEvidenceList">
-        {evidence.length === 0 ? <span className="txEmptyText">{copy.noEvidence}</span> : evidence.map(({ claim, source }) => (
+        {!evidence ? <span className="txEmptyText">{locale === "en" ? "Loading evidence…" : "正在读取证据…"}</span>
+          : chunk != null && !evidence.length ? <button type="button" onClick={() => { setRows(null); setAttempt(n => n + 1); }}>
+            {locale === "en" ? "Retry loading evidence" : "重新加载证据"}
+          </button>
+          : evidence.length === 0 ? <span className="txEmptyText">{copy.noEvidence}</span> : evidence.map(({ claim, source }) => (
           <article key={claim.id}>
             <div>
               <FileText size={15} strokeWidth={1.8} />

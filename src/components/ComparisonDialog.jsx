@@ -71,7 +71,7 @@ export function ComparisonDialog({ graph, ids, onChange, locale, onClose, onSele
               <span>{getRelationLabel(relation.relation_type, locale)}</span>
               {sharedElementIds.has(element?.id) && <small className="txComparisonShared">{en ? "Shared position" : "共同位置"}</small>}
               {isSemanticReviewPending(relation) ? <small className="txComparisonPending">{en ? "Pending semantic review" : "动作语义待复核"}</small> : relation.relation_type === "issuer_participates_in_segment" ? <small>{en ? "Broad mapping" : "宽口径映射"}</small> : null}
-              <small>{en ? "Latest source" : "最新来源日期"} {evidence.map(({ source }) => source?.publish_date).filter(Boolean).sort().at(-1) || (en ? "Unknown" : "未知")}</small>
+              <small>{en ? "Latest source" : "最新来源日期"} {relation.latest_source || evidence.map(({ source }) => source?.publish_date).filter(Boolean).sort().at(-1) || (en ? "Unknown" : "未知")}</small>
               <button type="button" onClick={() => onSelectRelation(relation.id)}>{en ? "Review evidence" : "核验证据"}</button>
             </article>) : <p>{en ? "No recorded positions in this view" : "当前视图无已收录位置"}</p>}
           </section>;

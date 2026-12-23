@@ -158,7 +158,7 @@ test("desktop and mobile directories become usable promptly after the snapshot a
     await page.goto("./");
     await expect(page.locator(".txScopeInspector")).toBeVisible();
     const readyAfterSnapshotMs = await page.evaluate(() => {
-      const snapshot = performance.getEntriesByType("resource").find((entry) => entry.name.endsWith("/snapshots/transmission-v1.1.json"));
+      const snapshot = performance.getEntriesByType("resource").find((entry) => entry.name.endsWith("/snapshots/graph-core.json"));
       return window.graphReadyAt - snapshot?.responseEnd;
     });
     console.log(`${viewport.width}px graph ready ${readyAfterSnapshotMs.toFixed(1)} ms after snapshot response`);
@@ -465,7 +465,7 @@ test("stale mobile evidence deep links keep the review warning visible", async (
     localStorage.setItem("ai-chaingraph-disclaimer", "ack");
     localStorage.setItem("ai-chaingraph-locale", "zh");
   });
-  await page.route("**/snapshots/transmission-v1.1.json", async (route) => {
+  await page.route("**/snapshots/graph-core.json", async (route) => {
     const response = await route.fetch();
     const graph = await response.json();
     graph.meta.refresh.last_checked_at = "2020-01-01T00:00:00.000Z";
@@ -620,6 +620,29 @@ test("graph remains usable while optional update history is delayed", async ({ p
   await expect(dialog.locator(".txHistoryDetails .txHistoryDetails").first()).toBeVisible();
 });
 
+test("load only the graph core first; stale evidence is rejected and retried independently", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("ai-chaingraph-disclaimer", "ack");
+    localStorage.setItem("ai-chaingraph-locale", "zh");
+  });
+  let attempts = 0;
+  const requests = [];
+  page.on("request", request => requests.push(request.url()));
+  await page.route("**/snapshots/evidence-*.json", async route => {
+    if (++attempts === 1) await route.fulfill({ json: { updated_at: "old", evidence: {} } });
+    else await route.continue();
+  });
+  await page.goto("./?entity=issuer%3Acn-sh-688836");
+  await expect(page.locator(".txCompanyRows, .txRelationMain").first()).toBeVisible();
+  expect(attempts).toBe(0);
+  await page.locator(".txRelationMain").first().click();
+  await page.getByRole("button", { name: "重新加载证据" }).click();
+  await expect(page.locator(".txEvidenceList article").first()).toBeVisible();
+  expect(attempts).toBe(2);
+  expect(requests.filter(url => url.endsWith("graph-core.json"))).toHaveLength(1);
+  expect(requests.some(url => url.includes("transmission-v1.1.json"))).toBe(false);
+});
+
 test("retrying update history does not reload the graph snapshot", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.addInitScript(() => {
@@ -634,7 +657,7 @@ test("retrying update history does not reload the graph snapshot", async ({ page
   });
   let graphRequests = 0;
   let historyRequests = 0;
-  await page.route("**/snapshots/transmission-v1.1.json", async (route) => {
+  await page.route("**/snapshots/graph-core.json", async (route) => {
     graphRequests += 1;
     await route.continue();
   });

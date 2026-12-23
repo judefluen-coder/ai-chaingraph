@@ -574,6 +574,8 @@ export function buildRelationDetailModel(graph, relationId, history = graph.rele
     relation,
     from: index.entitiesById.get(relation.from_id),
     to: index.entitiesById.get(relation.to_id),
+    chunk: relation.evidence_chunk ?? graph.archived_chunks?.[relation.id],
+    updatedAt: graph.meta?.updated_at,
     evidence: getRelationEvidence(graph, relation.id, history),
   };
 }

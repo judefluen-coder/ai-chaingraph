@@ -44,6 +44,10 @@ async function verifyPublished(label, base) {
   const revision = JSON.parse((await fetchPublished(base, "release-revision.json")).toString("utf8"));
   assertReleaseRevision(revision, expected, label);
   const status = await fetchPublished(base, "snapshots/update-status.json");
+  const core = "snapshots/graph-core.json";
+  if (sha256(await fetchPublished(base, core)) !== sha256(readFileSync(resolve(dist, core)))) {
+    throw new Error(label + " browser graph differs from the local build.");
+  }
   const snapshot = await fetchPublished(base, "snapshots/transmission-v1.1.json");
   if (sha256(status) !== expected.status_sha256 || sha256(snapshot) !== expected.snapshot_sha256) {
     throw new Error(`${label} snapshot files do not match the release revision.`);

@@ -33,6 +33,8 @@ The local Monday heartbeat is configured separately from GitHub Actions. Actions
 
 ## Commercial disclosures (v1.9.0)
 
+The web build derives `graph-core.json` and 32 evidence files from the same approved snapshot. Navigation, search, commercial citations and comparison dates are available in the core (1.2 MB gzip budget); industrial excerpts load on selection. Deploy them together with the matching history. A version mismatch must not display stale evidence. The full transmission snapshot remains canonical for MCP and release verification.
+
 The [network batch](../data/weekly-candidates/2026-12-23-network.batch.json) illustrates reviewed product families, same-issuer `predecessor_id` and acyclic `component_ids` (SKU or typed element). Never infer a commercial link from a component or series. Count distinct downstream company triples once, even when several disclosures document a leg.
 
 Confirmation: `independent` requires two endpoint publishers and an explicit reviewed flag for separate disclosures. `both` includes joint releases. `single` is one-sided. `candidate` stays in the review queue only. In addition to expiry checks, inspect weekly `verify_paths`, `seek_product_links`, `expand_network` and `verify_sources` (manual URL checks, not live availability tests).

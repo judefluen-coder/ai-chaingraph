@@ -2,6 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { readApprovedCandidateBatches } from "./lib/weekly-batches.mjs";
 import { resolveProfiles } from "../agent/profiles.mjs";
+import { browserSnapshot } from "./lib/browser-snapshot.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const graph = JSON.parse(await readFile(resolve(root, "public/snapshots/transmission-v1.1.json"), "utf8"));
@@ -82,3 +83,8 @@ const history = {
 };
 await writeFile(resolve(root, "public/snapshots/release-history.json"), `${JSON.stringify(history, null, 2)}\n`);
 console.log(`Release history: ${batches.length} batches, ${events.length} relationship events.`);
+const { core, chunks, bytes } = browserSnapshot(graph, archivedRelations);
+const snapshots = resolve(root, "public/snapshots");
+await Promise.all(chunks.map((chunk, i) => writeFile(resolve(snapshots, "evidence-" + i + ".json"), JSON.stringify(chunk))));
+await writeFile(resolve(snapshots, "graph-core.json"), JSON.stringify(core));
+console.log("Browser graph (gzip bytes):", bytes);
