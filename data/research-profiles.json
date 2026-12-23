@@ -1470,5 +1470,645 @@
         "statement": "薄膜沉积用陶瓷加热器已量产。"
       }
     ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001878848",
+    "question": "云服务合同与集群验证分别说明什么？",
+    "boundary": "不同协议的金额不能直接相减得到利润。",
+    "follow_up": "验证的系统是否对应合同里的交付批次？",
+    "findings": [
+      {
+        "business_id": "business:sec-cik-0001878848-sec-cik-0000789019-58-horizon",
+        "source_id": "source:commerce-58"
+      },
+      {
+        "business_id": "business:sec-cik-0001045810-sec-cik-0001878848-53",
+        "source_id": "source:commerce-53"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001769628",
+    "question": "托管容量能对应到具体算力客户吗？",
+    "boundary": "上游托管容量不等于某一下游客户的订单规模。",
+    "follow_up": "有无指定同一园区和上线批次？",
+    "findings": [
+      {
+        "business_id": "business:sec-cik-0001839341-sec-cik-0001769628-73-cshost",
+        "source_id": "source:commerce-73"
+      },
+      {
+        "business_id": "business:sec-cik-0001769628-sec-cik-0001326801-64-cwcloud",
+        "source_id": "source:commerce-64"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-002475",
+    "question": "点胶和线束工序有哪些设备线索？",
+    "boundary": "两家设备厂的披露不能拼成同一产线。",
+    "follow_up": "下一期是否说明工厂和验收节点？",
+    "findings": [
+      {
+        "business_id": "business:network-4621-1618-glue",
+        "source_id": "source:sse-highkai-prospectus-20260624"
+      },
+      {
+        "business_id": "business:network-891-1618-s-122",
+        "source_id": "source:31d07cddeba59964893c058c"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-600703",
+    "question": "光通信研发与测试设备分别关联谁？",
+    "boundary": "测试设备不能据此归入特定光通信项目。",
+    "follow_up": "是否披露了测试对象和设备编号？",
+    "findings": [
+      {
+        "business_id": "business:cn-sh-600703-cn-sh-600941-239",
+        "source_id": "source:df19c1de2af50fdefd01de13"
+      },
+      {
+        "business_id": "business:network-2417-3997-powtest",
+        "source_id": "source:86e74c516a8709d4a15a9046"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-002156",
+    "question": "合资企业的封测服务和设备采购如何区分？",
+    "boundary": "合资企业订单不能全部计入母公司。",
+    "follow_up": "客户披露的服务主体和采购主体是否相同？",
+    "findings": [
+      {
+        "business_id": "business:cn-sz-002156-sec-cik-0000002488-164",
+        "source_id": "source:ddcff05dd8738d0121871573"
+      },
+      {
+        "business_id": "business:network-2511-4205-s-225",
+        "source_id": "source:8ce8eadaf4dd2c464c1bd694"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001730168",
+    "question": "封测外包与光通信测试是一回事吗？",
+    "boundary": "外包服务和测试仪器不是同一类采购。",
+    "follow_up": "仪器是否有明确的光模块速率或批次？",
+    "findings": [
+      {
+        "business_id": "business:sec-cik-0001047127-sec-cik-0001730168-238",
+        "source_id": "source:9ec697cb946a36328aabdc13"
+      },
+      {
+        "business_id": "business:network-2417-2838-s-2583",
+        "source_id": "source:86e74c516a8709d4a15a9046"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688981",
+    "question": "设备合作和晶圆销售各有什么证据？",
+    "boundary": "合作不代表设备已获量产线验收。",
+    "follow_up": "客户是否披露背板工艺节点和采购周期？",
+    "findings": [
+      {
+        "business_id": "business:network-3058-358-c-52",
+        "source_id": "source:ab0040cb8270d9068e290e4c"
+      },
+      {
+        "business_id": "business:network-1179-358-s-208209",
+        "source_id": "source:4108527d6d151273d81c9e59"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0000050863",
+    "question": "至强的核心网验证和云端应用差在哪？",
+    "boundary": "系统验证不代表已采购部署。",
+    "follow_up": "后续是否出现商用网络装机数据？",
+    "findings": [
+      {
+        "business_id": "business:network-5004-1300-x6e",
+        "source_id": "source:network-5004"
+      },
+      {
+        "business_id": "business:network-5005-923-x6p",
+        "source_id": "source:network-5005"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001633978",
+    "question": "激光部件协议能追溯到测试仪吗？",
+    "boundary": "仪器交付不能证明用于这份协议。",
+    "follow_up": "是否有同一光器件型号和生产地点？",
+    "findings": [
+      {
+        "business_id": "business:sec-cik-0001633978-sec-cik-0001045810-186",
+        "source_id": "source:commerce-186"
+      },
+      {
+        "business_id": "business:network-2417-3298-optest",
+        "source_id": "source:86e74c516a8709d4a15a9046"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0000820318",
+    "question": "光网络采购与测试客户口径有何区别？",
+    "boundary": "测试客户名称不证明产品供应给指定买方。",
+    "follow_up": "采购承诺是否明确具体器件及交付批次？",
+    "findings": [
+      {
+        "business_id": "business:sec-cik-0000820318-sec-cik-0001045810-187",
+        "source_id": "source:commerce-187"
+      },
+      {
+        "business_id": "business:network-2417-4184-s-2583",
+        "source_id": "source:86e74c516a8709d4a15a9046"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001571996",
+    "question": "不同芯片如何进入 PowerEdge 系列？",
+    "boundary": "系列相同不代表同一台服务器同时采用。",
+    "follow_up": "配置表是否披露可选处理器和加速卡组合？",
+    "findings": [
+      {
+        "business_id": "business:network-5000-2575-mi35fam",
+        "source_id": "source:network-5000"
+      },
+      {
+        "business_id": "business:network-5004-2575-x6e",
+        "source_id": "source:network-5004"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001326801",
+    "question": "外采算力和自有推理部署能合并计算吗？",
+    "boundary": "不能把所有推理需求归于一家云厂商。",
+    "follow_up": "云协议能否定位到实例型号及可用区？",
+    "findings": [
+      {
+        "business_id": "business:sec-cik-0001769628-sec-cik-0001326801-64-cwcloud",
+        "source_id": "source:commerce-64"
+      },
+      {
+        "business_id": "business:sec-cik-0000002488-sec-cik-0001326801-88-mi300x",
+        "source_id": "source:commerce-88"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0000051143",
+    "question": "云端系统和软件平台由谁使用？",
+    "boundary": "集团云服务与红帽软件并非同一业务。",
+    "follow_up": "红帽兼容清单列出哪些硬件要求？",
+    "findings": [
+      {
+        "business_id": "business:sec-cik-0001769628-sec-cik-0000051143-70-cwg",
+        "source_id": "source:commerce-70"
+      },
+      {
+        "business_id": "business:network-5036-2977-toolkit",
+        "source_id": "source:network-5036"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001549802",
+    "question": "集团客户记录能定位数据中心园区吗？",
+    "boundary": "集团层面的记录不能指定同一建设项目。",
+    "follow_up": "配电项目有没有项目名与投运时间？",
+    "findings": [
+      {
+        "business_id": "business:cn-sh-688836-sec-cik-0001549802-171",
+        "source_id": "source:unitree-joints-20260602"
+      },
+      {
+        "business_id": "business:cn-sh-603195-sec-cik-0001549802-240",
+        "source_id": "source:f7e4e92e61e22319bf798139"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300750",
+    "question": "精密涂胶和干燥设备分别由谁披露？",
+    "boundary": "不能推断两个环节同厂或同批投产。",
+    "follow_up": "对照供应商后续验收及新增订单？",
+    "findings": [
+      {
+        "business_id": "business:network-4621-42-coat",
+        "source_id": "source:sse-highkai-prospectus-20260624"
+      },
+      {
+        "business_id": "business:network-4631-42-dry",
+        "source_id": "source:bse-longxin-prospectus-20260618"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300014",
+    "question": "工业服务与电池制造设备能否对应？",
+    "boundary": "项目服务不等于采购特定液冷设备。",
+    "follow_up": "是否明确电芯产线或储能项目？",
+    "findings": [
+      {
+        "business_id": "business:network-4555-1929-s-11",
+        "source_id": "source:fc670711765aa8c0cd1b2613"
+      },
+      {
+        "business_id": "business:network-3796-1929-s-112",
+        "source_id": "source:d284e37524b7c27d1153fa26"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-300207",
+    "question": "电连接件和电路板具体到哪一层？",
+    "boundary": "不能从客户名单判断 PCB 板型。",
+    "follow_up": "核对电连接件应用终端和板层数？",
+    "findings": [
+      {
+        "business_id": "business:network-632-1393-flexible",
+        "source_id": "source:24d1278827db5fe8c570fff5"
+      },
+      {
+        "business_id": "business:network-2441-1393-s-23145",
+        "source_id": "source:88658ca475411a631e65abdb"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-600941",
+    "question": "备用电源与制冷系统有哪些公开线索？",
+    "boundary": "集成商交付不等同于运营商直接购买。",
+    "follow_up": "招标结果是否披露最终合同主体？",
+    "findings": [
+      {
+        "business_id": "business:cn-sh-600710-cn-sh-600941-166",
+        "source_id": "source:18d913b4adb3fa59b708b883"
+      },
+      {
+        "business_id": "business:network-1288-164-room",
+        "source_id": "source:47655b4f1c7e7f3a4cea3313"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-002594",
+    "question": "现有连接件供货与下一代计算平台有何差别？",
+    "boundary": "选型公告不是芯片采购数量。",
+    "follow_up": "车型量产公告能否核对计算平台版本？",
+    "findings": [
+      {
+        "business_id": "business:network-632-4464-resolver",
+        "source_id": "source:24d1278827db5fe8c570fff5"
+      },
+      {
+        "business_id": "business:network-5030-4464-thor",
+        "source_id": "source:network-5030"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-600584",
+    "question": "测试设备有哪些客户和采用记录？",
+    "boundary": "设备获得认可不等于全部产线使用。",
+    "follow_up": "对照分选机和测试机的型号与验收？",
+    "findings": [
+      {
+        "business_id": "business:cn-sh-688328-cn-sh-600584-245",
+        "source_id": "source:3a2915c9462c545b4adca71b"
+      },
+      {
+        "business_id": "business:cn-sz-300604-cn-sh-600584-242",
+        "source_id": "source:8ce8eadaf4dd2c464c1bd694"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-002185",
+    "question": "设备使用方如何同时提供封测服务？",
+    "boundary": "不能据此把某台测试机对应到某个芯片客户。",
+    "follow_up": "封测服务是否指明工厂或测试平台？",
+    "findings": [
+      {
+        "business_id": "business:cn-sz-300604-cn-sz-002185-242",
+        "source_id": "source:8ce8eadaf4dd2c464c1bd694"
+      },
+      {
+        "business_id": "business:network-4633-1255-s-225228",
+        "source_id": "source:bse-jieli-prospectus-20260507"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-600460",
+    "question": "哪些测试设备披露细到器件类别？",
+    "boundary": "采购设备不代表具体功率器件已量产。",
+    "follow_up": "是否披露测试电压范围和量产进度？",
+    "findings": [
+      {
+        "business_id": "business:cn-sz-300604-cn-sh-600460-242",
+        "source_id": "source:8ce8eadaf4dd2c464c1bd694"
+      },
+      {
+        "business_id": "business:network-2417-3934-powtest",
+        "source_id": "source:86e74c516a8709d4a15a9046"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001652044",
+    "question": "云处理器和机器人验证分别属于哪条业务线？",
+    "boundary": "子公司抓取验证不等于云平台商用。",
+    "follow_up": "机器人软件是否从测试进入正式产品？",
+    "findings": [
+      {
+        "business_id": "business:network-5009-4356-u-Axion",
+        "source_id": "source:network-5009"
+      },
+      {
+        "business_id": "business:network-5029-4356-iman",
+        "source_id": "source:network-5029"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001645590",
+    "question": "高性能计算与电信服务器选用什么平台？",
+    "boundary": "不同机型不能合并为统一采购配置。",
+    "follow_up": "后续产品清单是否区分节点类型？",
+    "findings": [
+      {
+        "business_id": "business:sec-cik-0000002488-sec-cik-0001645590-98-mi300a",
+        "source_id": "source:commerce-98"
+      },
+      {
+        "business_id": "business:network-5004-2546-x6e",
+        "source_id": "source:network-5004"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001618732",
+    "question": "认证存储与容器平台支持有何不同？",
+    "boundary": "兼容性不代表最终客户采购。",
+    "follow_up": "查看联合方案的支持版本和认证日期？",
+    "findings": [
+      {
+        "business_id": "business:sec-cik-0001045810-sec-cik-0001618732-12",
+        "source_id": "source:commerce-12"
+      },
+      {
+        "business_id": "business:network-5019-2384-v-EcosystemExpansion",
+        "source_id": "source:network-5019"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001341439",
+    "question": "OCI 网络和计算平台分别采用了什么？",
+    "boundary": "不能把网络采用公告与 GPU 数量绑定。",
+    "follow_up": "是否公布同一集群的网络拓扑？",
+    "findings": [
+      {
+        "business_id": "business:sec-cik-0001045810-sec-cik-0001341439-26-sx",
+        "source_id": "source:commerce-26"
+      },
+      {
+        "business_id": "business:sec-cik-0000002488-sec-cik-0001341439-88-mi355",
+        "source_id": "source:commerce-88"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0000858877",
+    "question": "服务器和交换机各用到什么技术？",
+    "boundary": "可订购配置不等于已交付订单。",
+    "follow_up": "哪些参考架构同时列出两类设备？",
+    "findings": [
+      {
+        "business_id": "business:network-5016-4399-rtx",
+        "source_id": "source:network-5016"
+      },
+      {
+        "business_id": "business:network-5019-4399-u-N9100",
+        "source_id": "source:network-5019"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001018724",
+    "question": "自研计算平台的架构和封装分别来自哪里？",
+    "boundary": "Graviton 与 Trainium 不能当成同一产品。",
+    "follow_up": "下一代芯片的封装披露是否明确到型号？",
+    "findings": [
+      {
+        "business_id": "business:network-5009-923-nv3",
+        "source_id": "source:network-5009"
+      },
+      {
+        "business_id": "business:network-4681-923-cowos",
+        "source_id": "source:commerce-179"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001577552",
+    "question": "云业务的存储与制冷有哪些披露？",
+    "boundary": "核心客户合作不能推断 DRAM 型号。",
+    "follow_up": "是否公布具体内存规格与机房项目？",
+    "findings": [
+      {
+        "business_id": "business:network-4648-3156-c-119",
+        "source_id": "source:cxmt-dram-products-20260520"
+      },
+      {
+        "business_id": "business:network-1288-3156-room",
+        "source_id": "source:47655b4f1c7e7f3a4cea3313"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0000813672",
+    "question": "封装联盟与芯片设计智能体各到哪一步？",
+    "boundary": "联盟成员身份与软件选型均不代表收入。",
+    "follow_up": "关注 ChipStack 的实际部署公告？",
+    "findings": [
+      {
+        "business_id": "business:sec-cik-0001046179-sec-cik-0000813672-179",
+        "source_id": "source:commerce-179"
+      },
+      {
+        "business_id": "business:network-5036-1201-toolkit",
+        "source_id": "source:network-5036"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0000097210",
+    "question": "封装生态合作和移动机器人仿真如何区分？",
+    "boundary": "子公司仿真用途不可移用于封测业务。",
+    "follow_up": "关注移动机器人验证的具体场景？",
+    "findings": [
+      {
+        "business_id": "business:sec-cik-0001046179-sec-cik-0000097210-179",
+        "source_id": "source:commerce-179"
+      },
+      {
+        "business_id": "business:network-5029-1294-isim",
+        "source_id": "source:network-5029"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-001365",
+    "question": "从装备到线束能追溯到哪一步？",
+    "boundary": "不能确认客户线束由这家设备商的设备生产。",
+    "follow_up": "是否披露产线所在地和配套车型？",
+    "findings": [
+      {
+        "business_id": "business:network-891-3529-s-122",
+        "source_id": "source:31d07cddeba59964893c058c"
+      },
+      {
+        "business_id": "business:network-3529-414-wire",
+        "source_id": "source:c465e41d73fe6b4d74ecbd8d"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688801",
+    "question": "板卡加工与算力生态合作如何区分？",
+    "boundary": "生态合作不能当成服务器采购协议。",
+    "follow_up": "是否披露板卡型号及加工企业？",
+    "findings": [
+      {
+        "business_id": "business:network-4637-1754-s-171",
+        "source_id": "source:sse-enflame-prospectus-20260416"
+      },
+      {
+        "business_id": "business:network-641-4637-c-13",
+        "source_id": "source:255077e9774581742832da26"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688012",
+    "question": "设备厂采购记录能否细到零部件？",
+    "boundary": "采购商品及服务不能自动归入刻蚀设备。",
+    "follow_up": "对照精密件用途和采购分类？",
+    "findings": [
+      {
+        "business_id": "business:network-468-3058-s-239",
+        "source_id": "source:1b2a5c5c9158f83d69298a23"
+      },
+      {
+        "business_id": "business:network-1182-468-metal",
+        "source_id": "source:411c03c626e0fd5ce0c5643b"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-002281",
+    "question": "光纤采购与测试设备分别披露了什么？",
+    "boundary": "未指明品类的光纤不能直接归为高速模块用料。",
+    "follow_up": "能否核对测试设备对应的速率？",
+    "findings": [
+      {
+        "business_id": "business:network-3821-1765-s-152",
+        "source_id": "source:d3b7d074cdf2643fa2096d5d"
+      },
+      {
+        "business_id": "business:network-2417-3821-optest",
+        "source_id": "source:86e74c516a8709d4a15a9046"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sh-688036",
+    "question": "存储合作与 PCB 客户名单各能证明什么？",
+    "boundary": "不能锁定手机型号或具体板型。",
+    "follow_up": "核对供应方是否明确终端产品系列？",
+    "findings": [
+      {
+        "business_id": "business:network-4648-938-c-119",
+        "source_id": "source:cxmt-dram-products-20260520"
+      },
+      {
+        "business_id": "business:network-2441-938-s-23145",
+        "source_id": "source:88658ca475411a631e65abdb"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-301358",
+    "question": "正极材料生产有哪些干燥和研磨设备线索？",
+    "boundary": "不同年份的设备采购不能合成一条新增产线。",
+    "follow_up": "后续是否披露技改或扩产项目编号？",
+    "findings": [
+      {
+        "business_id": "business:network-4631-1165-dry",
+        "source_id": "source:bse-longxin-prospectus-20260618"
+      },
+      {
+        "business_id": "business:network-4635-1165-grind",
+        "source_id": "source:bse-huahui-prospectus-20260414"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001810997",
+    "question": "汽车电子客户记录能证明下一代芯片装车吗？",
+    "boundary": "既有客户关系不能证明新平台已装车。",
+    "follow_up": "检查量产车型配置与域控制器平台？",
+    "findings": [
+      {
+        "business_id": "business:network-2002-2135-s-21",
+        "source_id": "source:6fe2436f14a9604ce4947a2a"
+      },
+      {
+        "business_id": "business:network-5030-2135-thor",
+        "source_id": "source:network-5030"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:sec-cik-0001791706",
+    "question": "线束供货与智驾平台计划分别指向什么？",
+    "boundary": "已有线束关系不能推导新平台配套份额。",
+    "follow_up": "是否披露对应车型和线束代际？",
+    "findings": [
+      {
+        "business_id": "business:network-3529-209-wire",
+        "source_id": "source:c465e41d73fe6b4d74ecbd8d"
+      },
+      {
+        "business_id": "business:network-5030-209-thor",
+        "source_id": "source:network-5030"
+      }
+    ]
+  },
+  {
+    "issuer_id": "issuer:cn-sz-002371",
+    "question": "设备零部件能细到什么程度？",
+    "boundary": "进入前五客户不等于确认具体泵型。",
+    "follow_up": "核对真空泵型号与设备应用工序？",
+    "findings": [
+      {
+        "business_id": "business:network-1182-3321-metal",
+        "source_id": "source:411c03c626e0fd5ce0c5643b"
+      },
+      {
+        "business_id": "business:network-1538-3321-s-133",
+        "source_id": "source:55e699717b6484df6b54ff6c"
+      }
+    ]
   }
 ]

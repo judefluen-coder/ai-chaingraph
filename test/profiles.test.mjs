@@ -51,6 +51,16 @@ test("invalidated edges, mismatched citations and duplicate documents are held f
   assert.equal(resolveProfiles(graph, [{ ...p, findings: p.findings.slice(1) }]).available.size, 0);
 });
 
+test("commercial briefs require two live citations from actual endpoints", () => {
+  const p = profiles.find(r => r.findings[0].business_id);
+  assert.ok(available.has(p.issuer_id));
+  const altered = structuredClone(p);
+  altered.findings[0].source_id = "source:unknown";
+  assert.equal(resolveProfiles(graph, [altered]).available.size, 0);
+  const commercial = graph.commercial.map(r => r.id === p.findings[0].business_id ? { ...r, stage: "withdrawn" } : r);
+  assert.equal(resolveProfiles({ ...graph, commercial }, [p]).stale[0].id, p.issuer_id);
+});
+
 test("a profile-only edit changes the snapshot pin", () => {
   const text = JSON.stringify(graph);
   assert.notEqual(parseDataset(text).snapshotId, parseDataset(text, null, "", JSON.stringify(profiles)).snapshotId);

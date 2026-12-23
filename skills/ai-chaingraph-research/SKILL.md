@@ -15,7 +15,8 @@ description: 使用 AI-ChainGraph MCP 查询上市公司的产业位置、比较
 
 ## 研究任务
 
-- 查型号用 `search_products`，核对发行人；查公司间披露用 `get_commercial_links`，传 issuer_id。direct 返回未归档的公司记录，不证明关系持续。只在明确提到型号时使用 product_id。history 查归档，two_hop 按 first、second 分别引用，不能推断首尾交易。核对 evidence、locator 和 stage；identity_only 只证实主体身份，both 可能是联合发布，名录、验证和采用不等于订单。商业记录的证据随结果返回，不把其 ID 传给产业关系工具。
+- 查型号用 `search_products`，核对发行人；查公司间披露用 `get_commercial_links`，传 issuer_id。direct 返回未归档的公司记录，不证明关系持续。只在明确提到型号时使用 product_id。history 查归档，two_hop 按 first、second 分别引用，不能推断首尾交易。核对 evidence、locator 和 stage；identity_only 只证实主体身份，both 可能是联合发布，名录、验证和采用不等于订单。商业记录的证据随结果返回，也可用 get_relation_evidence 核对 ID。
+- 全程固定 snapshot_id。用 get_product_context 核对部件和代际，不继承客户。get_commercial_network 按方向、市场、类型及证据过滤，depth=2 只返回两段交易。compare_commercial_links 只比较两家公司，不能把共同客户、同款产品或两级路径说成直接供货。independent 表示双方分别披露，不代表双方确认了相同的全部细节。
 
 - 问某环节有哪些公司：用 `search_entities(kind="industry")` 消歧，传 industry_id 给 `list_industry_companies`，按 market（all/a_share/us）筛选。用 positions 的 relation_id 取证；pending 待审，broad 仅表示参与，specific 仍须核对。不能用关键词命中的公司代替节点成员。
 - 问产品、阶段或主体：用 `get_research_brief`，按每条 finding 的 relation_id 核对 evidence 中相同 claim_id 的文档。区分母公司、子公司、参股和自用，规划、送样与批产分开写。保留 boundary 与 follow_up。not_covered 或 review_required 时退回基础档案，不使用旧简报。

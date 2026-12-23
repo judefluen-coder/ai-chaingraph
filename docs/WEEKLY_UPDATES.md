@@ -31,7 +31,13 @@ The local Monday heartbeat is configured separately from GitHub Actions. Actions
 
 `npm run test:research` rebuilds recorded history and checks 20 repeatable questions. `npm run build:sites` includes these checks, the research audit, browser tests and packaging. Product version in `release-revision.json` follows package.json; data version, contract version, source cutoff and change time are independent. A successful local build does not establish deployment parity.
 
-## Commercial disclosures (v1.8.0)
+## Commercial disclosures (v1.9.0)
+
+The web build derives `graph-core.json` and 32 evidence files from the same approved snapshot. Navigation, search, commercial citations and comparison dates are available in the core (1.2 MB gzip budget); industrial excerpts load on selection. Deploy them together with the matching history. A version mismatch must not display stale evidence. The full transmission snapshot remains canonical for MCP and release verification.
+
+The [network batch](../data/weekly-candidates/2026-12-23-network.batch.json) illustrates reviewed product families, same-issuer `predecessor_id` and acyclic `component_ids` (SKU or typed element). Never infer a commercial link from a component or series. Count distinct downstream company triples once, even when several disclosures document a leg.
+
+Confirmation: `independent` requires two endpoint publishers and an explicit reviewed flag for separate disclosures. `both` includes joint releases. `single` is one-sided. `candidate` stays in the review queue only. In addition to expiry checks, inspect weekly `verify_paths`, `seek_product_links`, `expand_network` and `verify_sources` (manual URL checks, not live availability tests).
 
 `npm run audit:research` validates all commercial records and writes coverage, product rotation, single-sided follow-ups, upcoming expiries and candidate excerpts to `output/research-quality.json`. Leads never create links. Read the named parties and transaction stage in the original document. Separate a subsidiary identity check from transaction evidence.
 

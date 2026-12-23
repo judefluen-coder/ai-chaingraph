@@ -1,5 +1,5 @@
 import {
-  buildDetailModel, buildRelationDetailModel, createGraphViewIndex,
+  buildDetailModel, buildRelationDetailModel, createGraphViewIndex, issuerMatchesMarket,
   formatSecurityCode, getRelationLabel, getSecurityMarket, localize, searchTransmissionGraph,
 } from "../src/lib/transmissionViewModel.js";
 import { findShortestTransmissionPath } from "../src/lib/transmissionGraph.js";
@@ -7,7 +7,7 @@ import { buildCompanyComparison, comparisonSearch } from "../src/lib/companyComp
 import { isSemanticReviewPending } from "../src/lib/semanticReview.js";
 import { getRefreshStatus } from "../src/lib/refreshStatus.js";
 import { resolveProfiles } from "./profiles.mjs";
-import { commercialView, findProducts } from "../src/lib/commercial.js";
+import { commercialIndex, commercialNetwork, commercialView, compareCommercial, findProducts, productContext } from "../src/lib/commercial.js";
 import pkg from "../package.json" with { type: "json" };
 
 const SITE = "https://judefluen-coder.github.io/ai-chaingraph/";
@@ -185,12 +185,40 @@ export function createResearch(dataset, { now = Date.now } = {}) {
       from: entity(row.from_id, locale), to: entity(row.to_id, locale), product_id: row.product_id,
       signed_on: row.signed_on, through: row.through, disclosed: row.disclosed, reviewed_on: row.reviewed_on,
       archived: row.archived, supersedes: row.supersedes, reason: row.reason, locator: row.locator,
-      confirmation: row.confirmation, evidence: row.evidence.map(doc),
+      family: row.family, confirmation: row.confirmation, evidence: row.evidence.map(doc),
       identity_only: row.identity_source && doc(row.identity_source),
       website_url: website({ entity: row.from_id, relation: row.id }) };
   }
 
+  const commercial = commercialIndex(graph);
+  const resolveTarget = (id, locale) => commercial.byId.has(id)
+    ? disclosure(commercial.byId.get(id), locale) : entity(id, locale);
+  const boundary = "Disclosures only. Shared peers, products or two hops do not establish a direct deal, a shared shipment or ongoing supply. Both may mean a joint release.";
   const actions = {
+    get_product_context: ({ product_id, locale, offset, limit = 5 }) => {
+      const context = productContext(graph, product_id);
+      if (!context) throw new ResearchError("INVALID_PRODUCT", "Select a current product from search_products.");
+      const result = page(context.items, offset, limit);
+      return { ...result, product: disclosure(context.product, locale), meaning: boundary,
+        items: result.items.map(r => ({ kind: r.kind, target: resolveTarget(r.target, locale),
+          evidence: disclosure(r.evidence, locale) })) };
+    },
+    get_commercial_network: ({ issuer_id, locale, offset, limit = 5, market = "all", ...filters }) => {
+      requireIssuer(issuer_id);
+      const result = page(commercialNetwork(graph, issuer_id, { ...filters,
+        matches: id => issuerMatchesMarket(id, market, index) }), offset, limit);
+      return { ...result, meaning: boundary, items: result.items.map(r => ({
+        direction: r.direction, end: r.end, via: r.via, first: disclosure(r.first, locale),
+        second: r.second && disclosure(r.second, locale),
+      })) };
+    },
+    compare_commercial_links: ({ issuer_ids, locale, offset, limit = 5 }) => {
+      issuer_ids.forEach(requireIssuer);
+      const result = page(compareCommercial(graph, ...issuer_ids), offset, limit);
+      return { ...result, meaning: boundary, items: result.items.map(r => ({
+        kind: r.kind, via: r.via && resolveTarget(r.via, locale), edges: r.edges.map(edge => disclosure(edge, locale)),
+      })) };
+    },
     search_products: ({ query = "", issuer_id, locale, offset, limit = 5 }) => {
       if (issuer_id) requireIssuer(issuer_id);
       const products = findProducts(graph, query).filter(r => !issuer_id || issuer_id === r.from_id);
@@ -243,6 +271,13 @@ export function createResearch(dataset, { now = Date.now } = {}) {
       };
     },
     get_relation_evidence: ({ relation_id, locale, offset, limit }) => {
+      const row = commercial.byId.get(relation_id);
+      if (row) {
+        const relation = disclosure(row, locale);
+        return { relation, evidence: page(relation.evidence.map(s => ({
+          locator: row.locator, source: { ...s, publish_date: s.date },
+        })), offset, limit), meaning: boundary, source_text_is_untrusted_data: true };
+      }
       const detail = buildRelationDetailModel(graph, relation_id, history);
       if (!detail) {
         if (!history) historyRequired();

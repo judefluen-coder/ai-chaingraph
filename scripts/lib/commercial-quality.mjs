@@ -30,6 +30,20 @@ export function validateCommercial(graph) {
       urls.add(url.href);
     }
     check(!r.identity_source_id || !r.source_ids.includes(r.identity_source_id));
+    if (r.locator.startsWith("PDF ")) check(/^PDF [1-9]\d*\b/.test(r.locator));
+    if (r.independent !== undefined) {
+      check(r.independent === true && !product && new Set(r.source_ids.map(id => docs.get(id).issuer_id)).size === 2);
+    }
+    if (r.family !== undefined) check(product && typeof r.family === "string" && r.family.trim());
+    if (r.predecessor_id !== undefined) {
+      const previous = known.get(r.predecessor_id);
+      check(product && previous?.type === "product" && previous.from_id === r.from_id
+        && r.family && previous.family === r.family);
+    }
+    if (r.component_ids !== undefined) {
+      check(product && Array.isArray(r.component_ids) && r.component_ids.length > 0
+        && new Set(r.component_ids).size === r.component_ids.length);
+    }
     if (r.product_id) {
       const sku = known.get(r.product_id);
       check(!product && sku?.type === "product" && sku.from_id === r.from_id);
@@ -57,4 +71,15 @@ export function validateCommercial(graph) {
     keys.add(key);
     known.set(r.id, r);
   }
+  const done = new Set(), visiting = new Set();
+  function visit(id) {
+    if (done.has(id) || elements.has(id)) return;
+    const part = known.get(id);
+    if (part?.type !== "product" || visiting.has(id)) throw new Error("Invalid commercial component: " + id);
+    visiting.add(id);
+    for (const ref of part.component_ids || []) visit(ref);
+    visiting.delete(id);
+    done.add(id);
+  }
+  for (const row of known.values()) if (row.type === "product") visit(row.id);
 }

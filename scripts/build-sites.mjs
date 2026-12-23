@@ -25,6 +25,7 @@ const workerPath = join(packageDist, "server", "index.js");
 const archivePath = join(sitesRoot, "ai-chaingraph-sites.tar.gz");
 const hostingSource = join(projectRoot, ".openai", "hosting.json");
 const requiredSnapshot = "snapshots/transmission-v1.1.json";
+const requiredCore = "snapshots/graph-core.json";
 const requiredStatus = "snapshots/update-status.json";
 const requiredHistory = "snapshots/release-history.json";
 const requiredRevision = "release-revision.json";
@@ -54,7 +55,7 @@ function webPath(filePath) {
 
 function cacheControl(pathname) {
   if (pathname === "/index.html") return "no-cache";
-  if ([requiredSnapshot, requiredStatus, requiredHistory, requiredRevision].some((file) => pathname === `/${file}`)) return "no-store";
+  if (pathname.startsWith("/snapshots/") || pathname === "/" + requiredRevision) return "no-store";
   if (pathname.startsWith("/assets/")) return "public, max-age=31536000, immutable";
   return "public, max-age=3600";
 }
@@ -173,7 +174,7 @@ writeFileSync(
 
 execFileSync(process.execPath, ["--check", workerPath], { stdio: "inherit" });
 const worker = (await import(pathToFileURL(workerPath).href)).default;
-for (const snapshotPath of [requiredSnapshot, requiredStatus, requiredHistory, requiredRevision]) {
+for (const snapshotPath of [requiredSnapshot, requiredCore, requiredStatus, requiredHistory, requiredRevision]) {
   const response = await worker.fetch(new Request(`https://example.com/${snapshotPath}`));
   invariant(response.status === 200, `Sites Worker cannot serve ${snapshotPath}.`);
   invariant(response.headers.get("cache-control") === "no-store", `Sites Worker must not cache ${snapshotPath}.`);

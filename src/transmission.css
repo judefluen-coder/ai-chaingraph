@@ -1326,6 +1326,29 @@ button:disabled {
 .txCommercialEvidence button { cursor: pointer; padding: 0; border: 0; background: none; font: inherit; }
 .txCommercialEvidence :is(button, a) { color: var(--tx-primary); text-align: left; overflow-wrap: anywhere; }
 .txCommercialEvidence :is(button, a):hover { text-decoration: underline; }
+.txSelectedDisclosure { border-left: 3px solid var(--tx-primary); padding: 8px; background: var(--tx-surface-soft); }
+.txPeers { font-size: 12px; margin: 10px 0; overflow-wrap: anywhere; }
+.txPeers summary { cursor: pointer; padding: 8px 0; color: var(--tx-primary); }
+.txPeers details > div { border-top: 1px solid var(--tx-line-soft); padding: 8px 0; }
+.txPeers button { display: block; border: none; background: transparent; padding: 5px 0; font: inherit; text-align: left; color: var(--tx-primary); cursor: pointer; }
+.txPeers button:hover { text-decoration: underline; }
+.txNetworkFilters, .txNetworkFilters > div { display: flex; align-items: center; gap: 4px; }
+.txNetworkFilters { flex-wrap: wrap; padding: 5px 10px; font-size: 11px; color: var(--tx-muted); border-bottom: 1px solid var(--tx-line-soft); }
+.txNetworkFilters select, .txNetworkFilters button { font: inherit; min-height: 28px; cursor: pointer; color: var(--tx-ink); }
+.txNetworkFilters select { background: white; border: 1px solid var(--tx-line); border-radius: 5px; }
+.txNetworkFilters > div:last-child button { display: grid; place-items: center; padding: 0 4px; background: transparent; border: 0; }
+.txNetworkFilters button:disabled { opacity: .35; cursor: default; }
+.txNetworkFilters > span { margin-left: auto; white-space: nowrap; }
+.txNetworkSwitch { flex: none; }
+.txNetworkFilters + .txGraphCanvas .react-flow__edge-text { font-size: 12px; }
+.txNetworkFilters + .txGraphCanvas .react-flow__edge.isSelected .react-flow__edge-path { stroke: var(--tx-primary); stroke-width: 3; }
+.txGraphHeader:has(.txNetworkSwitch) { flex-wrap: wrap; gap: 6px 10px; }
+.txGraphHeader:has(.txNetworkSwitch) .txGraphHeading { min-width: 130px; }
+.txGraphHeader:has(.txNetworkSwitch) .txGraphControls:empty { display: none; }
+@media (max-width: 760px) {
+  .txNetworkSwitch { margin-top: 5px; width: fit-content; }
+  .txNetworkFilters { padding: 4px 6px; }
+}
 
 .txCompanyBrief {
   color: var(--tx-body);

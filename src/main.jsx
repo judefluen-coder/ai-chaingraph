@@ -23,6 +23,7 @@ import {
   getEntityContext,
   getEntityTypeLabel,
   getIndustryNavigation,
+  issuerMatchesMarket,
   localize,
   searchTransmissionGraph,
 } from "./lib/transmissionViewModel.js";
@@ -32,6 +33,8 @@ import {
   traverseTransmissionGraph,
 } from "./lib/transmissionGraph.js";
 import { getCopy, translations } from "./lib/i18n.js";
+import { commercialIndex } from "./lib/commercial.js";
+import { networkFlow } from "./lib/networkFlow.js";
 import { getRefreshStatus } from "./lib/refreshStatus.js";
 import { parseWorkspaceSearch, serializeWorkspaceSearch } from "./lib/workspaceState.js";
 import { createWatchlistRecord, downloadWatchlist, readWatchlist, watchlistStatus, writeWatchlist } from "./lib/watchlist.js";
@@ -59,6 +62,7 @@ function App() {
   const [historyReloadKey, setHistoryReloadKey] = useState(0);
   const [query, setQuery] = useState(initialWorkspaceState.query);
   const [activeId, setActiveId] = useState(initialWorkspaceState.activeId);
+  const [network, setNetwork] = useState(initialWorkspaceState.network);
   const [activeRelationId, setActiveRelationId] = useState(initialWorkspaceState.activeRelationId);
   const [selectedChainId, setSelectedChainId] = useState(initialWorkspaceState.selectedChainId);
   const [marketFilter, setMarketFilter] = useState(initialWorkspaceState.marketFilter);
@@ -143,6 +147,7 @@ function App() {
       setComparisonOpen(next.comparisonIds.length > 0);
       setQuery(next.query);
       setActiveId(next.activeId);
+      setNetwork(next.network);
       setActiveRelationId(next.activeRelationId);
       setSelectedChainId(next.selectedChainId);
       setMarketFilter(next.marketFilter);
@@ -160,6 +165,7 @@ function App() {
   useEffect(() => {
     const search = serializeWorkspaceSearch({
       comparisonIds: comparisonOpen ? comparisonIds : [],
+      network,
       query,
       activeId,
       activeRelationId,
@@ -175,7 +181,7 @@ function App() {
     const nextUrl = `${window.location.pathname}${search}${window.location.hash}`;
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (nextUrl !== currentUrl) window.history.replaceState(window.history.state, "", nextUrl);
-  }, [query, activeId, activeRelationId, selectedChainId, marketFilter, direction, depth, pathStartId, pathTargetId, shockType, locale, comparisonIds, comparisonOpen]);
+  }, [query, activeId, activeRelationId, selectedChainId, marketFilter, direction, depth, pathStartId, pathTargetId, shockType, locale, comparisonIds, comparisonOpen, network]);
 
   const index = useMemo(() => graph ? createGraphViewIndex(graph) : null, [graph]);
   const navigation = useMemo(() => graph ? getIndustryNavigation(graph) : [], [graph]);
@@ -230,8 +236,12 @@ function App() {
     return findShortestTransmissionPath(graph, pathStartId, pathTargetId, { direction, maxDepth: 12 });
   }, [graph, pathStartId, pathTargetId, direction]);
 
+  const canExplore = detail?.kind === "issuer" && !pathStartId && !shockType
+    && commercialIndex(graph).byEndpoint.get(detail.entity.id)?.some(r => !r.archived && r.type !== "product");
+  const business = canExplore && network;
   const flow = useMemo(() => {
     if (!graph) return { nodes: [], edges: [], meta: null };
+    if (business) return networkFlow(graph, index, detail.entity.id, business, marketFilter, layoutDirection, locale);
     if (pathResult) return buildPathFlow(graph, pathResult, { locale, market: marketFilter, layoutDirection });
     if (traversal) return buildTraversalFlow(graph, traversal, {
       locale,
@@ -242,7 +252,7 @@ function App() {
     });
     if (selectedChainId) return buildChainFlow(graph, selectedChainId, { locale, market: marketFilter, direction: layoutDirection });
     return buildOverviewFlow(graph, { locale, market: marketFilter, direction: layoutDirection });
-  }, [graph, pathResult, traversal, selectedChainId, locale, marketFilter, layoutDirection, activeId, shockOverlay]);
+  }, [graph, pathResult, traversal, selectedChainId, locale, marketFilter, layoutDirection, activeId, shockOverlay, business, detail, index]);
 
   const presentation = useMemo(() => graph ? getScopePresentation({
     graph,
@@ -260,6 +270,7 @@ function App() {
   }) : null, [graph, index, locale, copy, activeId, activeEntity, detail, selectedChain, pathStartId, pathTargetId, pathResult, shockSpec]);
 
   function resetWorkspace() {
+    setNetwork(null);
     setComparisonIds([]);
     setComparisonOpen(false);
     setQuery("");
@@ -276,6 +287,7 @@ function App() {
   }
 
   function selectChain(chainId) {
+    setNetwork(null);
     setSelectedChainId(chainId);
     setActiveId(null);
     setActiveRelationId(null);
@@ -288,6 +300,7 @@ function App() {
   function selectEntity(entityId) {
     const entity = index?.entitiesById.get(entityId);
     if (!entity) return;
+    setNetwork(null);
     setMobileDirectoryOpen(false);
     if (pathStartId && !pathTargetId && entityId !== pathStartId) {
       setPathTargetId(entityId);
@@ -333,6 +346,16 @@ function App() {
   }
 
   function selectRelation(relationId) {
+    const record = commercialIndex(graph).byId.get(relationId);
+    if (record) {
+      const peer = record.from_id === detail?.entity.id && record.type !== "product" ? record.to_id : record.from_id;
+      if (!issuerMatchesMarket(peer, marketFilter, index)) setMarketFilter("all");
+      if (![record.from_id, record.to_id].includes(detail?.entity.id)) {
+        selectEntity(record.from_id);
+      }
+      setActiveRelationId(relationId);
+      return;
+    }
     const relation = index?.relationsById.get(relationId) || historicalRelation(historyState.data, relationId);
     if (!relation) return;
     setActiveRelationId(relationId);
@@ -344,6 +367,7 @@ function App() {
   }
 
   function exploreDirection(value) {
+    setNetwork(null);
     setDirection(value);
     setPathStartId(null);
     setPathTargetId(null);
@@ -351,6 +375,16 @@ function App() {
   }
 
   function openRecordedRelation(relationId) {
+    if (commercialIndex(graph).byId.has(relationId)) {
+      setMarketFilter("all");
+      setPathStartId(null);
+      setPathTargetId(null);
+      setActiveId(commercialIndex(graph).byId.get(relationId).from_id);
+      setShockType(null);
+      setNetwork(null);
+      setActiveRelationId(relationId);
+      return;
+    }
     const relation = buildRelationDetailModel(graph, relationId)?.relation;
     if (!relation) return;
     selectEntity(relation.from_id);
@@ -358,6 +392,7 @@ function App() {
   }
 
   function startPath(entityId) {
+    setNetwork(null);
     setActiveId(entityId);
     setPathStartId(entityId);
     setPathTargetId(null);
@@ -366,6 +401,7 @@ function App() {
   }
 
   function runShock(shockType) {
+    setNetwork(null);
     if (!graph || !activeId || !eventCopyKeys[shockType]) return;
     setPathStartId(null);
     setPathTargetId(null);
@@ -374,6 +410,7 @@ function App() {
   }
 
   function closeDetail() {
+    setNetwork(null);
     setActiveId(null);
     setActiveRelationId(null);
     setPathStartId(null);
@@ -481,7 +518,10 @@ function App() {
         locale={locale}
         onLocaleChange={setLocale}
         marketFilter={marketFilter}
-        onMarketFilterChange={setMarketFilter}
+        onMarketFilterChange={value => {
+          setMarketFilter(value);
+          if (business) { setNetwork({ ...business, page: 0 }); setActiveRelationId(null); }
+        }}
         dataVersion={graph.meta.data_version}
         dataStatus={graph.meta.status}
         dataRefresh={graph.meta.refresh}
@@ -501,24 +541,31 @@ function App() {
         <GraphViewport
           flow={flow}
           title={presentation.title}
-          subtitle={presentation.subtitle}
+          subtitle={business ? (locale === "en" ? "Dated disclosures, not a live order book" : "按披露记录展示，不代表持续交易") : presentation.subtitle}
           breadcrumbs={presentation.breadcrumbs}
           statusLabel={graph.meta.status === "building" ? copy.coverageBuilding : null}
           refreshStatus={refreshStatus}
           onOpenUpdates={() => setReleaseOpen(true)}
           showMobileDirectoryToggle={isCompactDirectory && !detail}
           onOpenMobileDirectory={() => setMobileDirectoryOpen(true)}
-          queryControls={queryControls}
+          queryControls={business ? null : queryControls}
+          locale={locale}
+          network={business}
+          onNetwork={canExplore ? value => { setNetwork(value); setActiveRelationId(null); } : null}
           activeRelationId={activeRelationId}
-          onSelect={selectEntity}
-          onSelectRelation={selectRelation}
+          onSelect={id => {
+            selectEntity(id);
+            if (business) setNetwork({ depth: 1, type: "all", direction: "both", page: 0 });
+          }}
+          onSelectRelation={business ? setActiveRelationId : selectRelation}
           directoryOpen={isCompactDirectory && mobileDirectoryOpen && !detail}
           copy={copy}
         />
         {detail ? (
-          <GraphDetailPanel
+          !(business && isCompactDirectory && !activeRelationId) && <GraphDetailPanel
             graph={graph}
             commercialId={activeRelationId}
+            commercialGroup={business && flow.edges.find(e => e.data.records.some(r => r.id === activeRelationId))?.data.records}
             market={marketFilter}
             detail={detail}
             relationDetail={relationDetail}
@@ -548,7 +595,7 @@ function App() {
             onSetPathStart={startPath}
             onRunShock={runShock}
             onClearShock={() => setShockType(null)}
-            onClose={closeDetail}
+            onClose={business && isCompactDirectory ? () => setActiveRelationId(null) : closeDetail}
             interactive={acknowledged}
           />
         ) : (

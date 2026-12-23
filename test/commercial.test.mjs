@@ -3,7 +3,7 @@ import test from "node:test";
 import { loadDataset } from "../agent/dataset.mjs";
 import { validateCommercial } from "../scripts/lib/commercial-quality.mjs";
 import { applyCandidateBatch } from "../scripts/lib/weekly-batches.mjs";
-import { commercialIndex, commercialView } from "../src/lib/commercial.js";
+import { commercialIndex, commercialNetwork, commercialView, compareCommercial, productContext } from "../src/lib/commercial.js";
 import { searchTransmissionGraph } from "../src/lib/transmissionViewModel.js";
 
 const { graph } = await loadDataset();
@@ -34,6 +34,8 @@ test("reject missing, unrelated, duplicate or misstated evidence", () => {
   const invalid = patch => assert.throws(() => validateCommercial({ ...graph, commercial: [{ ...row, ...patch }] }), /Invalid commercial/);
   invalid({ source_ids: [] });
   invalid({ locator: "" });
+  invalid({ locator: "PDF 4NP" });
+  invalid({ independent: true });
   invalid({ source_ids: ["missing"] });
   invalid({ source_ids: ["source:unitree-joints-20260602"] });
   invalid({ stage: "listed" });
@@ -59,6 +61,29 @@ test("two hops require two distinct trade disclosures; weekly cutoff archives ex
     meta: { ...graph.meta, refresh: { last_checked_at } } }).byId.get(row.id).archived;
   assert.equal(archive("2032-12-31"), false);
   assert.equal(archive("2033-01-01"), true);
+});
+
+test("product families do not share customer records and components cannot form cycles", () => {
+  const thor = productContext(graph, "sku:thor");
+  assert.ok(thor.items.some(x => x.kind === "previous" && x.target === "sku:orin"));
+  assert.ok(thor.items.filter(x => x.kind === "link").every(x => x.evidence.stage === "plan"));
+  assert.ok(productContext(graph, "sku:en1").items.some(x => x.kind === "assembly" && x.target === "sku:t1x"));
+  const invalid = patch => assert.throws(() => validateCommercial({ ...graph, commercial: graph.commercial.map(
+    r => r.id === "sku:en1" ? { ...r, ...patch } : r) }), /Invalid commercial/);
+  invalid({ component_ids: ["sku:t1x"] });
+  invalid({ component_ids: ["sku:unknown"] });
+  invalid({ predecessor_id: "sku:rtx" });
+});
+
+test("both legs obey filters; comparisons preserve trade direction and independent evidence", () => {
+  const route = commercialNetwork(graph, kingsoft, { depth: 2, direction: "downstream" })[0];
+  assert.equal(route.via, unitree);
+  assert.equal(commercialNetwork(graph, kingsoft, { depth: 2, type: "adopt" }).length, 0);
+  assert.equal(commercialNetwork(graph, kingsoft, { depth: 2, matches: id => id !== route.end }).length, 0);
+  const reverse = compareCommercial(graph, route.end, kingsoft).find(r => r.kind === "path");
+  assert.deepEqual(reverse.edges.map(r => r.id), [route.first.id, route.second.id]);
+  const both = commercialNetwork(graph, "issuer:cn-sh-688825", { confirmation: "independent" });
+  assert.ok(both.some(x => x.end === "issuer:cn-sh-603986" && x.first.evidence.length === 2));
 });
 
 test("reviewed withdrawal is replayable, preserves history and stops traversal", () => {

@@ -228,7 +228,7 @@ export function searchTransmissionGraph(graph, query, options = {}) {
     const match = terms.includes(normalized) ? termScore : searchScore(normalized, fields);
     if (!match) continue;
     // Keep the chain entry reachable when several subnodes match a broad term.
-    const score = exactChild ? 122 : entity.entity_type === "chain" && match < 120 ? match + 5 : match;
+    const score = exactChild ? 122 : entity.entity_type === "chain" && match < 120 ? Math.min(114, match + 30) : match;
     const chainId = getEntityChainId(graph, entity.id);
     const chain = chainId ? index.entitiesById.get(chainId) : null;
     results.push({
@@ -574,6 +574,8 @@ export function buildRelationDetailModel(graph, relationId, history = graph.rele
     relation,
     from: index.entitiesById.get(relation.from_id),
     to: index.entitiesById.get(relation.to_id),
+    chunk: relation.evidence_chunk ?? graph.archived_chunks?.[relation.id],
+    updatedAt: graph.meta?.updated_at,
     evidence: getRelationEvidence(graph, relation.id, history),
   };
 }
@@ -736,7 +738,7 @@ function buildRelationEdge(relation, locale, options = {}) {
   };
 }
 
-function layoutFlow(nodes, edges, options) {
+export function layoutFlow(nodes, edges, options) {
   if (nodes.length === 0) return { nodes: [], edges };
   const layout = new dagre.graphlib.Graph({ multigraph: true }).setDefaultEdgeLabel(() => ({}));
   layout.setGraph({
