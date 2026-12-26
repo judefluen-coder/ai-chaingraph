@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from "react";
-import { Menu, Search, X } from "lucide-react";
+import { Link2, Menu, PanelLeftClose, PanelLeftOpen, Search, X } from "lucide-react";
 
 export function TopBar({
   query,
@@ -8,6 +8,10 @@ export function TopBar({
   onSelectSearchResult,
   onOpenNavigation,
   navigationOpen,
+  collapsed,
+  onCollapse,
+  onCopyLink,
+  locale,
   searchPlaceholder,
   copy,
 }) {
@@ -15,6 +19,7 @@ export function TopBar({
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const showResults = searchOpen && query.trim();
+  const sidebarLabel = collapsed ? (locale === "en" ? "Expand sidebar" : "展开侧栏") : (locale === "en" ? "Collapse sidebar" : "收起侧栏");
 
   useEffect(() => {
     setActiveIndex(-1);
@@ -29,6 +34,10 @@ export function TopBar({
 
   return (
     <header className="txTopbar">
+      <button type="button" className="txUtilityButton txCollapse" title={sidebarLabel}
+        aria-label={sidebarLabel} aria-expanded={!collapsed} onClick={onCollapse}>
+        {collapsed ? <PanelLeftOpen size={19} /> : <PanelLeftClose size={19} />}
+      </button>
       <button
         className="txMobileMenu"
         type="button"
@@ -114,6 +123,8 @@ export function TopBar({
           </div>
         )}
       </div>
+      <button type="button" className="txUtilityButton txShare" title={copy.copyResearchLink}
+        aria-label={copy.copyResearchLink} onClick={onCopyLink}><Link2 size={18} /></button>
     </header>
   );
 }

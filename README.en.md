@@ -8,7 +8,7 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 [GitHub Pages](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites mirror](https://ai-chaingraph.judefluen.chatgpt.site/) · [简体中文](README.md)
 
-[![Product](https://img.shields.io/badge/product-v1.9.0-1659a5)](package.json)
+[![Product](https://img.shields.io/badge/product-v2.0.0-1659a5)](package.json)
 [![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
@@ -17,7 +17,14 @@ Trace directed industry relationships from materials, chips, and compute infrast
 
 </div>
 
-## v1.9.0: Follow a business link back to its evidence
+## v2.0.0: From a branch to a disclosure
+
+1. **Overview** opens on the main links. Hover or tab to a chain to see its neighbors. Switch to **All links** for reverse and cross-column dependencies. Main links are a layout choice, not a ranking.
+2. **Industry** opens on selected branches. Use **Branch** to jump to a position. Totals describe the full query, not just the nodes on screen.
+3. **Business** separates counterparties, disclosures and products. Jump to IBM from NVIDIA to see records grouped by type, each with its own date, stage and source.
+4. **Share** the current branch or selected disclosure from the search bar. Links retain language and filters, not private notes. Collapse the details sheet on a phone to explore the graph.
+
+### Follow a business link back to its evidence
 
 Search for [G1](https://judefluen-coder.github.io/ai-chaingraph/?entity=issuer%3Acn-sh-688836&relation=sku%3Ag1). Unitree's customer disclosure names JD but does not identify a model. The company link is therefore not a G1 sale. Open [Kingsoft Cloud](https://judefluen-coder.github.io/ai-chaingraph/?entity=issuer%3Asec-cik-0001795589) and expand **Products & business links → Two-hop paths** to check each disclosure separately.
 
@@ -59,7 +66,7 @@ Search for **HBM** and open the industry node to inspect issuer actions and sour
 
 The existing layout now uses improved acronym, legal-name and ticker matching. Weekly review includes historical leads, with corrections preserved in recorded history. [Research audit and evidence sample (Chinese)](docs/weekly-reviews/2026-12-22.md) · [Review workflow](docs/WEEKLY_UPDATES.md)
 
-[![AI-ChainGraph industry transmission overview](docs/assets/ai-chaingraph-v1.1-overview.png)](https://judefluen-coder.github.io/ai-chaingraph/)
+[![AI-ChainGraph industry transmission overview](docs/assets/v2-overview-en.png)](https://judefluen-coder.github.io/ai-chaingraph/)
 
 > AI-ChainGraph is not another list of "AI concept stocks." It answers: **What does a company actually do in the AI value chain, where does it sit, how is it connected upstream and downstream, and which public source supports that conclusion?**
 
