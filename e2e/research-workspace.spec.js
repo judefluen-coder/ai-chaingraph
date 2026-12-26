@@ -140,12 +140,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   }
 }
 
-test("desktop and mobile directories become usable promptly after the snapshot arrives", async ({ page }) => {
+test("desktop and mobile graph nodes become usable promptly after the snapshot arrives", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("ai-chaingraph-disclaimer", "ack");
     localStorage.setItem("ai-chaingraph-locale", "zh");
     const observer = new MutationObserver(() => {
-      if (document.querySelector(".txScopeInspector")) {
+      if (document.querySelector(".txChainNode .txNodeBody")) {
         window.graphReadyAt = performance.now();
         observer.disconnect();
       }
@@ -156,7 +156,8 @@ test("desktop and mobile directories become usable promptly after the snapshot a
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     await page.goto("./");
-    await expect(page.locator(".txScopeInspector")).toBeVisible();
+    await expect(page.locator(".txChainNode .txNodeBody").first()).toBeInViewport();
+    await expect(page.locator(".txScopeInspector")).toBeHidden();
     const readyAfterSnapshotMs = await page.evaluate(() => {
       const snapshot = performance.getEntriesByType("resource").find((entry) => entry.name.endsWith("/snapshots/graph-core.json"));
       return window.graphReadyAt - snapshot?.responseEnd;
@@ -175,7 +176,7 @@ test("desktop search opens a source-backed relation", async ({ page }) => {
   });
   await page.goto("./");
 
-  await expect(page.locator(".txScopeInspector")).toBeVisible();
+  await expect(page.locator(".txChainNode").first()).toBeInViewport();
   await expect(page.locator(".txSidebarDataState small span").first()).toContainText(/最近核验\s+\d{4}-\d{2}-\d{2}/);
   await expect(page.locator(".txSidebarDataState small span").last()).toContainText(/已收录来源截止\s+\d{4}-\d{2}-\d{2}/);
   await page.getByRole("combobox", { name: "搜索图谱" }).fill("鸿富诚");
@@ -262,11 +263,12 @@ test("mobile directory, search, and detail remain reachable", async ({ page }) =
   await page.goto("./");
 
   await page.getByRole("button", { name: "进入图谱" }).click();
+  await page.getByRole("button", { name: "浏览产业目录" }).click();
   const directory = page.locator(".txScopeInspector");
   await expect(directory).toBeVisible();
   await expect(directory.getByRole("button", { name: "查看图谱" })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
-  await expect(page.getByRole("combobox", { name: "搜索图谱" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "复制当前研究链接" })).toBeFocused();
   const freshness = directory.locator(".txScopeFreshness");
   await expect(freshness.locator("small").first()).toHaveText("最近核验");
   await expect(freshness.locator("strong").first()).toHaveText(/\d{4}-\d{2}-\d{2}/);
@@ -375,6 +377,7 @@ test("mobile graph shows an overview map and can fit off-screen nodes", async ({
     localStorage.setItem("ai-chaingraph-locale", "zh");
   });
   await page.goto("./?chain=chain%3Aadvanced_packaging_memory");
+  await page.getByRole("button", { name: "浏览产业目录" }).click();
   await page.getByRole("button", { name: "查看图谱" }).click();
 
   const miniMap = page.locator(".react-flow__minimap");
@@ -607,7 +610,7 @@ test("graph remains usable while optional update history is delayed", async ({ p
   });
   await page.goto("./");
 
-  await expect(page.locator(".txScopeInspector")).toBeVisible();
+  await expect(page.locator(".txChainNode").first()).toBeInViewport();
   await page.getByRole("combobox", { name: "搜索图谱" }).fill("鸿富诚");
   await expect(page.getByRole("option", { name: /鸿富诚/ })).toBeVisible();
   await page.locator(".txSidebarDataState").click();
@@ -668,7 +671,7 @@ test("retrying update history does not reload the graph snapshot", async ({ page
   });
   await page.goto("./");
 
-  await expect(page.locator(".txScopeInspector")).toBeVisible();
+  await expect(page.locator(".txChainNode").first()).toBeInViewport();
   await page.locator(".txSidebarDataState").click();
   const dialog = page.getByRole("dialog", { name: "数据版本与更新" });
   await dialog.getByText("查看更新记录").click();

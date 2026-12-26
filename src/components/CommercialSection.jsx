@@ -25,10 +25,10 @@ export function CommercialSection({ graph, entity, market = "all", selectedId, l
     {name(s.issuer_id)} · {s.publish_date} · {localized(s, "title")}
   </a>;
 
-  function evidence(r) {
+  function evidence(r, summarized = false) {
     return <div className="txCommercialEvidence">
       <div>{link(r.from_id)} → {link(r.to_id)}</div>
-      <strong>{localized(r)}</strong>
+      {!summarized && <strong>{localized(r)}</strong>}
       <div>{t(...commercialTypes[r.type])} · {t(...commercialStages[r.stage])}
         {r.product_id && <> · {productLink(r.product_id)}</>}</div>
       {r.family && <div>{t("产品系列", "Family")} · {r.family}</div>}
@@ -45,6 +45,9 @@ export function CommercialSection({ graph, entity, market = "all", selectedId, l
   }
 
   const current = direct.filter(r => !r.archived);
+  const products = current.filter(r => r.type === "product");
+  const archived = direct.length - current.length;
+  const types = [...new Set(groupRecords?.map(r => r.type))];
   function group(title, rows) {
     if (!rows.length) return null;
     const active = rows.some(r => r.id === expandedId);
@@ -64,15 +67,26 @@ export function CommercialSection({ graph, entity, market = "all", selectedId, l
   }
   const trade = r => ["supply", "contract"].includes(r.type);
   return <details className="txDetailSection txCommercial" open={selected || undefined}>
-    <summary ref={selected ? headingRef : null}>{t("产品与商业关系", "Products & business links")} · {direct.length}</summary>
+    <summary ref={selected ? headingRef : null}>{t("产品与商业关系", "Products & business links")}
+      <small>{products.length} {t("项产品", "products")} · {current.length - products.length} {t("条商业披露", "business disclosures")}
+        {archived > 0 && <> · {archived} {t("条历史记录", "archived")}</>}</small>
+    </summary>
     <p>{t("按披露记录展示，不代表持续交易。名录、验证、采用或合作不等于订单。", "Dated disclosures, not ongoing business. Listings, validation, adoption and cooperation are not orders.")}</p>
     {groupRecords?.length > 0 && <section className="txSelectedDisclosure">
-      <strong>{t("当前连线", "Selected edge")} · {groupRecords.length}</strong>
-      {groupRecords.map(r => <details key={r.id} open={selectedId === r.id || undefined}>
-          <summary>{localized(r)} · {t(...commercialStages[r.stage])}</summary>{evidence(r)}
-      </details>)}
+      <strong>{name(groupRecords[0].from_id)} → {name(groupRecords[0].to_id)}</strong>
+      <small>{groupRecords.length} {t("条披露", "disclosures")} · {types.length} {t("类关系", "link types")}</small>
+      {types.map(type => {
+        const rows = groupRecords.filter(r => r.type === type);
+        return <section key={type}>
+          <h4>{t(...commercialTypes[type])} · {rows.length}</h4>
+          {rows.map(r => <details key={r.id} open={selectedId === r.id || undefined}>
+            <summary>{localized(r)}<small>{r.disclosed} · {t(...commercialStages[r.stage])}</small></summary>
+            {evidence(r, true)}
+          </details>)}
+        </section>;
+      })}
     </section>}
-    {group(t("具体产品", "Products"), current.filter(r => r.type === "product"))}
+    {group(t("具体产品", "Products"), products)}
     {group(t("上游供货与协议", "Inbound supply & agreements"), current.filter(r => trade(r) && r.to_id === entity.id))}
     {group(t("下游供货与协议", "Outbound supply & agreements"), current.filter(r => trade(r) && r.from_id === entity.id))}
     {group(t("供应商名录", "Supplier listings"), current.filter(r => r.type === "supplier"))}

@@ -9,6 +9,8 @@ import {
   ArrowUpRight,
   Building2,
   ChevronRight,
+  ChevronsDown,
+  ChevronsUp,
   ExternalLink,
   FileText,
   GitCompareArrows,
@@ -71,10 +73,16 @@ export function GraphDetailPanel({
   interactive,
 }) {
   const [showAllCompanies, setShowAllCompanies] = useState(false);
+  const [minimized, setMinimized] = useState(false);
+  const toggleLabel = minimized ? (locale === "en" ? "Expand details" : "展开详情") : (locale === "en" ? "Minimize details" : "收起详情");
   const [eventType, setEventType] = useState("demand_up");
   const panelRef = useRef(null);
   const headingRef = useRef(null);
   const evidenceRef = useRef(null);
+
+  useEffect(() => {
+    setMinimized(false);
+  }, [detail?.entity?.id, commercialId, pathStartId]);
 
   useEffect(() => {
     setShowAllCompanies(false);
@@ -87,7 +95,7 @@ export function GraphDetailPanel({
   }, [detail?.entity?.id, interactive, relationDetail?.relation.id]);
 
   useEffect(() => {
-    if (!relationDetail && !commercialId) return;
+    if (minimized || (!relationDetail && !commercialId)) return;
     const panel = panelRef.current;
     const heading = evidenceRef.current;
     if (!panel || !heading) return;
@@ -98,7 +106,7 @@ export function GraphDetailPanel({
     const top = panel.scrollTop + headingBounds.top - panelBounds.top - headerHeight - 12;
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     panel.scrollTo({ top, behavior });
-  }, [relationDetail?.relation.id, commercialId]);
+  }, [relationDetail?.relation.id, commercialId, minimized]);
 
   if (!detail) return null;
   const { entity } = detail;
@@ -106,7 +114,7 @@ export function GraphDetailPanel({
   const codes = securities.map(formatSecurityCode).filter(Boolean).join(" · ");
 
   return (
-    <aside ref={panelRef} className="txDetailPanel" aria-label={copy.industryPosition}>
+    <aside ref={panelRef} className={`txDetailPanel${minimized ? " isMinimized" : ""}${commercialId ? " hasEvidence" : ""}`} aria-label={copy.industryPosition}>
       <header className="txDetailHeader txEvidenceHeader">
         <div>
           <span>{getEntityTypeLabel(entity.entity_type, locale)}</span>
@@ -118,6 +126,10 @@ export function GraphDetailPanel({
             {refreshStatus?.state !== "current" && <em>{refreshStatus?.state === "stale" ? copy.reviewOverdue : copy.reviewUnknown}</em>}
           </button>
         </div>
+        <button type="button" className="txIconButton txMinimize" aria-label={toggleLabel} title={toggleLabel}
+          aria-expanded={!minimized} onClick={() => setMinimized(value => !value)}>
+          {minimized ? <ChevronsUp size={20} /> : <ChevronsDown size={20} />}
+        </button>
         <button type="button" className="txIconButton" aria-label={copy.closeDetails} title={copy.closeDetails} onClick={onClose}>
           <X size={18} strokeWidth={1.8} />
         </button>
