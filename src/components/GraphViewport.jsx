@@ -1,13 +1,27 @@
-import { useCallback, useEffect, useMemo, useRef } from "react";
-import ReactFlow, { Background, Controls, Handle, MarkerType, MiniMap, Position } from "reactflow";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import ReactFlow, { Background, BaseEdge, ControlButton, Controls, getBezierPath, Handle, MarkerType, MiniMap, Position } from "reactflow";
 import "reactflow/dist/style.css";
-import { ArrowRight, ChevronLeft, ChevronRight, GitCompareArrows, ListTree, Route, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Crosshair, GitCompareArrows, ListTree, Route, X } from "lucide-react";
 import { commercialTypes } from "../lib/commercial.js";
+import { readingFlow } from "../lib/readingFlow.js";
 
 const nodeTypes = { transmissionNode: TransmissionNode };
+const edgeTypes = { branch: BranchEdge };
+const HighlightContext = createContext(null);
+
+// Place each label near the outer end of a fan, away from the common junction.
+function BranchEdge(props) {
+  const [path, x, y] = getBezierPath(props);
+  const { sourceX, targetX, sourceY, targetY, sourcePosition, data } = props;
+  const vertical = sourcePosition === Position.Bottom;
+  const offset = data.incoming ? -0.32 : 0.32;
+  return <BaseEdge {...props} path={path}
+    labelX={vertical ? x + (targetX - sourceX) * offset : x}
+    labelY={vertical ? y : y + (targetY - sourceY) * offset} />;
+}
 
 export function GraphViewport({
-  flow,
+  flow: complete,
   title,
   subtitle,
   breadcrumbs,
@@ -23,33 +37,94 @@ export function GraphViewport({
   activeRelationId,
   onSelect,
   onSelectRelation,
+  onClearRelation,
+  reading,
+  onReading,
+  collapsed,
   directoryOpen,
   copy,
 }) {
   const flowInstanceRef = useRef(null);
   const fitFrameRef = useRef(null);
+  const canvasRef = useRef(null);
+  const { expanded = false, branch } = reading;
+  const [hoverId, setHoverId] = useState(null);
+  const [keyboardId, setKeyboardId] = useState(null);
+  const [hoverEdge, setHoverEdge] = useState(null);
+  const en = locale === "en";
+  const overview = complete.meta?.mode === "overview";
+  const traversal = complete.meta?.mode === "traversal";
+  const flow = useMemo(() => readingFlow(complete, branch, activeRelationId, expanded),
+    [complete, branch, expanded, activeRelationId]);
+  const selected = flow.edges.find(edge => edge.id === activeRelationId || edge.data?.records?.some(r => r.id === activeRelationId));
+  const steps = flow.meta?.mode === "path" ? flow.edges.filter(edge => !edge.data.mapping) : [];
+  const stepIndex = Math.max(0, steps.indexOf(selected));
+  const focus = flow.nodes.find(n => n.id === (keyboardId || hoverId))?.id;
+  const anchor = (!keyboardId && flow.edges.find(edge => edge.id === hoverEdge)) || (!focus && selected);
+  const highlighted = useMemo(() => {
+    if (anchor) return new Set([anchor.source, anchor.target]);
+    if (!focus) return null;
+    const related = new Set([focus]);
+    for (const edge of flow.edges) {
+      if (edge.source === focus) related.add(edge.target);
+      if (edge.target === focus) related.add(edge.source);
+    }
+    return related;
+  }, [anchor, focus, flow.edges]);
+  const renderedNodes = useMemo(() => flow.nodes.map(node => ({
+    ...node,
+    ariaLabel: [node.data.title, node.data.subtitle].join(" · "),
+  })), [flow.nodes]);
   const isVertical = flow.nodes.some((node) => node.data?.layoutDirection === "TB");
-  const fitViewOptions = useMemo(() => ({ padding: network ? 0.08 : isVertical ? 0.1 : 0.16,
-    minZoom: isVertical && !network ? 0.58 : 0.2, maxZoom: 1.04 }), [isVertical, network]);
-  const allViewOptions = useMemo(() => ({ padding: 0.1, minZoom: 0.16, maxZoom: 1.04 }), []);
+  const fitViewOptions = useMemo(() => {
+    const firstDepth = isVertical && flow.nodes.some(node => node.data.kind === "issuer") ? 0 : 1;
+    const nodes = overview && isVertical ? flow.nodes.filter(n => n.position.y < 400)
+      : selected && !network ? flow.nodes.filter(n => [selected.source, selected.target].includes(n.id))
+      : flow.meta?.mode === "path" ? flow.nodes.slice(0, isVertical ? 2 : 3)
+      : flow.meta?.focused ? flow.nodes.filter(n => n.id === flow.meta.rootId || n.data.depth <= firstDepth)
+      : flow.meta?.rootId && !network && !flow.meta.focused && !expanded ? flow.nodes.filter(n => n.id === flow.meta.rootId)
+      : undefined;
+    const minZoom = expanded && !overview && !selected ? 0.02 : network || (isVertical && (traversal || selected)) ? 0.52 : 0.78;
+    return { nodes, padding: 0.09, minZoom, maxZoom: 1.06 };
+  }, [flow, isVertical, network, overview, selected, expanded, traversal]);
+  const allViewOptions = useMemo(() => ({ padding: 0.1, minZoom: 0.02, maxZoom: 1.04 }), []);
   const renderedEdges = useMemo(() => {
     const names = new Map(flow.nodes.map((node) => [node.id, node.data?.title || node.id]));
     return flow.edges.map((edge) => {
       const canOpenEvidence = Boolean(edge.data?.relationId);
+      const lit = anchor ? anchor === edge : focus && (edge.source === focus || edge.target === focus);
+      const side = focus || flow.meta?.rootId;
+      const tone = edge.className.includes("isCommercial") ? "isCommercial"
+        : edge.target === side ? "isUpstream" : edge.source === side && !edge.data?.mapping ? "isDownstream" : "";
       const description = [names.get(edge.source) || edge.source, edge.label, names.get(edge.target) || edge.target].filter(Boolean).join(" · ");
       return {
         ...edge,
+        type: network || flow.meta?.focused ? "branch" : edge.type,
+        data: { ...edge.data, incoming: edge.target === flow.meta?.rootId },
+        hidden: overview && !expanded && !edge.data.primary && !lit,
+        label: (overview && edge.id !== hoverEdge) || (!network && !lit && flow.edges.length > 12) ? undefined : edge.label,
         ariaLabel: canOpenEvidence ? `${description} · ${copy.evidence}` : description,
         focusable: canOpenEvidence,
-        className: `${edge.className || ""}${edge.id === activeRelationId || edge.data?.records?.some(r => r.id === activeRelationId) ? " isSelected" : ""}`.trim(),
-        markerEnd: { type: MarkerType.ArrowClosed, width: 15, height: 15 },
+        className: [edge.className, tone, lit ? "isSelected" : highlighted ? "isDim" : ""].join(" "),
+        markerEnd: { type: MarkerType.ArrowClosed, width: 14, height: 14, color: lit ? "#2355cf" : "#7486a2" },
       };
     });
-  }, [flow.edges, flow.nodes, activeRelationId, copy.evidence]);
+  }, [flow, anchor, focus, highlighted, expanded, overview, network, copy.evidence, hoverEdge]);
   const hasPendingEdges = flow.edges.some((edge) => edge.data?.semanticReviewPending);
 
   function openFocusedEdge(event) {
+    if (event.key === "Escape" && activeRelationId) {
+      onClearRelation();
+      return;
+    }
     if (event.key !== "Enter" && event.key !== " ") return;
+    const nodeId = event.target.closest?.(".react-flow__node")?.getAttribute("data-id");
+    if (nodeId) {
+      event.preventDefault();
+      event.stopPropagation();
+      onSelect(nodeId);
+      return;
+    }
     // React Flow selects focused edges on these keys but does not invoke onEdgeClick.
     const edgeTestId = event.target.closest?.(".react-flow__edge")?.getAttribute("data-testid");
     const relationId = renderedEdges.find((edge) => edgeTestId === `rf__edge-${edge.id}`)?.data?.relationId;
@@ -59,26 +134,35 @@ export function GraphViewport({
     onSelectRelation(relationId);
   }
 
-  const fitGraph = useCallback(() => {
+  const fitGraph = useCallback((animate = false) => {
     if (!flowInstanceRef.current || flow.nodes.length === 0) return;
     if (fitFrameRef.current) cancelAnimationFrame(fitFrameRef.current);
     fitFrameRef.current = requestAnimationFrame(() => {
-      fitFrameRef.current = requestAnimationFrame(() => flowInstanceRef.current?.fitView(fitViewOptions));
+      const duration = animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 200 : 0;
+      fitFrameRef.current = requestAnimationFrame(() => flowInstanceRef.current?.fitView({ ...fitViewOptions, duration }));
     });
   }, [fitViewOptions, flow.nodes.length]);
 
   useEffect(() => {
-    fitGraph();
-  }, [fitGraph, flow.nodes, flow.meta?.mode]);
+    fitGraph(Boolean(selected && !network));
+  }, [fitGraph, selected, network, collapsed]);
 
   useEffect(() => {
+    let lastHeight = canvasRef.current.clientHeight;
+    const observer = new ResizeObserver(([entry]) => {
+      const height = entry.target.clientHeight;
+      if (isVertical && height !== lastHeight) fitGraph();
+      lastHeight = height;
+    });
+    observer.observe(canvasRef.current);
     return () => {
+      observer.disconnect();
       if (fitFrameRef.current) cancelAnimationFrame(fitFrameRef.current);
     };
-  }, []);
+  }, [isVertical, fitGraph]);
 
   return (
-    <section className="txGraphViewport" inert={directoryOpen ? "" : undefined}>
+    <section className={`txGraphViewport mode-${flow.meta?.mode}`} inert={directoryOpen ? "" : undefined}>
       <header className="txGraphHeader">
         <div className="txGraphHeading">
           <div className="txGraphContext">
@@ -113,24 +197,56 @@ export function GraphViewport({
         <GraphQueryControls controls={queryControls} copy={copy} />
       </header>
 
-      {network ? <NetworkFilters value={network} update={onNetwork} meta={flow.meta} en={locale === "en"} /> : <GraphStats meta={flow.meta} copy={copy} />}
+      {network ? <NetworkFilters value={network} update={onNetwork} meta={flow.meta} en={en} /> : <GraphStats meta={flow.meta} copy={copy}>
+        {steps.length > 0 && <div className="txReadingTools txPathSteps">
+          <button type="button" title={en ? "Previous step" : "上一段"} disabled={!stepIndex}
+            onClick={() => onSelectRelation(steps[stepIndex - 1].id)}><ChevronLeft size={16} /></button>
+          <button type="button" aria-live="polite" onClick={() => onSelectRelation(steps[stepIndex].id)}>
+            {en ? "Evidence" : "逐段证据"} · {stepIndex + 1}/{steps.length}
+          </button>
+          <button type="button" title={en ? "Next step" : "下一段"} disabled={stepIndex === steps.length - 1}
+            onClick={() => onSelectRelation(steps[stepIndex + 1].id)}><ChevronRight size={16} /></button>
+        </div>}
+        {(overview || traversal) && <div className="txReadingTools">
+          {flow.meta?.focused && flow.meta.pages > 1 && <JumpMenu meta={flow.meta} en={en}
+            label={en ? "Branch" : "定位分支"} onJump={next => { onClearRelation(); onReading({ expanded: false, branch: next.id }); }} />}
+          <div className="txSegmented">
+            {[false, true].map(all => <button type="button" key={String(all)}
+              aria-pressed={expanded === all} className={expanded === all ? "isActive" : ""}
+              onClick={() => { onReading({ expanded: all, branch }); onClearRelation(); }}>
+              {all ? (en ? "All links" : "全部连线") : overview ? (en ? "Main links" : "主干关系") : (en ? "Focus" : "聚焦")}
+            </button>)}
+          </div>
+        </div>}
+      </GraphStats>}
 
-      <div className="txGraphCanvas" onKeyDownCapture={openFocusedEdge}>
+      <div className="txGraphCanvas" ref={canvasRef} onKeyDownCapture={openFocusedEdge}
+        onFocus={event => {
+          const node = event.target.closest?.(".react-flow__node");
+          if (node) setKeyboardId(node.dataset.id);
+        }} onBlur={() => setKeyboardId(null)}>
         {flow.nodes.length === 0 && (
           <div className="txGraphEmpty">
             <Route size={24} strokeWidth={1.6} />
             <strong>{network ? (locale === "en" ? "No matching disclosures" : "暂无符合条件的披露") : copy.noPath}</strong>
           </div>
         )}
+        <HighlightContext.Provider value={highlighted}>
         <ReactFlow
           key={`${flow.meta?.mode || "graph"}-${isVertical ? "vertical" : "horizontal"}`}
-          nodes={flow.nodes}
+          nodes={renderedNodes}
           edges={renderedEdges}
           nodeTypes={nodeTypes}
-          onNodeClick={(_, node) => onSelect(node.id)}
+          edgeTypes={edgeTypes}
+          onNodeMouseEnter={(_, node) => setHoverId(node.id)}
+          onNodeMouseLeave={() => setHoverId(null)}
+          onEdgeMouseEnter={(_, edge) => setHoverEdge(edge.id)}
+          onEdgeMouseLeave={() => setHoverEdge(null)}
+          onPaneClick={onClearRelation}
+          onNodeClick={(_, node) => { setHoverId(null); onSelect(node.id); }}
           onEdgeClick={(_, edge) => {
             const relationId = edge.data?.relationId;
-            if (relationId) onSelectRelation(relationId);
+            if (relationId) { setHoverEdge(null); onSelectRelation(relationId); }
           }}
           nodesDraggable={false}
           nodesConnectable={false}
@@ -141,27 +257,38 @@ export function GraphViewport({
             flowInstanceRef.current = instance;
             fitGraph();
           }}
-          minZoom={0.16}
+          minZoom={0.02}
           maxZoom={1.55}
-          onlyRenderVisibleElements
           defaultEdgeOptions={{ markerEnd: { type: MarkerType.ArrowClosed, width: 15, height: 15 } }}
         >
           <Background color="#d8dee8" gap={24} size={1} />
-          <Controls position="bottom-left" showInteractive={false} fitViewOptions={allViewOptions} />
-          {isVertical && !network && <MiniMap position="top-right" style={{ width: 112, height: 84 }} pannable zoomable ariaLabel={copy.graphMiniMap} maskColor="rgba(61, 89, 148, 0.18)" />}
+          <Controls position="bottom-left" showInteractive={false} fitViewOptions={allViewOptions}>
+            <ControlButton title={en ? "Refocus" : "回到焦点"} aria-label={en ? "Refocus" : "回到焦点"} onClick={() => fitGraph(true)}><Crosshair /></ControlButton>
+          </Controls>
+          {isVertical && !network && <MiniMap position="bottom-right" style={{ width: 76, height: 48 }} pannable zoomable ariaLabel={copy.graphMiniMap} maskColor="rgba(61, 89, 148, 0.18)" />}
         </ReactFlow>
+        </HighlightContext.Provider>
         <div className="txGraphLegend" aria-label={copy.factDirection}>
           {network ? <span>{network.depth === 2
             ? (locale === "en" ? "Separate disclosures, not a direct deal" : "两段独立披露，不代表首尾交易")
             : (locale === "en" ? "Adoption and listings are not orders" : "采用、合作与名录不等于订单")}</span>
             : <><span><i className="isFact" />{copy.factDirection}</span>
-              <span><i className="isCross" />{copy.crossChain}</span></>}
+              {!overview && <span><i className="isCross" />{copy.crossChain}</span>}</>}
           {hasPendingEdges && <span><i className="isPending" />{copy.semanticReviewPending}</span>}
           {flow.meta?.mode === "shock" && <span><i className="isConditional" />{copy.conditionalLayer}</span>}
         </div>
       </div>
     </section>
   );
+}
+
+function JumpMenu({ meta, onJump, label, en }) {
+  return <select className="txJump" aria-label={label} title={label} value="" onChange={e => onJump(meta.choices[e.target.selectedIndex - 1])}>
+    <option value="" disabled>{label} · {meta.page + 1}/{meta.pages}</option>
+    {meta.choices.map((choice, index) => <option key={index} value={index}>
+      {choice.name} · {en ? "p." : "页"}{choice.page + 1}
+    </option>)}
+  </select>;
 }
 
 function NetworkFilters({ value, update, meta, en }) {
@@ -177,7 +304,7 @@ function NetworkFilters({ value, update, meta, en }) {
     </div>
     <select aria-label={en ? "Link type" : "商业类型"} value={value.type} onChange={e => change({ type: e.target.value })}>
       {Object.keys(types).filter(k => k !== "product" && (value.depth === 1 || ["all", "supply", "contract"].includes(k)))
-        .map(k => <option value={k} key={k}>{types[k][en ? 1 : 0]}</option>)}
+        .map(k => <option value={k} key={k}>{types[k][en ? 1 : 0]}{meta.counts[k] ? " · " + meta.counts[k] : ""}</option>)}
     </select>
     <select aria-label={en ? "Arrow direction" : "商业方向"} value={value.direction} onChange={e => change({ direction: e.target.value })}>
       <option value="both">{en ? "Both" : "双向"}</option>
@@ -190,10 +317,11 @@ function NetworkFilters({ value, update, meta, en }) {
       <option value="both">{en ? "Both / joint" : "双方发布"}</option>
       <option value="independent">{en ? "Independent" : "双方独立"}</option>
     </select>
-    <span>{total} {en ? "records" : "条"}</span>
+    <span aria-live="polite">{value.depth === 2 ? total + (en ? " paths" : " 条路径")
+      : en ? meta.peers + " peers · " + total + " records" : meta.peers + " 家公司 · " + total + " 条披露"}</span>
     {pages > 1 && <div>
       <button type="button" title={en ? "Previous" : "上一页"} disabled={!page} onClick={() => change({ page: page - 1 })}><ChevronLeft size={16} /></button>
-      {page + 1}/{pages}
+      <JumpMenu meta={meta} label={en ? "Jump" : "直达"} en={en} onJump={next => update({ ...value, page: next.page }, next.id)} />
       <button type="button" title={en ? "Next" : "下一页"} disabled={page >= pages - 1} onClick={() => change({ page: page + 1 })}><ChevronRight size={16} /></button>
     </div>}
   </div>;
@@ -255,7 +383,7 @@ function GraphQueryControls({ controls, copy }) {
   );
 }
 
-function GraphStats({ meta, copy }) {
+function GraphStats({ meta, copy, children }) {
   if (!meta) return null;
   let items = [];
   if (meta.mode === "overview") {
@@ -267,20 +395,24 @@ function GraphStats({ meta, copy }) {
   } else {
     items = [[copy.directNodes, meta.direct_element_count], [copy.indirectNodes, meta.indirect_element_count], [copy.chains, meta.chain_count], [copy.scopeCompanies, meta.issuer_count]];
   }
-  if (items.length === 0) return null;
+  if (items.length === 0) return <div />;
   return (
     <div className="txGraphStats">
       {items.map(([label, value]) => <span key={label} title={label === copy.scopeCompanies ? copy.scopeCompaniesHelp : undefined}><strong>{Number(value || 0).toLocaleString()}</strong>{label}</span>)}
-      {meta.hidden_node_count > 0 && <em>{copy.visibleLimit} · +{meta.hidden_node_count}</em>}
+      {!meta.focused && meta.hidden_node_count > 0 && <em>{copy.visibleLimit} · +{meta.hidden_node_count}</em>}
+      {children}
     </div>
   );
 }
 
-function TransmissionNode({ data }) {
+function TransmissionNode({ id, data }) {
   const vertical = data.layoutDirection === "TB";
+  const highlighted = useContext(HighlightContext);
+  const emphasis = !highlighted ? "" : highlighted.has(id) ? " isLit" : " isDim";
   return (
-    <div className="txNodeBody">
-      <Handle type="target" position={vertical ? Position.Top : Position.Left} />
+    <div className={"txNodeBody" + emphasis} title={data.title} data-column={data.column}>
+      {data.kind === "chain" ? Object.values(Position).map(position => <Handle key={position} id={position} type="target" position={position} />)
+        : <Handle type="target" position={vertical ? Position.Top : Position.Left} />}
       <div className="txNodeEyebrow">
         <span>{data.eyebrow}</span>
         {data.external && <em>{data.chainLabel}</em>}
@@ -288,7 +420,8 @@ function TransmissionNode({ data }) {
       <strong>{data.title}</strong>
       <small>{data.subtitle}</small>
       {data.conditionalEffect && <b>{data.conditionalEffect}</b>}
-      <Handle type="source" position={vertical ? Position.Bottom : Position.Right} />
+      {data.kind === "chain" ? Object.values(Position).map(position => <Handle key={position} id={position} type="source" position={position} />)
+        : <Handle type="source" position={vertical ? Position.Bottom : Position.Right} />}
     </div>
   );
 }

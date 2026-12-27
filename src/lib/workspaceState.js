@@ -16,6 +16,7 @@ export function parseWorkspaceSearch(search = "") {
   const level = params.get("network") === "2" ? 2 : 1;
 
   return {
+    reading: { expanded: params.get("links") === "all", branch: params.get("branch") || null },
     ...params.has("network") && { network: {
       depth: level, page: Math.max(0, parseInt(params.get("page"), 10) || 0),
       type: (level === 2 ? ["supply", "contract"] : ["trade", ...Object.keys(commercialTypes).filter(k => k !== "product")]).includes(type) ? type : "all",
@@ -43,6 +44,8 @@ export function serializeWorkspaceSearch(state) {
 
   if (state.selectedChainId) params.set("chain", state.selectedChainId);
   if (state.activeId) params.set("entity", state.activeId);
+  if (state.reading?.expanded) params.set("links", "all");
+  if (state.reading?.branch && state.activeId) params.set("branch", state.reading.branch);
   if (state.network && state.activeId && !state.pathStartId && !state.shockType) {
     params.set("network", String(state.network.depth));
     if (state.network.type !== "all") params.set("business", state.network.type);

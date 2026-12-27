@@ -63,6 +63,7 @@ function App() {
   const [query, setQuery] = useState(initialWorkspaceState.query);
   const [activeId, setActiveId] = useState(initialWorkspaceState.activeId);
   const [network, setNetwork] = useState(initialWorkspaceState.network);
+  const [reading, setReading] = useState(initialWorkspaceState.reading);
   const [activeRelationId, setActiveRelationId] = useState(initialWorkspaceState.activeRelationId);
   const [selectedChainId, setSelectedChainId] = useState(initialWorkspaceState.selectedChainId);
   const [marketFilter, setMarketFilter] = useState(initialWorkspaceState.marketFilter);
@@ -74,7 +75,9 @@ function App() {
   const [locale, setLocale] = useState(() => initialWorkspaceState.locale || localStorage.getItem("ai-chaingraph-locale") || (navigator.language?.toLowerCase().startsWith("zh") ? "zh" : "en"));
   const [acknowledged, setAcknowledged] = useState(() => localStorage.getItem("ai-chaingraph-disclaimer") === "ack");
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [mobileDirectoryOpen, setMobileDirectoryOpen] = useState(() => window.matchMedia("(max-width: 760px)").matches && !initialWorkspaceState.activeId && !initialWorkspaceState.activeRelationId);
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileDirectoryOpen, setMobileDirectoryOpen] = useState(false);
+  const [manualLink, setManualLink] = useState("");
   const [watchlistRecords, setWatchlistRecords] = useState(readWatchlist);
   const [notice, setNotice] = useState("");
   const [releaseOpen, setReleaseOpen] = useState(false);
@@ -85,7 +88,8 @@ function App() {
   const isCompactDirectory = useMediaQuery("(max-width: 980px)");
   const graph = graphState.data;
   const copy = getCopy(locale);
-  const layoutDirection = isNarrow ? "TB" : "LR";
+  const limitedWidth = useMediaQuery("(max-width: 1179px)");
+  const layoutDirection = isNarrow || (limitedWidth && !collapsed && (activeId || !selectedChainId)) ? "TB" : "LR";
 
   useEffect(() => {
     localStorage.setItem("ai-chaingraph-locale", locale);
@@ -148,6 +152,7 @@ function App() {
       setQuery(next.query);
       setActiveId(next.activeId);
       setNetwork(next.network);
+      setReading(next.reading);
       setActiveRelationId(next.activeRelationId);
       setSelectedChainId(next.selectedChainId);
       setMarketFilter(next.marketFilter);
@@ -166,6 +171,7 @@ function App() {
     const search = serializeWorkspaceSearch({
       comparisonIds: comparisonOpen ? comparisonIds : [],
       network,
+      reading,
       query,
       activeId,
       activeRelationId,
@@ -181,7 +187,7 @@ function App() {
     const nextUrl = `${window.location.pathname}${search}${window.location.hash}`;
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (nextUrl !== currentUrl) window.history.replaceState(window.history.state, "", nextUrl);
-  }, [query, activeId, activeRelationId, selectedChainId, marketFilter, direction, depth, pathStartId, pathTargetId, shockType, locale, comparisonIds, comparisonOpen, network]);
+  }, [query, activeId, activeRelationId, selectedChainId, marketFilter, direction, depth, pathStartId, pathTargetId, shockType, locale, comparisonIds, comparisonOpen, network, reading]);
 
   const index = useMemo(() => graph ? createGraphViewIndex(graph) : null, [graph]);
   const navigation = useMemo(() => graph ? getIndustryNavigation(graph) : [], [graph]);
@@ -239,20 +245,22 @@ function App() {
   const canExplore = detail?.kind === "issuer" && !pathStartId && !shockType
     && commercialIndex(graph).byEndpoint.get(detail.entity.id)?.some(r => !r.archived && r.type !== "product");
   const business = canExplore && network;
+  const networkSelection = business ? activeRelationId : null;
   const flow = useMemo(() => {
     if (!graph) return { nodes: [], edges: [], meta: null };
-    if (business) return networkFlow(graph, index, detail.entity.id, business, marketFilter, layoutDirection, locale);
+    if (business) return networkFlow(graph, index, detail.entity.id, business, marketFilter, layoutDirection, locale, networkSelection);
     if (pathResult) return buildPathFlow(graph, pathResult, { locale, market: marketFilter, layoutDirection });
     if (traversal) return buildTraversalFlow(graph, traversal, {
       locale,
       market: marketFilter,
       layoutDirection,
       targetId: activeId,
+      deferLayout: true,
       shockOverlay,
     });
     if (selectedChainId) return buildChainFlow(graph, selectedChainId, { locale, market: marketFilter, direction: layoutDirection });
     return buildOverviewFlow(graph, { locale, market: marketFilter, direction: layoutDirection });
-  }, [graph, pathResult, traversal, selectedChainId, locale, marketFilter, layoutDirection, activeId, shockOverlay, business, detail, index]);
+  }, [graph, pathResult, traversal, selectedChainId, locale, marketFilter, layoutDirection, activeId, shockOverlay, business, detail, index, networkSelection]);
 
   const presentation = useMemo(() => graph ? getScopePresentation({
     graph,
@@ -270,6 +278,7 @@ function App() {
   }) : null, [graph, index, locale, copy, activeId, activeEntity, detail, selectedChain, pathStartId, pathTargetId, pathResult, shockSpec]);
 
   function resetWorkspace() {
+    setReading({});
     setNetwork(null);
     setComparisonIds([]);
     setComparisonOpen(false);
@@ -283,10 +292,11 @@ function App() {
     setPathStartId(null);
     setPathTargetId(null);
     setShockType(null);
-    setMobileDirectoryOpen(true);
+    setMobileDirectoryOpen(false);
   }
 
   function selectChain(chainId) {
+    setReading({});
     setNetwork(null);
     setSelectedChainId(chainId);
     setActiveId(null);
@@ -298,6 +308,7 @@ function App() {
   }
 
   function selectEntity(entityId) {
+    setReading({});
     const entity = index?.entitiesById.get(entityId);
     if (!entity) return;
     setNetwork(null);
@@ -367,6 +378,7 @@ function App() {
   }
 
   function exploreDirection(value) {
+    setReading({});
     setNetwork(null);
     setDirection(value);
     setPathStartId(null);
@@ -392,6 +404,7 @@ function App() {
   }
 
   function startPath(entityId) {
+    setReading({});
     setNetwork(null);
     setActiveId(entityId);
     setPathStartId(entityId);
@@ -410,6 +423,7 @@ function App() {
   }
 
   function closeDetail() {
+    setReading({});
     setNetwork(null);
     setActiveId(null);
     setActiveRelationId(null);
@@ -446,11 +460,14 @@ function App() {
   }
 
   async function copyResearchLink() {
+    const link = new URL(window.location.href);
+    link.searchParams.set("lang", locale);
+    if (business) link.searchParams.set("page", String(flow.meta.page));
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(link.href);
       setNotice(copy.linkCopied);
     } catch {
-      setNotice(copy.linkCopyFailed);
+      setManualLink(link.href);
     }
   }
 
@@ -474,6 +491,8 @@ function App() {
     direction,
     depth,
     onDirectionChange: (value) => {
+      setReading({});
+      setActiveRelationId(null);
       setDirection(value);
       setShockType(null);
     },
@@ -482,6 +501,7 @@ function App() {
       startLabel: pathStartLabel,
       targetLabel: pathTargetLabel,
       onCancel: () => {
+        setActiveRelationId(null);
         setPathStartId(null);
         setPathTargetId(null);
       },
@@ -493,7 +513,18 @@ function App() {
   };
 
   return (
-    <div className="txAppShell">
+    <div className={collapsed && !isNarrow ? "txAppShell isCollapsed" : "txAppShell"}>
+      {manualLink && <dialog className="txManualLink" ref={dialog => {
+        if (dialog && !dialog.open) {
+          dialog.showModal();
+          dialog.querySelector("input").select();
+        }
+      }} onClose={() => setManualLink("")} aria-label={copy.copyResearchLink}>
+        <label>{locale === "en" ? "Copy link manually" : "请手动复制链接"}
+          <input readOnly value={manualLink} onFocus={event => event.target.select()} />
+        </label>
+        <form method="dialog"><button>{locale === "en" ? "Close" : "关闭"}</button></form>
+      </dialog>}
       {!acknowledged && <DisclaimerModal copy={copy} onAccept={acknowledgeDisclaimer} />}
       {comparisonOpen && acknowledged && <ComparisonDialog graph={graph} ids={comparisonIds} onChange={setComparisonIds} locale={locale} onClose={() => setComparisonOpen(false)} onSelectRelation={(id) => { setComparisonOpen(false); openRecordedRelation(id); }} />}
       {releaseOpen && <ReleaseDialog graph={graph} history={historyState.data} historyLoading={historyState.loading} historyUnavailable={historyState.error} locale={locale} onClose={() => setReleaseOpen(false)} onSelectRelation={openRecordedRelation} onRetry={() => setHistoryReloadKey((value) => value + 1)} />}
@@ -505,6 +536,10 @@ function App() {
         onSelectSearchResult={selectSearchResult}
         onOpenNavigation={() => setSidebarOpen((value) => !value)}
         navigationOpen={sidebarOpen}
+        collapsed={collapsed}
+        onCollapse={() => setCollapsed(value => !value)}
+        onCopyLink={copyResearchLink}
+        locale={locale}
         searchPlaceholder={pathStartId && !pathTargetId ? copy.pathTargetPlaceholder : copy.searchPlaceholder}
         copy={copy}
       />
@@ -529,7 +564,6 @@ function App() {
         relationshipQuality={graph.meta.quality}
         onOpenUpdates={() => { setSidebarOpen(false); setReleaseOpen(true); }}
         onReset={resetWorkspace}
-        onCopyLink={copyResearchLink}
         watchlistRecords={watchlistView}
         onSelectWatchlist={selectEntity}
         onExportWatchlist={() => downloadWatchlist(watchlistRecords)}
@@ -537,9 +571,13 @@ function App() {
         onClose={() => setSidebarOpen(false)}
         copy={copy}
       />
-      <main className={`txWorkspace hasInspector ${detail ? "hasDetail" : ""}`}>
+      <main className={`txWorkspace ${detail || selectedChain || isCompactDirectory ? "hasInspector" : ""} ${detail ? "hasDetail" : ""}`}>
         <GraphViewport
+          key={flow.meta?.mode + ":" + (activeId || selectedChainId || "")}
           flow={flow}
+          reading={reading}
+          onReading={setReading}
+          collapsed={collapsed}
           title={presentation.title}
           subtitle={business ? (locale === "en" ? "Dated disclosures, not a live order book" : "按披露记录展示，不代表持续交易") : presentation.subtitle}
           breadcrumbs={presentation.breadcrumbs}
@@ -551,13 +589,14 @@ function App() {
           queryControls={business ? null : queryControls}
           locale={locale}
           network={business}
-          onNetwork={canExplore ? value => { setNetwork(value); setActiveRelationId(null); } : null}
+          onNetwork={canExplore ? (value, id) => { setReading({}); setNetwork(value); setActiveRelationId(id || null); } : null}
           activeRelationId={activeRelationId}
           onSelect={id => {
             selectEntity(id);
             if (business) setNetwork({ depth: 1, type: "all", direction: "both", page: 0 });
           }}
           onSelectRelation={business ? setActiveRelationId : selectRelation}
+          onClearRelation={() => setActiveRelationId(null)}
           directoryOpen={isCompactDirectory && mobileDirectoryOpen && !detail}
           copy={copy}
         />
@@ -565,7 +604,7 @@ function App() {
           !(business && isCompactDirectory && !activeRelationId) && <GraphDetailPanel
             graph={graph}
             commercialId={activeRelationId}
-            commercialGroup={business && flow.edges.find(e => e.data.records.some(r => r.id === activeRelationId))?.data.records}
+            commercialGroup={business ? flow.edges.find(e => e.data.records.some(r => r.id === activeRelationId))?.data.records : undefined}
             market={marketFilter}
             detail={detail}
             relationDetail={relationDetail}
@@ -598,7 +637,7 @@ function App() {
             onClose={business && isCompactDirectory ? () => setActiveRelationId(null) : closeDetail}
             interactive={acknowledged}
           />
-        ) : (
+        ) : (isCompactDirectory || selectedChain) && (
           <ScopeInspector
             selectedChain={selectedChain}
             chainElements={chainElements}

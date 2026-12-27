@@ -5,7 +5,6 @@ import {
   Download,
   Github,
   GitFork,
-  Link2,
   Network,
   Star,
   X,
@@ -29,7 +28,6 @@ export function ChainNavigator({
   relationshipQuality,
   onOpenUpdates,
   onReset,
-  onCopyLink,
   watchlistRecords,
   onSelectWatchlist,
   onExportWatchlist,
@@ -201,7 +199,6 @@ export function ChainNavigator({
               <button type="button" className={locale === "zh" ? "isActive" : ""} aria-pressed={locale === "zh"} onClick={() => onLocaleChange("zh")}>中</button>
               <button type="button" className={locale === "en" ? "isActive" : ""} aria-pressed={locale === "en"} onClick={() => onLocaleChange("en")}>EN</button>
             </div>
-            <button type="button" className="txUtilityButton" aria-label={copy.copyResearchLink} title={copy.copyResearchLink} onClick={onCopyLink}><Link2 size={16} strokeWidth={1.8} /></button>
             <button type="button" className="txUtilityButton" aria-label={copy.exportWatchlist} title={copy.exportWatchlist} disabled={watchlistRecords.length === 0} onClick={onExportWatchlist}><Download size={16} strokeWidth={1.8} /></button>
             <a className="txUtilityButton" href="https://github.com/judefluen-coder/ai-chaingraph" target="_blank" rel="noreferrer" aria-label={copy.github} title={copy.github}><Github size={16} strokeWidth={1.8} /></a>
           </div>

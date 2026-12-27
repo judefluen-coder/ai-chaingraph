@@ -9,7 +9,7 @@
 
 [GitHub Pages 在线体验](https://judefluen-coder.github.io/ai-chaingraph/) · [OpenAI Sites 备用入口](https://ai-chaingraph.judefluen.chatgpt.site/) · [English](README.en.md)
 
-[![Product](https://img.shields.io/badge/product-v1.9.0-1659a5)](package.json)
+[![Product](https://img.shields.io/badge/product-v2.0.0-1659a5)](package.json)
 [![Data](https://img.shields.io/badge/data-v1.2.0-0f766e)](public/snapshots/update-status.json)
 [![CI](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/ci.yml)
 [![Weekly data quality](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml/badge.svg)](https://github.com/judefluen-coder/ai-chaingraph/actions/workflows/weekly-data-quality.yml)
@@ -18,11 +18,20 @@
 
 </div>
 
-[![AI-ChainGraph AI 产业传导全景](docs/assets/ai-chaingraph-v1.1-overview.png)](https://judefluen-coder.github.io/ai-chaingraph/)
+[![AI-ChainGraph AI 产业传导全景](docs/assets/v2-overview.png)](https://judefluen-coder.github.io/ai-chaingraph/)
 
 > AI-ChainGraph 不是“AI 概念股名单”，也不回答“应该买什么”。它回答的是：**一家公司在 AI 产业链中具体做什么、处在哪一环、上下游如何连接，以及这个判断来自哪里。**
 
-## v1.9.0：顺着商业图，查清上下游和产品来往
+## v2.0.0：从一条产业分支读到原始披露
+
+1. **看全景**：默认显示 12 条产业链和主干连线。悬停或用 Tab 聚焦节点，查看相邻关系；切换「全部连线」检查反向和跨列依赖。主干是布局筛选，不代表商业重要性。
+2. **看公司**：搜索「英伟达」，选择「定位分支」查看特定产业位置。聚焦视图只画部分分支，顶部统计仍是整个查询范围。展开后可用画布上的适配按钮查看全图。
+3. **看证据**：切到「商业图」，从「直达」选择国际商业机器（IBM）。同方向的披露合并为一条线，详情按关系类型分组，逐条保留日期、阶段与原文。公司数、披露数与产品数分别统计。
+4. **分享**：使用搜索栏旁的链接按钮。链接可保留分支或选中披露、筛选和语言，不包含本地笔记。手机上可收起详情继续看图。
+
+![英伟达商业关系与分组证据](docs/assets/v2-evidence.png)
+
+### 顺着商业图，查清上下游和产品来往
 
 搜 **[宇树 G1](https://judefluen-coder.github.io/ai-chaingraph/?entity=issuer%3Acn-sh-688836&relation=sku%3Ag1)**，可以看到型号、披露阶段和招股书页码。公司披露京东是客户，但没说明买了哪款机器人。因此，京东出现在公司关系里，不会被列为 G1 的买家。
 

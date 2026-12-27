@@ -332,9 +332,37 @@ export function buildOverviewFlow(graph, options = {}) {
     },
     className: "txFlowEdge txOverviewEdge",
   }));
-  const laidOut = layoutFlow(rawNodes, rawEdges, { direction, nodeWidth: 226, nodeHeight: 92, nodeSep: 38, rankSep: direction === "TB" ? 74 : 116 });
+  // Keep the industry map stable across weekly changes, including reciprocal dependencies.
+  const columns = [
+    ["semiconductor_manufacturing", "advanced_packaging_memory", "pcb_electronic_materials"],
+    ["ai_chips_ip", "network_optical_interconnect", "data_center_power_cooling"],
+    ["compute_systems", "cloud_data_centers", "data_ai_development"],
+    ["ai_devices_robotics", "foundation_models_ai_software", "ai_industry_applications"],
+  ];
+  const order = columns.flat().map(key => "chain:" + key);
+  const vertical = direction === "TB";
+  const cells = new Map();
+  let extra = order.length;
+  for (const node of rawNodes) {
+    const i = order.includes(node.id) ? order.indexOf(node.id) : extra++;
+    const x = vertical ? i % 2 : Math.floor(i / 3);
+    const y = vertical ? Math.floor(i / 2) : i % 3;
+    cells.set(node.id, { x, y });
+    node.position = { x: x * (vertical ? 210 : 306), y: y * (vertical ? 134 : 164) };
+    node.style = { width: vertical ? 184 : 226, height: vertical ? 100 : 104 };
+    node.data.column = Math.floor(i / 3);
+  }
+  for (const edge of rawEdges) {
+    const a = cells.get(edge.source), b = cells.get(edge.target);
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const side = dx === 0 ? (dy > 0 ? "bottom" : "top") : dx > 0 ? "right" : "left";
+    edge.sourceHandle = side;
+    edge.targetHandle = { top: "bottom", bottom: "top", left: "right", right: "left" }[side];
+    edge.data.primary = vertical ? Math.abs(dx) + Math.abs(dy) <= 2 && dy >= 0 && (dy || dx > 0)
+      : (dx === 1 && Math.abs(dy) <= 1) || (dx === 0 && dy === 1);
+  }
   return {
-    ...laidOut,
+    nodes: rawNodes, edges: rawEdges,
     meta: {
       mode: "overview",
       chain_count: index.chains.length,
@@ -391,12 +419,12 @@ export function buildTraversalFlow(graph, traversal, options = {}) {
   const locale = options.locale || "zh";
   const direction = options.layoutDirection || "LR";
   const market = options.market || "all";
-  const maxNodes = options.maxNodes || (direction === "TB" ? 26 : 44);
+  const maxNodes = options.maxNodes ?? (options.shockOverlay ? (direction === "TB" ? 26 : 44) : Infinity);
+  const issuer = resolveIssuer(index.entitiesById.get(options.targetId), index);
   const effectByEntity = new Map((options.shockOverlay?.conditional_impacts || []).map((impact) => [impact.entity_id, impact]));
   const sortedTraversalNodes = [...(traversal?.nodes || [])].sort((left, right) => left.depth - right.depth || left.id.localeCompare(right.id));
   const visibleTraversalNodes = sortedTraversalNodes.slice(0, maxNodes);
   const visibleIds = new Set(visibleTraversalNodes.map((node) => node.id));
-  const depthById = new Map(visibleTraversalNodes.map((node) => [node.id, node.depth]));
   const rawNodes = visibleTraversalNodes.map((record) => buildElementNode(record.entity, {
     graph,
     index,
@@ -404,7 +432,7 @@ export function buildTraversalFlow(graph, traversal, options = {}) {
     direction,
     market,
     depth: record.depth,
-    selected: traversal.start_ids.includes(record.id),
+    selected: !issuer && traversal.start_ids.includes(record.id),
     conditionalImpact: effectByEntity.get(record.id),
   }));
 
@@ -418,8 +446,6 @@ export function buildTraversalFlow(graph, traversal, options = {}) {
     conditional: Boolean(options.shockOverlay),
   }));
 
-  const targetEntity = index.entitiesById.get(options.targetId);
-  const issuer = resolveIssuer(targetEntity, index);
   if (issuer) {
     const securities = index.securitiesByIssuer.get(issuer.id) || [];
     rawNodes.push({
@@ -443,11 +469,16 @@ export function buildTraversalFlow(graph, traversal, options = {}) {
     }
   }
 
-  const laidOut = layoutFlow(rawNodes, rawEdges, { direction, nodeWidth: 220, nodeHeight: 92, nodeSep: 38, rankSep: direction === "TB" ? 82 : 118 });
+  const rootId = issuer?.id || traversal.start_ids[0];
+  const layout = { direction, nodeWidth: 220, nodeHeight: 92, nodeSep: 38, rankSep: direction === "TB" ? 82 : 118 };
+  const laidOut = options.deferLayout && !options.shockOverlay
+    ? { nodes: rawNodes, edges: rawEdges, layout } : layoutFlow(rawNodes, rawEdges, layout);
   return {
     ...laidOut,
     meta: {
       mode: options.shockOverlay ? "shock" : "traversal",
+      rootId,
+      branches: traversal.relations.map(step => step.relation.id),
       direction: traversal?.direction,
       hidden_node_count: Math.max(0, sortedTraversalNodes.length - visibleTraversalNodes.length),
       ...getMarketTraversalStats(traversal, market, index),
@@ -674,7 +705,7 @@ function buildElementNode(entity, options) {
   const companyCount = countMarketIssuers(options.index.issuerIdsByElement.get(entity.id), options.market, options.index);
   const stage = context?.stage;
   const depthLabel = Number.isInteger(options.depth)
-    ? options.locale === "en" ? (options.depth === 0 ? "Focus" : `${options.depth} hop${options.depth === 1 ? "" : "s"}`) : (options.depth === 0 ? "当前节点" : `${options.depth} 跳`)
+    ? options.locale === "en" ? (options.depth === 0 ? (options.selected ? "Focus" : "Position") : `${options.depth} hop${options.depth === 1 ? "" : "s"}`) : (options.depth === 0 ? (options.selected ? "当前节点" : "产业位置") : `${options.depth} 跳`)
     : "";
   const classNames = [
     "txFlowNode",
@@ -743,7 +774,6 @@ export function layoutFlow(nodes, edges, options) {
   const layout = new dagre.graphlib.Graph({ multigraph: true }).setDefaultEdgeLabel(() => ({}));
   layout.setGraph({
     rankdir: options.direction,
-    align: "UL",
     nodesep: options.nodeSep,
     ranksep: options.rankSep,
     marginx: options.direction === "TB" ? 22 : 36,
