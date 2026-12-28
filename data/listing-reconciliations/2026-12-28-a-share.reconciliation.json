@@ -1,0 +1,62 @@
+{
+  "manifest_id": "a-share-2026-12-22-to-2026-12-28",
+  "review_status": "approved",
+  "reviewer": "codex:official-listing-reconciliation",
+  "reviewed_at": "2026-12-28T03:01:12Z",
+  "period_start": "2026-12-22",
+  "reconciled_through": "2026-12-28",
+  "markets": [
+    "SH",
+    "SZ",
+    "BJ"
+  ],
+  "market_checks": [
+    {
+      "exchange": "SH",
+      "source_url": "https://www.sse.com.cn/disclosure/announcement/listing/ipo/s_list.shtml",
+      "checked_at": "2026-12-28T03:01:12Z",
+      "method": "核对上交所股票上市公告目录及IPO信息专区。确认羲禾科技（688815）于12月25日上市；保伦股份仍处首次公开发行流程，未显示本期上市日。",
+      "new_listings": 1
+    },
+    {
+      "exchange": "SZ",
+      "source_url": "https://www.szse.cn/disclosure/notice/company/index.html",
+      "checked_at": "2026-12-28T03:01:12Z",
+      "method": "核对深交所上市公告目录，并以深交所12月23日上市报道交叉确认优邦科技（301639）；未发现其他本期新增A股发行人。",
+      "new_listings": 1
+    },
+    {
+      "exchange": "BJ",
+      "source_url": "https://www.bse.cn/service/issue_report_meeting.html",
+      "checked_at": "2026-12-28T03:01:12Z",
+      "method": "复核北交所上市报道目录；12月18日泓毅股份已记录于12月15日至21日更正后的核对清单，本期未发现新增A股发行人。",
+      "new_listings": 0
+    }
+  ],
+  "listings": [
+    {
+      "exchange": "SH",
+      "symbol": "688815",
+      "name": "羲禾科技",
+      "listing_date": "2026-12-25",
+      "source_url": "https://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20261224_10842047.shtml",
+      "decision": "included",
+      "decision_reason": "上交所上市公告确认证券及上市日；上交所公司资料披露公司研发、设计、产业化并规模量产交付硅光集成芯片，支持纳入光互联产业链。",
+      "batch_id": "weekly-2026-12-28-official-listings",
+      "issuer_id": "issuer:cn-sh-688815",
+      "security_id": "security:SH:688815"
+    },
+    {
+      "exchange": "SZ",
+      "symbol": "301639",
+      "name": "优邦科技",
+      "listing_date": "2026-12-23",
+      "source_url": "https://www.szse.cn/aboutus/trends/news/t20261223_624519.html",
+      "decision": "included",
+      "decision_reason": "深交所确认上市；公司招股说明书披露电子焊接材料产品及其电子元器件封装、线路装联用途，支持纳入AI终端功能材料环节。",
+      "batch_id": "weekly-2026-12-28-official-listings",
+      "issuer_id": "issuer:cn-sz-301639",
+      "security_id": "security:SZ:301639"
+    }
+  ]
+}

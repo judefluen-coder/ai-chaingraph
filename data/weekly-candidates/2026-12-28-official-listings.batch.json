@@ -1,0 +1,168 @@
+{
+  "batch_id": "weekly-2026-12-28-official-listings",
+  "review_status": "approved",
+  "reviewer": "codex:official-listing-reconciliation",
+  "reviewed_at": "2026-12-28T03:01:12.000Z",
+  "entities": [
+    {
+      "id": "issuer:cn-sh-688815",
+      "entity_type": "issuer",
+      "name": "羲禾科技",
+      "country": "CN",
+      "legal_name": "上海羲禾科技股份有限公司",
+      "industry": "硅光集成芯片"
+    },
+    {
+      "id": "security:SH:688815",
+      "entity_type": "security",
+      "name": "羲禾科技",
+      "aliases": [
+        "688815.SH",
+        "688815"
+      ],
+      "stock_code": "688815.SH",
+      "symbol": "688815",
+      "exchange": "SH",
+      "security_type": "ordinary_share",
+      "listing_status": "active",
+      "currency": "CNY"
+    },
+    {
+      "id": "issuer:cn-sz-301639",
+      "entity_type": "issuer",
+      "name": "优邦科技",
+      "country": "CN",
+      "legal_name": "东莞优邦材料科技股份有限公司",
+      "industry": "电子装联材料及配套自动化设备"
+    },
+    {
+      "id": "security:SZ:301639",
+      "entity_type": "security",
+      "name": "优邦科技",
+      "aliases": [
+        "301639.SZ",
+        "301639"
+      ],
+      "stock_code": "301639.SZ",
+      "symbol": "301639",
+      "exchange": "SZ",
+      "security_type": "ordinary_share",
+      "listing_status": "active",
+      "currency": "CNY"
+    }
+  ],
+  "source_documents": [
+    {
+      "id": "source:sse-xihe-listing-20261224",
+      "source_type": "exchange_filing",
+      "title": "关于上海羲禾科技股份有限公司人民币普通股股票科创板上市交易的公告",
+      "url": "https://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20261224_10842047.shtml",
+      "publish_date": "2026-12-24",
+      "language": "zh",
+      "issuer_id": "issuer:cn-sh-688815"
+    },
+    {
+      "id": "source:sse-xihe-profile-20261224",
+      "source_type": "official_disclosure",
+      "title": "羲禾科技上市公司详情",
+      "url": "https://www.sse.com.cn/aboutus/mediacenter/ceremony/flashback/details/index.shtml?companyId=688815",
+      "language": "zh",
+      "issuer_id": "issuer:cn-sh-688815",
+      "publish_date": "2026-12-25"
+    },
+    {
+      "id": "source:szse-ubon-listing-20261223",
+      "source_type": "exchange_filing",
+      "title": "优邦科技在深交所上市",
+      "url": "https://www.szse.cn/aboutus/trends/news/t20261223_624519.html",
+      "publish_date": "2026-12-23",
+      "language": "zh",
+      "issuer_id": "issuer:cn-sz-301639"
+    },
+    {
+      "id": "source:cninfo-ubon-prospectus-20261216",
+      "source_type": "issuer_filing",
+      "title": "东莞优邦材料科技股份有限公司招股说明书",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225728557.PDF",
+      "publish_date": "2026-12-16",
+      "language": "zh",
+      "issuer_id": "issuer:cn-sz-301639"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim:sse-xihe-listing-20261224",
+      "source_document_id": "source:sse-xihe-listing-20261224",
+      "excerpt": "上交所公告称羲禾科技证券代码为688815，其中部分A股自2026年12月25日起上市交易。",
+      "language": "zh",
+      "reviewed_at": "2026-12-28T03:01:12.000Z"
+    },
+    {
+      "id": "claim:sse-xihe-silicon-photonics-20261224",
+      "source_document_id": "source:sse-xihe-profile-20261224",
+      "excerpt": "上交所公司资料披露羲禾科技研发、设计并产业化高性能硅光集成芯片，具备规模化量产交付能力，产品覆盖400G、800G及1.6T。",
+      "language": "zh",
+      "reviewed_at": "2026-12-28T03:01:12.000Z"
+    },
+    {
+      "id": "claim:szse-ubon-listing-20261223",
+      "source_document_id": "source:szse-ubon-listing-20261223",
+      "excerpt": "深交所披露优邦科技（301639）于2026年12月23日登陆创业板，主营电子装联材料及配套自动化设备的研发、生产与销售。",
+      "language": "zh",
+      "reviewed_at": "2026-12-28T03:01:12.000Z"
+    },
+    {
+      "id": "claim:cninfo-ubon-soldering-materials-20261216",
+      "source_document_id": "source:cninfo-ubon-prospectus-20261216",
+      "excerpt": "招股说明书第114–115页披露电子焊接材料包括锡膏、锡球、锡条、锡丝、助焊膏、预成型焊片和助焊剂，应用于电子元器件封装及元器件与线路装联。",
+      "language": "zh",
+      "reviewed_at": "2026-12-28T03:01:12.000Z"
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation:security_issued_by:sh-688815",
+      "relation_type": "security_issued_by",
+      "from_id": "security:SH:688815",
+      "to_id": "issuer:cn-sh-688815",
+      "relation_basis": "official_exchange_notice",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:sse-xihe-listing-20261224"
+      ]
+    },
+    {
+      "id": "relation:issuer_element:xihe-cpo-silicon-photonics",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sh-688815",
+      "to_id": "component:cpo_silicon_photonics",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:sse-xihe-silicon-photonics-20261224"
+      ]
+    },
+    {
+      "id": "relation:security_issued_by:sz-301639",
+      "relation_type": "security_issued_by",
+      "from_id": "security:SZ:301639",
+      "to_id": "issuer:cn-sz-301639",
+      "relation_basis": "official_exchange_notice",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:szse-ubon-listing-20261223"
+      ]
+    },
+    {
+      "id": "relation:issuer_element:ubon-electronic-soldering-materials",
+      "relation_type": "issuer_produces",
+      "from_id": "issuer:cn-sz-301639",
+      "to_id": "material:smart_device_components_materials",
+      "relation_basis": "official_disclosure",
+      "evidence_level": "L1",
+      "claim_ids": [
+        "claim:cninfo-ubon-soldering-materials-20261216"
+      ]
+    }
+  ]
+}
