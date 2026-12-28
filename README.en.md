@@ -75,13 +75,13 @@ The existing layout now uses improved acronym, legal-name and ticker matching. W
 <!-- snapshot-summary:start -->
 | Listed issuers | Chains / segments | Company mappings | Specific mappings | Public sources |
 | ---: | ---: | ---: | ---: | ---: |
-| **4,552** | **12 / 111** | **6,768** | **6,148 (93.4% of issuers)** | **4,696** |
+| **4,554** | **12 / 111** | **6,770** | **6,150 (93.4% of issuers)** | **4,700** |
 
 - Data version: **v1.2.0**
-- Last checked: **2026-12-21**
-- Data last changed: **2026-12-23**
-- Included sources run through: **2026-12-04**
-- New A-share listings reconciled through: **2026-12-21**
+- Last checked: **2026-12-28**
+- Data last changed: **2026-12-28**
+- Included sources run through: **2026-12-25**
+- New A-share listings reconciled through: **2026-12-28**
 - Markets: A-shares and US-listed securities
 <!-- snapshot-summary:end -->
 

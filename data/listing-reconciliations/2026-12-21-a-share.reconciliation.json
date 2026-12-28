@@ -2,10 +2,14 @@
   "manifest_id": "a-share-2026-12-15-to-2026-12-21",
   "review_status": "approved",
   "reviewer": "codex:official-listing-reconciliation",
-  "reviewed_at": "2026-12-21T04:59:51Z",
+  "reviewed_at": "2026-12-28T03:01:12Z",
   "period_start": "2026-12-15",
   "reconciled_through": "2026-12-21",
-  "markets": ["SH", "SZ", "BJ"],
+  "markets": [
+    "SH",
+    "SZ",
+    "BJ"
+  ],
   "market_checks": [
     {
       "exchange": "SH",
@@ -24,10 +28,20 @@
     {
       "exchange": "BJ",
       "source_url": "https://www.bse.cn/service/issue_report_meeting.html",
-      "checked_at": "2026-12-21T04:59:51Z",
-      "method": "核查北交所上市报道目录和近期上市委公告；12月审议会议公告不等于公司已上市，本期目录未发现实际上市日落在12月15日至21日的新A股公司。",
-      "new_listings": 0
+      "checked_at": "2026-12-28T03:01:12Z",
+      "method": "核查北交所上市报道目录和近期上市委公告；12月审议会议公告不等于公司已上市，本期目录未发现实际上市日落在12月15日至21日的新A股公司。 补充复核发现泓毅股份（920097）于12月18日上市；该证券在清单中补记并排除。",
+      "new_listings": 1
     }
   ],
-  "listings": []
+  "listings": [
+    {
+      "exchange": "BJ",
+      "symbol": "920097",
+      "name": "泓毅股份",
+      "listing_date": "2026-12-18",
+      "source_url": "https://www.bse.cn/issue_report_meeting/200030241.html",
+      "decision": "excluded",
+      "decision_reason": "北交所公告确认上市，但披露业务为汽车零部件及工装装备；本期官方披露未提供其与AI产业链节点的明确产品关系。"
+    }
+  ]
 }
